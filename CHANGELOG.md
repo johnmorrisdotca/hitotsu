@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-06
+
 ### Added
 
 - The table, the card names read to a screen reader and the command line in French: `language: "fr"`, `lang="fr"` or any `fr-*` page, `--lang fr` or a French system. `HITOTSU_STRINGS_FR` is exported, and every line that names a seat agrees with "Vous". Listed beside the English in `docs/strings-fr.md`.
@@ -207,7 +209,8 @@ Nothing that was exported has been changed or removed.
   `@johnmorrisdotca/hitotsu/react`.
 - A static demo, published to GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.6.1...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.6.1...v1.7.0
 [1.6.1]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.5.0...v1.6.0
 [1.4.0]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.3.2...v1.4.0
