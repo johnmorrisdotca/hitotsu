@@ -243,11 +243,20 @@ const FACE_WORDS_JA: Record<string, string> = {
   F: "ワイルドドローフォー",
 };
 
-/** A colour’s name in English or Japanese.
+const COLOUR_WORDS_FR: Record<HitotsuColour, string> = { R: "rouge", Y: "jaune", G: "vert", B: "bleu" };
+const FACE_WORDS_FR: Record<string, string> = {
+  S: "passe ton tour",
+  R: "changement de sens",
+  D: "+2",
+  W: "joker",
+  F: "joker +4",
+};
+
+/** A colour’s name in English, Japanese or French.
  *
  * @param colour - The colour to name.
- * @param language - English or Japanese for the displayed words.
- * @returns A colour’s name in English or Japanese.
+ * @param language - English, Japanese or French for the displayed words.
+ * @returns A colour’s name in English, Japanese or French.
  * @example
  * ```ts
  * import { colourWords } from "@johnmorrisdotca/hitotsu";
@@ -255,14 +264,14 @@ const FACE_WORDS_JA: Record<string, string> = {
  * console.log(colourWords("R", "ja"));
  * ```
  */
-export function colourWords(colour: HitotsuColour, language: "en" | "ja" = "en"): string {
-  return (language === "ja" ? COLOUR_WORDS_JA : COLOUR_WORDS)[colour];
+export function colourWords(colour: HitotsuColour, language: "en" | "ja" | "fr" = "en"): string {
+  return (language === "ja" ? COLOUR_WORDS_JA : language === "fr" ? COLOUR_WORDS_FR : COLOUR_WORDS)[colour];
 }
 
 /** "red five", "blue draw two", "wild draw four", as a sentence and a screen reader say it; in Japanese, "赤の5", "青のドロー2", "ワイルドドローフォー".
  *
  * @param card - The physical card id; null draws the back where supported.
- * @param language - English or Japanese for the displayed words.
+ * @param language - English, Japanese or French for the displayed words.
  * @returns "red five", "blue draw two", "wild draw four", as a sentence and a screen reader say it; in Japanese, "赤の5", "青のドロー2", "ワイルドドローフォー".
  * @example
  * ```ts
@@ -271,8 +280,17 @@ export function colourWords(colour: HitotsuColour, language: "en" | "ja" = "en")
  * console.log(hitotsuWords("R70", "en"));
  * ```
  */
-export function hitotsuWords(card: HitotsuCard, language: "en" | "ja" = "en"): string {
+export function hitotsuWords(card: HitotsuCard, language: "en" | "ja" | "fr" = "en"): string {
   const face = faceOf(card);
+  if (language === "fr") {
+    const named =
+      FACE_WORDS_FR[face] ??
+      ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf"][Number(face)] ??
+      face;
+    const colour = colourOf(card);
+    if (colour === null) return face === WILD || face === WILD_FOUR ? named : `${named} joker`;
+    return `${named} ${COLOUR_WORDS_FR[colour]}`;
+  }
   if (language === "ja") {
     const named = FACE_WORDS_JA[face] ?? face;
     const colour = colourOf(card);

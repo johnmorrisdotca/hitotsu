@@ -57,7 +57,7 @@ Names are the keys of `CLI_STRINGS`. `{n}`, `{seed}` and the other braces are fi
 | `unknown` | unknown option {part} | 不明なオプションです: {part} |
 | `needs` | {part} needs a value | {part} には値が必要です |
 | `tryHelp` | Try `hitotsu --help`. | `hitotsu --help` をご覧ください。 |
-| `langBad` | --lang takes en or ja | --lang は en か ja です |
+| `langBad` | --lang takes en, ja or fr | --lang は en、ja、fr のどれかです |
 | `seedBad` | --seed takes a whole number from 1 to {most} | --seed は1〜{most}の整数です |
 | `playersBad` | --players takes a whole number from 2 to 8 | --players は2〜8の整数です |
 | `sizeBad` | --size takes 1 (one hand), 200 or 500 | --size は 1（1回戦）、200、500のどれかです |
@@ -98,7 +98,7 @@ Options:
       --saved       play: print the saved game, ready for check, and nothing else
   -j, --json        print JSON
       --stdin       check: read the saved game from standard input
-      --lang L      en or ja (the environment's language if not given)
+      --lang L      en, ja or fr (the environment's language if not given)
   -h, --help        this help
   -v, --version     the version
 
@@ -128,7 +128,7 @@ and in Japanese:
       --saved       play: 保存データだけを表示します（check にそのまま渡せます）
   -j, --json        JSONで表示します
       --stdin       check: 標準入力から保存データを読みます
-      --lang L      en か ja（指定しなければ環境の言語）
+      --lang L      en、ja、fr のどれか（指定しなければ環境の言語）
   -h, --help        このヘルプ
   -v, --version     バージョン
 

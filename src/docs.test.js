@@ -20,6 +20,7 @@ const {
   HITOTSU_PARTY,
   HITOTSU_SIZES,
   HITOTSU_STRINGS,
+  HITOTSU_STRINGS_FR,
   HITOTSU_STRINGS_JA,
   SEED_MOST,
   VERSION,
@@ -219,110 +220,116 @@ describe("the README's command line", () => {
   });
 });
 
-describe("docs/strings-ja.md", () => {
-  const escapeCell = (text) => text.replaceAll("|", "\\|").replaceAll("\n", "<br>");
-  /** What to give each function of the table so that its places show: the names in braces. */
-  const SAMPLE = {
-    computer: ["{n}"],
-    toPlay: ["{who}"],
-    follow: ["{colour}"],
-    facing: ["{who}", "{count}"],
-    drew: ["{who}"],
-    challengeOpen: ["{who}", "{by}"],
-    cards: ["{count}"],
-    points: ["{count}"],
-    take: ["{count}"],
-    swapWith: ["{who}"],
-    won: ["{who}"],
-    stock: ["{count}"],
-  };
-  const NEWS = {
-    caught: ["{who}"],
-    took: ["{who}", "{count}"],
-    swap: ["{who}", "{other}"],
-    jump: ["{who}"],
-    drew: ["{who}", "{count}"],
-  };
-  const rowsOf = (strings) => {
-    const rows = {};
-    for (const [key, value] of Object.entries(strings)) {
-      if (key === "colour") for (const [letter, word] of Object.entries(value)) rows[`colour.${letter}`] = word;
-      else if (key === "news") {
-        for (const [name, item] of Object.entries(value)) {
-          if (name === "challenge") {
-            rows["news.challenge (found guilty)"] = item("{who}", "{by}", true);
-            rows["news.challenge (not guilty)"] = item("{who}", "{by}", false);
-          } else if (name === "skipped") {
-            rows["news.skipped"] = item("{who}", false);
-          } else rows[`news.${name}`] = typeof item === "function" ? item(...NEWS[name]) : item;
-        }
-      } else rows[key] = typeof value === "function" ? value(...SAMPLE[key]) : value;
-    }
-    return rows;
-  };
-  const en = rowsOf(HITOTSU_STRINGS);
-  const ja = rowsOf(HITOTSU_STRINGS_JA);
-  const cli = Object.keys(CLI_STRINGS.en).filter((key) => key !== "usage");
-  const lines = [
-    "# Hitotsu's words, in English and Japanese",
-    "",
-    "Made from `src/ui/strings.ts` and `src/cli.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
-    "",
-    "**The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please",
-    "open a *Fix a translation* issue with the string's name. `{who}`, `{count}` and the other braces are filled in when shown.",
-    "",
-    "## The table",
-    "",
-    "| Name | English | Japanese |",
-    "| --- | --- | --- |",
-    ...Object.keys(en).map((key) => `| \`${key}\` | ${escapeCell(en[key])} | ${escapeCell(ja[key])} |`),
-    "",
-    "## The command line",
-    "",
-    "Names are the keys of `CLI_STRINGS`. `{n}`, `{seed}` and the other braces are filled in when shown.",
-    "",
-    "| Name | English | Japanese |",
-    "| --- | --- | --- |",
-    ...cli.map((key) => `| \`${key}\` | ${escapeCell(CLI_STRINGS.en[key])} | ${escapeCell(CLI_STRINGS.ja[key])} |`),
-    "",
-    "### The help",
-    "",
-    "`usage`, in English:",
-    "",
-    "```",
-    CLI_STRINGS.en.usage.trimEnd(),
-    "```",
-    "",
-    "and in Japanese:",
-    "",
-    "```",
-    CLI_STRINGS.ja.usage.trimEnd(),
-    "```",
-    "",
-  ];
-  const made = lines.join("\n");
+for (const [code, name, table] of [
+  ["ja", "Japanese", HITOTSU_STRINGS_JA],
+  ["fr", "French", HITOTSU_STRINGS_FR],
+])
+  describe(`docs/strings-${code}.md`, () => {
+    const escapeCell = (text) => text.replaceAll("|", "\\|").replaceAll("\n", "<br>");
+    /** What to give each function of the table so that its places show: the names in braces. */
+    const SAMPLE = {
+      computer: ["{n}"],
+      toPlay: ["{who}"],
+      follow: ["{colour}"],
+      facing: ["{who}", "{count}"],
+      drew: ["{who}"],
+      challengeOpen: ["{who}", "{by}"],
+      cards: ["{count}"],
+      points: ["{count}"],
+      take: ["{count}"],
+      swapWith: ["{who}"],
+      won: ["{who}"],
+      stock: ["{count}"],
+    };
+    const NEWS = {
+      caught: ["{who}"],
+      took: ["{who}", "{count}"],
+      swap: ["{who}", "{other}"],
+      jump: ["{who}"],
+      drew: ["{who}", "{count}"],
+    };
+    const rowsOf = (strings) => {
+      const rows = {};
+      for (const [key, value] of Object.entries(strings)) {
+        if (key === "colour") for (const [letter, word] of Object.entries(value)) rows[`colour.${letter}`] = word;
+        else if (key === "news") {
+          for (const [name, item] of Object.entries(value)) {
+            if (name === "challenge") {
+              rows["news.challenge (found guilty)"] = item("{who}", "{by}", true);
+              rows["news.challenge (not guilty)"] = item("{who}", "{by}", false);
+            } else if (name === "skipped") {
+              rows["news.skipped"] = item("{who}", false);
+            } else rows[`news.${name}`] = typeof item === "function" ? item(...NEWS[name]) : item;
+          }
+        } else rows[key] = typeof value === "function" ? value(...SAMPLE[key]) : value;
+      }
+      return rows;
+    };
+    const en = rowsOf(HITOTSU_STRINGS);
+    const ja = rowsOf(table);
+    const cli = Object.keys(CLI_STRINGS.en).filter((key) => key !== "usage");
+    const lines = [
+      `# Hitotsu's words, in English and ${name}`,
+      "",
+      "Made from `src/ui/strings.ts` and `src/cli.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
+      "",
+      `**The ${name} has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please`,
+      "open a *Fix a translation* issue with the string's name. `{who}`, `{count}` and the other braces are filled in when shown.",
+      "",
+      "## The table",
+      "",
+      `| Name | English | ${name} |`,
+      "| --- | --- | --- |",
+      ...Object.keys(en).map((key) => `| \`${key}\` | ${escapeCell(en[key])} | ${escapeCell(ja[key])} |`),
+      "",
+      "## The command line",
+      "",
+      "Names are the keys of `CLI_STRINGS`. `{n}`, `{seed}` and the other braces are filled in when shown.",
+      "",
+      `| Name | English | ${name} |`,
+      "| --- | --- | --- |",
+      ...cli.map(
+        (key) => `| \`${key}\` | ${escapeCell(CLI_STRINGS.en[key])} | ${escapeCell(CLI_STRINGS[code][key])} |`,
+      ),
+      "",
+      "### The help",
+      "",
+      "`usage`, in English:",
+      "",
+      "```",
+      CLI_STRINGS.en.usage.trimEnd(),
+      "```",
+      "",
+      `and in ${name}:`,
+      "",
+      "```",
+      CLI_STRINGS[code].usage.trimEnd(),
+      "```",
+      "",
+    ];
+    const made = lines.join("\n");
 
-  it("is what the source makes: run `pnpm docs:make` after changing a string", () => {
-    if (process.env.UPDATE_DOCS === "1") writeFileSync("docs/strings-ja.md", made);
-    expect(readFileSync("docs/strings-ja.md", "utf8")).toBe(made);
-  });
+    it("is what the source makes: run `pnpm docs:make` after changing a string", () => {
+      if (process.env.UPDATE_DOCS === "1") writeFileSync(`docs/strings-${code}.md`, made);
+      expect(readFileSync(`docs/strings-${code}.md`, "utf8")).toBe(made);
+    });
 
-  it("has a Japanese line for every English one, and keeps every place to fill in", () => {
-    expect(Object.keys(ja)).toEqual(Object.keys(en));
-    expect(Object.keys(CLI_STRINGS.ja)).toEqual(Object.keys(CLI_STRINGS.en));
-    const places = (text) => [...new Set([...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]))].sort();
-    for (const key of Object.keys(en)) {
-      expect(ja[key].trim(), key).not.toBe("");
-      expect(ja[key], key).not.toBe(en[key]);
-      expect(places(ja[key]), key).toEqual(places(en[key]));
-    }
-    for (const key of Object.keys(CLI_STRINGS.en)) {
-      if (!["hand", "rulesClassic", "rulesParty"].includes(key))
-        expect(CLI_STRINGS.ja[key], key).not.toBe(CLI_STRINGS.en[key]);
-      expect(places(CLI_STRINGS.ja[key]), key).toEqual(places(CLI_STRINGS.en[key]));
-    }
+    it(`has a ${name} line for every English one, and keeps every place to fill in`, () => {
+      expect(Object.keys(ja)).toEqual(Object.keys(en));
+      expect(Object.keys(CLI_STRINGS[code])).toEqual(Object.keys(CLI_STRINGS.en));
+      const places = (text) => [...new Set([...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]))].sort();
+      for (const key of Object.keys(en)) {
+        expect(ja[key].trim(), key).not.toBe("");
+        if (!(code === "fr" && ["points", "colour.R"].includes(key))) expect(ja[key], key).not.toBe(en[key]);
+        expect(places(ja[key]), key).toEqual(places(en[key]));
+      }
+      for (const key of Object.keys(CLI_STRINGS.en)) {
+        if (!["hand", "rulesClassic", "rulesParty"].includes(key))
+          expect(CLI_STRINGS[code][key], key).not.toBe(CLI_STRINGS.en[key]);
+        expect(places(CLI_STRINGS[code][key]), key).toEqual(places(CLI_STRINGS.en[key]));
+      }
+    });
   });
-});
 
 describe("the version", () => {
   it("is package.json's, and the changelog has it", () => {

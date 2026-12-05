@@ -41,7 +41,9 @@ describe("the command line", () => {
     expect(runCli(["deal", "--seed"]).err).toMatch(/--seed needs a value/);
     expect(runCli(["dance"]).err).toMatch(/“dance” is not a command/);
     expect(runCli(["--bogus", "--lang", "ja"]).err).toMatch(/^hitotsu: 不明なオプションです: --bogus/);
-    expect(runCli(["deal", "--lang", "fr"]).code).toBe(2);
+    expect(runCli(["deal", "--lang", "de"]).code).toBe(2);
+    expect(runCli(["deal", "--lang", "de"]).err).toContain("--lang takes en, ja or fr");
+    expect(runCli(["--bogus", "--lang", "fr"]).err).toMatch(/^hitotsu: option inconnue --bogus/);
   });
 
   it("chooses a language: the flag, then the environment, then the system", () => {
@@ -50,5 +52,7 @@ describe("the command line", () => {
     expect(cliLanguage(undefined, { LANG: "C" }, "ja-JP")).toBe("ja");
     expect(cliLanguage(undefined, {})).toBe("en");
     expect(runCli(["play", "--seed", "42", "--lang", "ja"]).out).toMatch(/^ヒトツ 4人/);
+    expect(cliLanguage(undefined, { LANG: "fr_CA.UTF-8" })).toBe("fr");
+    expect(runCli(["play", "--seed", "42", "--lang", "fr"]).out).toMatch(/^Hitotsu à 4, règles classiques/);
   });
 });

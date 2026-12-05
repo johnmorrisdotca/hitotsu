@@ -1,3 +1,4 @@
+import { CLI_FR } from "./cli-fr.data.ts";
 import { decodeHitotsu, encodeHitotsu } from "./codec.ts";
 import { hitotsuComputer } from "./computer.ts";
 import { HITOTSU_CLASSIC, HITOTSU_PARTY, HITOTSU_SIZES } from "./constants.ts";
@@ -38,7 +39,7 @@ export type CliResult = {
 };
 
 /** The languages the command line speaks. */
-export type CliLanguage = "en" | "ja";
+export type CliLanguage = "en" | "ja" | "fr";
 
 /** Every word the command line says, in both languages. `{n}` and the other braces are filled in when shown. */
 export const CLI_STRINGS: Record<CliLanguage, Record<string, string>> = {
@@ -46,7 +47,7 @@ export const CLI_STRINGS: Record<CliLanguage, Record<string, string>> = {
     unknown: "unknown option {part}",
     needs: "{part} needs a value",
     tryHelp: "Try `hitotsu --help`.",
-    langBad: "--lang takes en or ja",
+    langBad: "--lang takes en, ja or fr",
     seedBad: "--seed takes a whole number from 1 to {most}",
     playersBad: "--players takes a whole number from 2 to 8",
     sizeBad: "--size takes 1 (one hand), 200 or 500",
@@ -81,7 +82,7 @@ Options:
       --saved       play: print the saved game, ready for check, and nothing else
   -j, --json        print JSON
       --stdin       check: read the saved game from standard input
-      --lang L      en or ja (the environment's language if not given)
+      --lang L      en, ja or fr (the environment's language if not given)
   -h, --help        this help
   -v, --version     the version
 
@@ -95,7 +96,7 @@ Examples:
     unknown: "不明なオプションです: {part}",
     needs: "{part} には値が必要です",
     tryHelp: "`hitotsu --help` をご覧ください。",
-    langBad: "--lang は en か ja です",
+    langBad: "--lang は en、ja、fr のどれかです",
     seedBad: "--seed は1〜{most}の整数です",
     playersBad: "--players は2〜8の整数です",
     sizeBad: "--size は 1（1回戦）、200、500のどれかです",
@@ -130,7 +131,7 @@ Examples:
       --saved       play: 保存データだけを表示します（check にそのまま渡せます）
   -j, --json        JSONで表示します
       --stdin       check: 標準入力から保存データを読みます
-      --lang L      en か ja（指定しなければ環境の言語）
+      --lang L      en、ja、fr のどれか（指定しなければ環境の言語）
   -h, --help        このヘルプ
   -v, --version     バージョン
 
@@ -140,6 +141,7 @@ Examples:
   hitotsu play --seed 42 --saved > game.json && hitotsu check game.json
 `,
   },
+  fr: CLI_FR,
 };
 
 /** Put values into a string's braces: `fillIn("Seat {n}", { n: 3 })` is "Seat 3". A brace with no value is left as it is. */
@@ -156,7 +158,8 @@ export function cliLanguage(
   const named = [flag, env.LC_ALL, env.LC_MESSAGES, env.LANG].find(
     (value) => value !== undefined && value !== "" && value !== "C" && value !== "POSIX" && !value.startsWith("C."),
   );
-  return (named ?? locale ?? "en").toLowerCase().startsWith("ja") ? "ja" : "en";
+  const lower = (named ?? locale ?? "en").toLowerCase();
+  return lower.startsWith("ja") ? "ja" : lower.startsWith("fr") ? "fr" : "en";
 }
 
 const FLAGS_WITH_VALUES: Record<string, string> = {
@@ -239,7 +242,7 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
   const t = CLI_STRINGS[language] as Record<string, string>;
   const wrong = (message: string): CliResult => ({ code: 2, out: "", err: `hitotsu: ${message}\n${t.tryHelp}\n` });
   if (asked.wrong !== null) return wrong(fillIn(t[asked.wrong.message] as string, { part: asked.wrong.part }));
-  if (lang !== undefined && lang !== "en" && lang !== "ja") return wrong(t.langBad as string);
+  if (lang !== undefined && lang !== "en" && lang !== "ja" && lang !== "fr") return wrong(t.langBad as string);
   const [command, ...rest] = asked.words;
   if (asked.flags.has("help") || (command === undefined && !asked.flags.has("version")))
     return { code: 0, out: t.usage as string, err: "" };

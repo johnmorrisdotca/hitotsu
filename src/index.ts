@@ -31,4 +31,5 @@ export {
   hitotsuLanguageOf,
   hitotsuStrings,
 } from "./ui/strings.ts";
+export { HITOTSU_STRINGS_FR } from "./ui/strings-fr.ts";
 export * from "./version.ts";

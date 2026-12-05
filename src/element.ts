@@ -362,14 +362,12 @@ export class HitotsuTableElement extends ElementBase {
       const message = error instanceof Error ? error.message : String(error);
       const status = this.ownerDocument.createElement("p");
       status.setAttribute("role", "status");
-      status.textContent =
-        hitotsuLanguageOf(
-          this.closest("[lang]")?.getAttribute("lang") ??
-            this.#options.language ??
-            this.ownerDocument.documentElement.lang,
-        ) === "ja"
-          ? hitotsuStrings("ja").embedError
-          : message;
+      const language = hitotsuLanguageOf(
+        this.closest("[lang]")?.getAttribute("lang") ??
+          this.#options.language ??
+          this.ownerDocument.documentElement.lang,
+      );
+      status.textContent = language === "en" ? message : hitotsuStrings(language).embedError;
       this.replaceChildren(status);
       this.dispatchEvent(new CustomEvent("hitotsu-error", { detail: { message }, bubbles: true, composed: true }));
     }

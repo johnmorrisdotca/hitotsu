@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The table, the card names read to a screen reader and the command line in French: `language: "fr"`, `lang="fr"` or any `fr-*` page, `--lang fr` or a French system. `HITOTSU_STRINGS_FR` is exported, and every line that names a seat agrees with "Vous". Listed beside the English in `docs/strings-fr.md`.
+
 ## [1.6.1] - 2026-11-03
 
 ### Fixed

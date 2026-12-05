@@ -31,7 +31,7 @@ export type HitotsuTableOptions = {
   size?: number;
   /** The seed the deals are shuffled from; a fresh one if not given. */
   seed?: number;
-  /** The language of the table's words, `"en"` or `"ja"`. The page's own (`lang` on the element or an ancestor, or on the document) unless said. */
+  /** The language of the table's words, `"en"`, `"ja"` or `"fr"`. The page's own (`lang` on the element or an ancestor, or on the document) unless said. */
   language?: HitotsuLanguage;
   /** Words to use instead of the built-in ones, over whichever language is in use. */
   strings?: Partial<HitotsuStrings>;

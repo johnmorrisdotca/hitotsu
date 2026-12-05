@@ -11,7 +11,7 @@ Match the colour or the number, and call Hitotsu with one card left. Two to eigh
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/hitotsu/docs/api/main/index.html"><img alt="43.3 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-43.3%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/hitotsu/docs/api/main/index.html"><img alt="44.1 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-44.1%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/hitotsu#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -99,7 +99,7 @@ no script of your own:
   told by colour alone.
 - **A table for any page**, in plain DOM, as a `<hitotsu-table>` tag, and as
   React components for the table and the cards. Light and dark, and themeable.
-- **English and Japanese**, at the table and on the command line, following the
+- **English, Japanese and French**, at the table and on the command line, following the
   page's `lang`.
 - **Card sounds**, optional: cards dealt, played and shuffled, from real
   recordings, fetched only when the first one plays.
@@ -217,7 +217,7 @@ compatible match sizes and frame messages.
 | `width` | display width in pixels, fitting a narrower host |
 | `label` | an optional spoken label for the table |
 | `seed` | the number the deals are shuffled from; a fresh one if not given |
-| `lang` | `ja` for Japanese; the page's language unless said |
+| `lang` | `ja` for Japanese, `fr` for French; the page's language unless said |
 | `sound` | card sounds, when present (`sound="off"` turns them off again) |
 
 Game-setting changes deal again; language, sound and appearance changes preserve play.
@@ -594,7 +594,7 @@ npx @johnmorrisdotca/hitotsu check game.json                 # read it back thro
 | `--saved` | `play`: prints the saved game and nothing else |
 | `--stdin` | `check`: reads the saved game from standard input |
 | `-j`, `--json` | prints JSON |
-| `--lang L` | `en` or `ja` |
+| `--lang L` | `en`, `ja` or `fr` |
 
 The exit code is 0 when all went well, 1 when what was asked for could not be
 done and 2 when the command itself was wrong. The same seed prints the same
@@ -780,11 +780,11 @@ makes.
 
 ## Languages
 
-The table speaks English and Japanese. It follows the page's `lang` (on the
+The table speaks English, Japanese and French. It follows the page's `lang` (on the
 element, an ancestor or the document) unless you say `language: "ja"` when you
 mount it, and the `<hitotsu-table>` tag redraws when `<html lang>` changes, as
 a language chooser does. Card names read to a screen reader follow it too: "red
-five", or 赤の5. The command line takes `--lang`, or the environment's
+five", 赤の5 or « cinq rouge ». The command line takes `--lang`, or the environment's
 language.
 
 ```ts no-check
@@ -799,7 +799,10 @@ hitotsuStrings("ja") === HITOTSU_STRINGS_JA;                   // true
 welcome.** Every Japanese string is listed beside its English in
 [docs/strings-ja.md](./docs/strings-ja.md), and there is an
 [issue template](https://github.com/johnmorrisdotca/hitotsu/issues/new?template=fix-a-translation.md)
-for fixing one. Any other language is a table of your own passed as `strings`.
+for fixing one. The French (`HITOTSU_STRINGS_FR`, `language: "fr"`, `--lang fr`),
+in Canadian French where the wording differs, is listed the same way in
+[docs/strings-fr.md](./docs/strings-fr.md). Any other language is a table of
+your own passed as `strings`.
 
 ## Roadmap
 
@@ -826,6 +829,7 @@ src/
 ├── card-sounds.ts  the "/card-sounds" entry: the table's card sounds, to mute or hand to a table
 ├── card.ts       the deck's own design as shapes: one place decides how a card looks
 ├── cli.ts        the command line as a pure function, with its words in English and Japanese
+├── cli-fr.data.ts  the command line's words in French
 ├── codec.ts      a game as text and back: its table, its seed and every move, played again through the rules
 ├── computer.ts   the computer player, which sees only what a person at the table sees
 ├── constants.ts  how long a game lasts, its "size": 200 or 500 points, or a single hand
@@ -849,6 +853,7 @@ src/
     ├── dom.ts      a few lines of DOM building, so the table needs no framework
     ├── mount.ts    the table itself: mounting it on a page, and the options it takes
     ├── strings.ts  every word the table says, in English and Japanese, which a host page can replace
+    ├── strings-fr.ts  the same words in French
     └── style.ts    the table's look, injected once per document
 ```
 
@@ -961,7 +966,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md). Please follow the [code of conduct](./
 
 ## Changes
 
-See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.6.1: in Japanese on a phone a seat's name such as コンピューター1 stays on one line, with two seats to a row.
+See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.7.0, puts the table, the card names and the command line in French.
 
 ## Licence
 

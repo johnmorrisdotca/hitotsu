@@ -1,3 +1,5 @@
+import { HITOTSU_STRINGS_FR } from "./strings-fr.ts";
+
 /** Every table word, including embed errors; hosts may override them with strings.
  * @example
  * ```ts
@@ -157,11 +159,11 @@ export const HITOTSU_STRINGS_JA: Required<HitotsuStrings> = {
  * console.log(value);
  * ```
  */
-export type HitotsuLanguage = "en" | "ja";
+export type HitotsuLanguage = "en" | "ja" | "fr";
 
-/** The table's words in a language: `HITOTSU_STRINGS` for `"en"`, `HITOTSU_STRINGS_JA` for `"ja"`.
+/** The table's words in a language: `HITOTSU_STRINGS` for `"en"`, `HITOTSU_STRINGS_JA` for `"ja"`, `HITOTSU_STRINGS_FR` for `"fr"`.
  *
- * @param language - English or Japanese for the displayed words.
+ * @param language - English, Japanese or French for the displayed words.
  * @returns The complete native string table for the requested language.
  * @example
  * ```ts
@@ -171,13 +173,13 @@ export type HitotsuLanguage = "en" | "ja";
  * ```
  */
 export function hitotsuStrings(language: HitotsuLanguage): Required<HitotsuStrings> {
-  return language === "ja" ? HITOTSU_STRINGS_JA : HITOTSU_STRINGS;
+  return language === "ja" ? HITOTSU_STRINGS_JA : language === "fr" ? HITOTSU_STRINGS_FR : HITOTSU_STRINGS;
 }
 
-/** The language a language tag such as `"ja"`, `"ja-JP"` or `"en-GB"` asks for: Japanese for any `ja`, English for everything else, and for nothing.
+/** The language a language tag such as `"ja"`, `"ja-JP"` or `"en-GB"` asks for: Japanese for any `ja`, French for any `fr`, English for everything else, and for nothing.
  *
  * @param tag - The language tag to interpret.
- * @returns The language a language tag such as `"ja"`, `"ja-JP"` or `"en-GB"` asks for: Japanese for any `ja`, English for everything else, and for nothing.
+ * @returns The language a language tag such as `"ja"`, `"ja-JP"` or `"en-GB"` asks for: Japanese for any `ja`, French for any `fr`, English for everything else, and for nothing.
  * @example
  * ```ts
  * import { hitotsuLanguageOf } from "@johnmorrisdotca/hitotsu";
@@ -186,5 +188,5 @@ export function hitotsuStrings(language: HitotsuLanguage): Required<HitotsuStrin
  * ```
  */
 export function hitotsuLanguageOf(tag: string | null | undefined): HitotsuLanguage {
-  return /^ja(?:[-_]|$)/i.test(tag ?? "") ? "ja" : "en";
+  return /^ja(?:[-_]|$)/i.test(tag ?? "") ? "ja" : /^fr(?:[-_]|$)/i.test(tag ?? "") ? "fr" : "en";
 }
