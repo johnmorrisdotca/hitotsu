@@ -105,7 +105,7 @@ let table = null;
 // The sounds are the package's own, off until the Sound switch says On.
 const sounds = createCardSounds({ muted: true });
 
-const language = familyLanguage({
+const language = globalThis.familyLanguage({
   id: "hitotsu",
   words: WORDS,
   onChange: () => {

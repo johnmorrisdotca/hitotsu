@@ -257,7 +257,7 @@ export function mountHitotsu(target: HTMLElement, options: HitotsuTableOptions =
         if (way.colour !== undefined)
           bar.append(
             press(t.colour[way.colour], way, {
-              "data-colour": true,
+              "data-colour": way.colour,
               style: `background:${HITOTSU_COLOUR_LOOK[way.colour].fill}`,
             }),
           );
@@ -317,6 +317,7 @@ export function mountHitotsu(target: HTMLElement, options: HitotsuTableOptions =
                 ? `${t.yourTurn}${language === "ja" ? "。" : ". "}${t.follow(t.colour[game.colour])}`
                 : t.toPlay(name(game.toPlay));
 
+    const stockCount = t.stock(game.stock.length);
     const stock = h(
       "button",
       {
@@ -324,17 +325,20 @@ export function mountHitotsu(target: HTMLElement, options: HitotsuTableOptions =
         class: "ht-stock",
         "data-testid": "ht-stock",
         disabled: drawMove === null,
-        "aria-label": t.draw,
+        "aria-label": `${stockCount} · ${t.draw}`,
         onclick: () => drawMove !== null && play(drawMove),
       },
       cardElement(null),
-      h("span", {}, t.stock(game.stock.length)),
+      h("span", {}, stockCount),
     );
     const inPlay =
       top === null
         ? h("span", { class: "ht-card", "aria-hidden": "true", style: "visibility:hidden" })
         : cardElement(top, top[0] === "W" ? game.colour : undefined);
-    if (top !== null) inPlay.setAttribute("aria-label", hitotsuWords(top, language));
+    if (top !== null) {
+      inPlay.setAttribute("role", "img");
+      inPlay.setAttribute("aria-label", hitotsuWords(top, language));
+    }
     const pile = h("span", { class: "ht-pile", "data-testid": "ht-pile" }, inPlay, h("span", {}, t.inPlay));
     refill(
       root,

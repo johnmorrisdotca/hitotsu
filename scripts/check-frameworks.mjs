@@ -238,6 +238,7 @@ for (const [name, project] of Object.entries(projects)) {
 // Open each built page in a browser and play: the table has to mount, and a tap on a card or the
 // stock has to change the hand or hand the turn on.
 if (process.env.HITOTSU_BROWSER !== undefined) {
+  const baseURL = `http://check.test:${process.env.HITOTSU_TEST_PORT ?? "8551"}`;
   const { chromium, webkit } = createRequire(import.meta.url)(
     process.env.HITOTSU_BROWSER === "1" ? "@playwright/test" : process.env.HITOTSU_BROWSER,
   );
@@ -254,11 +255,11 @@ if (process.env.HITOTSU_BROWSER !== undefined) {
   ]) {
     const browser = await launcher.launch();
     for (const [name, out] of built) {
-      const context = await browser.newContext({ viewport: { width: 390, height: 800 } });
+      const context = await browser.newContext({ baseURL, viewport: { width: 390, height: 800 } });
       const tab = await context.newPage();
       const errors = [];
       tab.on("pageerror", (error) => errors.push(String(error)));
-      await tab.route("http://check.test/**", (route) => {
+      await tab.route("/**", (route) => {
         let file = join(out, decodeURIComponent(new URL(route.request().url()).pathname));
         if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
         if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -267,7 +268,7 @@ if (process.env.HITOTSU_BROWSER !== undefined) {
           contentType: types[extname(file)] ?? "application/octet-stream",
         });
       });
-      await tab.goto("http://check.test/");
+      await tab.goto("/");
       await tab.waitForSelector(".ht-root .ht-hand button", { timeout: 60000 });
       const hand = tab.locator(".ht-hand button");
       await tab.waitForFunction(

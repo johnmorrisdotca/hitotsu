@@ -18,9 +18,11 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: pnpm build
   demo:
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --shm-size=1g
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -29,9 +31,10 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium webkit
-      - name: The demo, played in Chromium and WebKit at a phone's width and a desk's
+      - name: Browser flows, screenshots and accessibility in Chromium and WebKit
         run: pnpm test:demo
+        env:
+          HITOTSU_TEST_PORT: "8551"
   package:
     runs-on: ${{ matrix.os }}
     strategy:
@@ -67,6 +70,7 @@ jobs:
         run: node scripts/check-frameworks.mjs
         env:
           HITOTSU_BROWSER: "1"
+          HITOTSU_TEST_PORT: "8551"
   readme:
     runs-on: ubuntu-latest
     steps:

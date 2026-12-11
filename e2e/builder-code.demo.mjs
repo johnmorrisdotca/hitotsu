@@ -21,7 +21,7 @@ const TYPES = {
 };
 
 async function serve(page) {
-  await page.route("http://builder.test/**", (route) => {
+  await page.route("/**", (route) => {
     const { pathname } = new URL(route.request().url());
     const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -40,7 +40,7 @@ test("changing an option rewrites the code, and the preview follows it", async (
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await serve(page);
-  await page.goto("http://builder.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-code")).not.toHaveText("");
 
   // Every button group of choices on the page, whichever options this package offers: press one not yet pressed.
@@ -83,7 +83,7 @@ test("changing an option rewrites the code, and the preview follows it", async (
 test("every format the page offers writes code for the same choices", async ({ page }) => {
   test.setTimeout(60000);
   await serve(page);
-  await page.goto("http://builder.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-code")).not.toHaveText("");
   const tabs = page.locator("#bld-formats [data-format]");
   const seen = new Set();

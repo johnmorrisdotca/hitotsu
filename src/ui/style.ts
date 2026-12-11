@@ -56,6 +56,8 @@ export const CSS = `
 .ht-actions button[data-strong] { background: var(--ht-accent); color: var(--ht-accent-ink); border-color: var(--ht-accent); }
 .ht-actions button[data-on] { background: var(--ht-ink); color: var(--ht-surface); }
 .ht-actions button[data-colour] { color: #fff; border-color: transparent; }
+.ht-actions button[data-colour="Y"] { color: #1f1a12; }
+.ht-actions button[data-colour="G"] { color: #000; }
 @media (prefers-reduced-motion: reduce) { .ht-hand button { transition: none; } }
 `;
 

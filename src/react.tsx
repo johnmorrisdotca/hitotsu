@@ -76,6 +76,7 @@ export function HitotsuCardDrawing({ card, called }: { card: HitotsuCard | null;
   return (
     <>
       {hitotsuCardShapes(card, called).map((shape, at) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: Stateless SVG layers are painted in drawing order.
         <Shape key={at} shape={shape} />
       ))}
     </>
@@ -130,6 +131,7 @@ const OPTION_NAMES = [
   "seed",
   "language",
   "strings",
+  "cloth",
   "sound",
   "computerMs",
   "theme",

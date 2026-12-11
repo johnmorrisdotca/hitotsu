@@ -1,7 +1,10 @@
 node_modules/
+coverage/
 dist/
 site/
 test-results/
 playwright-report/
 .readme-examples/
 .docs-examples/
+.env*
+!.env.example

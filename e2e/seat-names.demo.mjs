@@ -10,7 +10,7 @@ const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
 
 async function open(page, query) {
-  await page.route("http://seats.test/**", (route) => {
+  await page.route("/**", (route) => {
     const { pathname } = new URL(route.request().url());
     const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -19,7 +19,7 @@ async function open(page, query) {
       contentType: TYPES[file.slice(file.lastIndexOf("."))] ?? "application/octet-stream",
     });
   });
-  await page.goto(`http://seats.test/?seed=2026&help=off&${query}`);
+  await page.goto(`/?seed=2026&help=off&${query}`);
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   await expect(page.locator(".ht-seat").first()).toBeVisible();
 }

@@ -1,7 +1,7 @@
 // Builds the static demo for GitHub Pages into ./site: the table's page and the API reference, each put together
 // from the family's shared header and footer (scripts/family-template.mjs, which every package shares unchanged)
 // and this package's own body, the two stylesheets, and the compiled library.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 import { apiBody } from "./api.mjs";
 import {
@@ -42,6 +42,8 @@ ${body}
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 for (const file of ["family.css", "hitotsu.css", "page.js"]) cpSync(`demo/${file}`, `site/${file}`);
+// The family stylesheet is copied into the demo, builder and docs. Keep its muted text above 4.5:1 in light mode.
+appendFileSync("site/family.css", "\n:root { --muted: #62665f; }\n");
 cpSync("dist", "site/dist", { recursive: true });
 
 writeFileSync(

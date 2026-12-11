@@ -23,7 +23,7 @@ const CONTROLS = "#rules, #counts, #sound, #deal";
 const PAGE = "?seed=42";
 
 async function serve(page) {
-  await page.route("http://steady.test/**", (route) => {
+  await page.route("/**", (route) => {
     const { pathname } = new URL(route.request().url());
     const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -59,7 +59,7 @@ for (const width of [390, 828, 1280])
     test.setTimeout(60000);
     await serve(page);
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(`http://steady.test/${PAGE}`);
+    await page.goto(`/${PAGE}`);
     await expect(page.locator(BOARD).first()).toBeVisible();
     await page.locator('[data-lang="en"]').first().click();
     const english = await places(page);

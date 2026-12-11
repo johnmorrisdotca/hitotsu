@@ -115,9 +115,10 @@ and zeros.
 ### Commands and rules
 
 ```sh
-pnpm check            # lint, types and tests: the same as CI
+pnpm check            # Biome, strict types, build, coverage, package and size checks
+pnpm test:coverage    # Vitest and the V8 coverage floor
 pnpm site             # builds the demo into ./site
-pnpm test:demo        # the demo, tapped through in a real browser
+HITOTSU_TEST_PORT=8551 pnpm test:demo  # Playwright flows, screenshots and axe
 pnpm test:cli         # the command line, as a child process
 pnpm test:package     # packed, installed from the tarball, and used as published
 pnpm test:frameworks  # the README's examples built in React, Vue, Svelte, Angular and a plain page

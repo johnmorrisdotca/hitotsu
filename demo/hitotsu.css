@@ -44,6 +44,17 @@ nav {
 .setup .fam-row {
   gap: 8px 14px;
 }
+/* Keep the same two rows when the longer Japanese controls cannot share one line. */
+@media (min-width: 701px) and (max-width: 940px) {
+  .setup > .fam-row {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: start;
+  }
+  .setup #deal {
+    justify-self: start;
+  }
+}
 /* Two lines kept for the rules' note in either language, so choosing a rule never moves the table. */
 .rules-note {
   min-height: 2.7em;

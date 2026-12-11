@@ -25,7 +25,7 @@ async function open(page, address = "?lang=en") {
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
-  await page.route("http://hitotsu.test/**", (route) => {
+  await page.route("/**", (route) => {
     const { pathname } = new URL(route.request().url());
     const file = join(site, pathname === "/" ? "index.html" : pathname);
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -37,7 +37,7 @@ async function open(page, address = "?lang=en") {
   await page.addInitScript(() => {
     window.hitotsuDelay = 60;
   });
-  await page.goto(`http://hitotsu.test/${address}`);
+  await page.goto(`/${address}`);
   if (!address.startsWith("api")) await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   else await expect(page.locator("h1")).toBeVisible();
   return errors;
@@ -293,7 +293,7 @@ test("in Japanese the tag says so, and the same deal stays on the table", async 
 
 test("the tag works on a page of its own: <hitotsu-table>, its attributes and its event", async ({ page }) => {
   const errors = await open(page, "?lang=en");
-  await page.route("http://hitotsu.test/tag.html", (route) =>
+  await page.route("/tag.html", (route) =>
     route.fulfill({
       contentType: "text/html",
       body: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body>
@@ -305,7 +305,7 @@ test("the tag works on a page of its own: <hitotsu-table>, its attributes and it
         </script></body></html>`,
     }),
   );
-  await page.goto("http://hitotsu.test/tag.html");
+  await page.goto("/tag.html");
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   await expect(seats(page)).toHaveCount(3);
   await expect(page.locator(".ht-hand button")).toHaveCount(5);
