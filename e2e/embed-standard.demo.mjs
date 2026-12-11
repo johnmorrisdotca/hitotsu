@@ -41,7 +41,7 @@ test("presentation changes keep the native hand, score, moves and handle", async
     const handle = table.table;
     table.theme = "dark";
     table.sound = false;
-    table.options = { computerMs: 1000000, onMove: () => {} };
+    table.options = { computerMs: 1000000, onMove: () => undefined };
     table.label = "Article game";
     table.lang = "ja";
     await Promise.resolve();

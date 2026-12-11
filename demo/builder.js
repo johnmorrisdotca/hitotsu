@@ -205,7 +205,11 @@ mounted = builder.mount({
   renderPreview: ({ stage, attrs, settings, note, say }) => {
     if (problem(settings) !== null) {
       note.textContent = say(problem(settings));
-      return { destroy() {} };
+      return {
+        destroy() {
+          // An invalid preview has no element or observer to remove.
+        },
+      };
     }
     const table = globalThis.document.createElement("hitotsu-table");
     for (const [name, value] of attrs) table.setAttribute(name, value);
