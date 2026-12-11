@@ -131,6 +131,7 @@ const OPTION_NAMES = [
   "seed",
   "language",
   "strings",
+  "cloth",
   "sound",
   "computerMs",
   "theme",

@@ -948,16 +948,36 @@ Hitotsu is one of thirty-two packages, each made for the same site, each at
 
 ## Development
 
+Biome checks formatting and lint. `pnpm check` also runs strict TypeScript, the
+build, Vitest with a V8 coverage floor, and checks the packed package and source
+file sizes. CI runs the Playwright demo separately with axe accessibility checks
+and Linux desktop Chromium screenshot baselines.
+
+Biomeで書式と静的解析を確認します。`pnpm check` ではTypeScriptの厳格な型検査、
+ビルド、Vitestのカバレッジ下限、配布パッケージとソースのサイズも確認します。
+CIではPlaywrightでデモを操作し、axeとスクリーンショットで検証します。
+
 ```sh
 pnpm install
-pnpm check              # lint, types and tests: the same as CI
+pnpm check              # the same package gate as CI
+pnpm lint               # Biome formatting and lint checks
+pnpm format             # apply formatting and safe lint fixes
+pnpm test:coverage      # Vitest and the V8 coverage floor
 pnpm site               # build the demo into ./site, then serve it
-pnpm test:demo          # build the demo and tap through it in a real browser
+HITOTSU_TEST_PORT=8551 pnpm test:demo  # browser flows, screenshots and axe
 pnpm test:cli           # the command line, as a child process
 pnpm test:package       # pack it, install the tarball, and use it as published
 pnpm test:frameworks    # the framework examples, built from the packed tarball and played
 pnpm test:readme        # run every example in this README against the built package
 pnpm screenshots:readme # take the README's pictures from the built demo, in light and dark
+```
+
+Use the port assigned to your worktree if it differs from 8551. For an intended
+visual change, regenerate the baselines using the same Playwright container as CI
+and review the PNGs in `e2e/site-quality.demo.mjs-snapshots/`.
+
+```sh
+HITOTSU_TEST_PORT=8551 pnpm test:demo e2e/site-quality.demo.mjs --project=chromium-desk --update-snapshots
 ```
 
 ## Contributing

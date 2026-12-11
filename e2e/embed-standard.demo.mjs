@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 async function serve(page) {
-  await page.route("http://hitotsu.test/**", (route) => {
+  await page.route("/**", (route) => {
     const { pathname } = new URL(route.request().url());
     const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -19,7 +19,7 @@ test("builder covers all table settings and all host formats in Japanese", async
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await serve(page);
-  await page.goto("http://hitotsu.test/builder.html?lang=ja");
+  await page.goto("/builder.html?lang=ja");
   await expect(page.locator("#bld-stage .ht-seat")).toHaveCount(4);
   await expect(page.locator("#bld-preview-title")).toHaveText("プレビュー");
   await page.locator('#bld-makers [data-maker="table"]').click();
@@ -32,7 +32,7 @@ test("builder covers all table settings and all host formats in Japanese", async
 });
 test("presentation changes keep the native hand, score, moves and handle", async ({ page }) => {
   await serve(page);
-  await page.goto("http://hitotsu.test/embed/?seed=42&size=small&computers=1");
+  await page.goto("/embed/?seed=42&size=small&computers=1");
   const result = await page.locator("hitotsu-table").evaluate(async (table) => {
     const native = table.table;
     const game = table.game;
@@ -69,7 +69,7 @@ test("presentation changes keep the native hand, score, moves and handle", async
 });
 test("legacy numeric sizes and explicit points use native match targets", async ({ page }) => {
   await serve(page);
-  await page.goto("http://hitotsu.test/embed/?size=200&seed=42&computers=7");
+  await page.goto("/embed/?size=200&seed=42&computers=7");
   await expect(page.locator(".ht-seat")).toHaveCount(8);
   expect(await page.locator("hitotsu-table").evaluate((table) => table.game.size)).toBe(200);
   const value = await page.locator("hitotsu-table").evaluate(async (table) => {
@@ -82,7 +82,7 @@ test("legacy numeric sizes and explicit points use native match targets", async 
 });
 test("custom shadow-root tables retain private names but events redact them", async ({ page }) => {
   await serve(page);
-  await page.goto("http://hitotsu.test/embed/?seed=42");
+  await page.goto("/embed/?seed=42");
   const result = await page.evaluate(async () => {
     const { defineTable } = await import("../dist/element.js");
     defineTable("article-cards");
@@ -133,7 +133,7 @@ test("invalid local choices report a visible error and recover", async ({ page }
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await serve(page);
-  await page.goto("http://hitotsu.test/embed/?seed=42");
+  await page.goto("/embed/?seed=42");
   await page.locator("hitotsu-table").evaluate((table) => {
     table.computers = 9;
   });
@@ -146,7 +146,7 @@ test("invalid local choices report a visible error and recover", async ({ page }
 });
 test("native set changes words without restarting and booleans reflect off aliases", async ({ page }) => {
   await serve(page);
-  await page.goto("http://hitotsu.test/embed/?seed=42");
+  await page.goto("/embed/?seed=42");
   const result = await page.locator("hitotsu-table").evaluate(async (table) => {
     const handle = table.table;
     const game = handle.game();
@@ -161,26 +161,28 @@ test("native set changes words without restarting and booleans reflect off alias
   expect(result.kept).toBe(true);
   expect(result.off).toBe("0");
 });
-test("copied iframe forwards JSON events without names or storage", async ({ page }) => {
+test("copied iframe forwards JSON events without names or storage", async ({ page, baseURL }) => {
   await serve(page);
-  await page.goto("http://hitotsu.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage .ht-seat")).toHaveCount(4);
   await page.locator('#bld-formats [data-format="iframe"]').click();
   const code = (await page.locator("#bld-code").textContent())
-    .replaceAll("https://johnmorrisdotca.github.io/hitotsu/", "http://hitotsu.test/")
+    .replaceAll("https://johnmorrisdotca.github.io/hitotsu/", `${baseURL}/`)
     .replace('loading="lazy"', "");
-  await page.route("http://article.test/", (route) =>
+  const article = new URL(baseURL);
+  article.hostname = "article.test";
+  await page.route(article.href, (route) =>
     route.fulfill({
       contentType: "text/html",
       body: `<style>body{margin:0;width:320px}</style><script>window.messages=[];addEventListener('message',e=>messages.push(e.data));</script>${code}`,
     }),
   );
-  await page.goto("http://article.test/");
+  await page.goto(article.href);
   await expect(page.frameLocator("iframe").locator(".ht-seat")).toHaveCount(4);
   await expect
     .poll(() => page.evaluate(() => globalThis.messages.some((message) => message.type === "hitotsu-load")))
     .toBe(true);
-  const frame = page.frames().find((frame) => frame.url().includes("hitotsu.test/embed/"));
+  const frame = page.frames().find((frame) => frame.url().startsWith(`${baseURL}/embed/`));
   expect(
     await frame.evaluate(
       () =>
@@ -189,9 +191,7 @@ test("copied iframe forwards JSON events without names or storage", async ({ pag
         globalThis.localStorage.length === 0,
     ),
   ).toBe(true);
-  await page.goto(
-    "http://hitotsu.test/embed/?computers=99&points=7&seed=-1&lang=bad&width=Infinity&players=Private&label=%3Cimg%3E",
-  );
+  await page.goto("/embed/?computers=99&points=7&seed=-1&lang=bad&width=Infinity&players=Private&label=%3Cimg%3E");
   await expect(page.locator(".ht-seat")).toHaveCount(4);
   await expect(page.locator("hitotsu-table")).toHaveAttribute("aria-label", "<img>");
   for (const name of ["computers", "points", "seed", "lang", "width", "players"])
@@ -201,7 +201,7 @@ test("the cloth attribute lays the felt in each of the five and keeps the game; 
   page,
 }) => {
   await serve(page);
-  await page.goto("http://hitotsu.test/embed/?seed=42&cloth=blue&computers=1");
+  await page.goto("/embed/?seed=42&cloth=blue&computers=1");
   const table = page.locator("hitotsu-table");
   await expect(table).toHaveAttribute("cloth", "blue");
   await expect(table.locator(".ht-felt")).toBeVisible();
@@ -221,6 +221,6 @@ test("the cloth attribute lays the felt in each of the five and keeps the game; 
   expect(await table.evaluate((el) => el.game.seed)).toBe(game);
   await table.evaluate((el) => el.removeAttribute("cloth"));
   await expect.poll(felt).not.toBe("#e2ba7a");
-  await page.goto("http://hitotsu.test/embed/?cloth=plaid");
+  await page.goto("/embed/?cloth=plaid");
   await expect(page.locator("hitotsu-table")).not.toHaveAttribute("cloth", /./);
 });

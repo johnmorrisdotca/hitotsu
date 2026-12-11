@@ -6,7 +6,7 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],
-      thresholds: { lines: 56, branches: 56, functions: 63, statements: 55 },
+      thresholds: { lines: 94, branches: 84, functions: 91, statements: 91 },
     },
   },
 });
