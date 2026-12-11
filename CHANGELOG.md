@@ -9,6 +9,7 @@ All notable changes to this project are written here. The format follows
 ### Fixed
 
 - The demo and docs have higher text contrast. The table exposes the card in play and the remaining draw count to assistive technology, and the standalone embed has a heading and main landmark.
+- Switching between English and Japanese keeps the table and setup controls steady at tablet widths.
 - The React table applies the `cloth` option to the felt.
 
 ## [1.7.0] - 2026-12-06

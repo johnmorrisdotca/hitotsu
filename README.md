@@ -963,7 +963,7 @@ pnpm check              # the same package gate as CI
 pnpm lint               # Biome formatting and lint checks
 pnpm format             # apply formatting and safe lint fixes
 pnpm test:coverage      # Vitest and the V8 coverage floor
-pnpm site               # build the demo into ./site, then serve it
+pnpm site               # build the static demo into ./site
 HITOTSU_TEST_PORT=8551 pnpm test:demo  # browser flows, screenshots and axe
 pnpm test:cli           # the command line, as a child process
 pnpm test:package       # pack it, install the tarball, and use it as published
