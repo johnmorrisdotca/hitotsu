@@ -5,6 +5,8 @@
 <p align="center"><strong>The colour-card game, with the house rules people actually play.</strong><br>
 Match the colour or the number, and call Hitotsu with one card left. Two to eight players, a computer for any seat, a table for several devices, and a deck of its own.</p>
 
+<p align="center" lang="ja"><strong>ふだん遊ばれているハウスルールで楽しめる、色を合わせるカードゲームです。</strong><br>色か数字を合わせ、手札が1枚になったら「ヒトツ！」と言います。2〜8人で遊べて、どの席にもコンピューターを置けます。複数の端末で遊べるテーブルと、専用のデッキもあります。</p>
+
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/hitotsu/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/hitotsu/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/hitotsu"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/hitotsu?color=2f5d4a"></a>
@@ -25,6 +27,7 @@ Match the colour or the number, and call Hitotsu with one card left. Two to eigh
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hitotsu/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, in English, a few turns into a classic game for four: the page header with the language chooser, Docs and API reference links, five cloth patches and the Help switch, the choices of rules, computers and sound, the seats along the top (You outlined because it is your turn, and three computers), the stock face down and a card in play on the green felt, and your hand with the cards that may be played glowing" width="600">
 </picture>
 <br><em>The demo on a desk: a classic game for four, three turns in.</em>
+<br><em>パソコンでのデモです。4人でクラシックルールを遊び始めて3手目です。</em>
 </td>
 <td align="center" valign="top">
 <picture>
@@ -32,6 +35,7 @@ Match the colour or the number, and call Hitotsu with one card left. Two to eigh
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hitotsu/main/docs/images/hero-phone-light.webp" alt="The demo on a phone, in Japanese, in party mode: the four seats, the stock and a red draw two in play on the green felt, the status line in Japanese, and a hand of three cards with the wild draw four glowing, and the four colours to choose from under it" width="190">
 </picture>
 <br><em>On a phone, in Japanese, in the device's light or dark.</em>
+<br><em>スマートフォンでは、日本語で、端末のライト・ダーク設定に合わせて表示します。</em>
 </td>
 </tr>
 </table>
@@ -41,7 +45,10 @@ Match the colour or the number, and call Hitotsu with one card left. Two to eigh
 left. It began as the colour-card game on [Itsutsu](https://itsutsu.com/games/hitotsu),
 a site for board and table games, which uses this package for its rules, its
 computer player, its tables on several devices and its cards.
-## In 30 seconds
+
+*Hitotsu* は日本語の「一つ」で、手札が1枚になったときの掛け声です。もともとはボードゲームやテーブルゲームを遊べるサイト [Itsutsu](https://itsutsu.com/games/hitotsu) の色を合わせるカードゲームです。同サイトではルール、コンピューター、複数の端末で遊ぶテーブル、カードにこのパッケージを使っています。
+
+## In 30 seconds / 30秒で試す
 
 ```sh
 npm install @johnmorrisdotca/hitotsu    # or pnpm add, or yarn add
@@ -56,60 +63,78 @@ mountHitotsu(document.getElementById("table")!, { rules: HITOTSU_PARTY });
 That is a whole table: you and three computers, with the party rules. Or with
 no script of your own:
 
+これだけで、自分とコンピューター3人がパーティールールで遊べるテーブルができます。自分でスクリプトを書かずに置くこともできます。
+
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hitotsu@1/dist/element-define.js"></script>
 <hitotsu-table rules="party" computers="3"></hitotsu-table>
 ```
 
-## Who it is for
+## Who it is for / こんな方に
 
 - **Anybody putting a card game on a page.** The rules, the deal, the turn
   order, the scoring and a computer player are done, and so is a table to play
   it at. You can take all of it, or only the rules and draw your own.
+  **ページにカードゲームを載せたい方。** ルール、カードの配り方、順番、得点、コンピューター、遊ぶためのテーブルまでそろっています。すべて使うことも、ルールだけを使って画面を自分で作ることもできます。
 - **Games sites and apps.** A table for several devices checks what arrives
   over the wire, and a saved game cannot hold a position the rules would not
   reach.
+  **ゲームサイトやアプリ。** 複数の端末で遊ぶテーブルは、通信で受け取ったデータを確かめます。ルール上あり得ない局面は保存データに入りません。
 - **Bots and research.** Pure functions over plain data: play a thousand games
   in a loop, and replay any one from its seed.
+  **ボットや研究。** 単純なデータを純粋関数で扱います。ループで千回対戦し、どのゲームもシードから再現できます。
 - **Teaching.** The rules are a few hundred lines you can read, with their
   tests beside them.
+  **授業や学習。** ルールは数百行で読めます。テストも同じ場所にあります。
 
-## Features
+## Features / 特長
 
 - **The familiar game.** Numbers in four colours, Skip, Reverse, Draw Two,
   Wild and Wild Draw Four; the call with one card left, and two cards for
   forgetting it. Scored by the cards left in the other hands, to 200 or 500
   points, or a single hand.
+  **おなじみの遊び方。** 4色の数字カードに、スキップ、リバース、ドローツー、ワイルド、ワイルドドローフォーがあります。手札が1枚になったら「ヒトツ！」と言い、忘れると2枚引きます。ほかの人の手札に残ったカードを得点にし、200点か500点を目指すか、1回戦だけ遊びます。
 - **The house rules, as options.** Stacking draw cards (the same card, or any
   on any), jump-in, sevens and zeros, draw until you can play, and the Wild
   Draw Four challenged or played without bluffing. `HITOTSU_CLASSIC` and
   `HITOTSU_PARTY` are ready-made; mix your own.
+  **ハウスルールをオプションで選べます。** ドローカードの重ね出し（同じカードだけ、またはどの組み合わせでも）、割り込み、7と0の手札移動、出せるまで引くルール、ワイルドドローフォーへの挑戦やブラフなしの設定があります。用意されている `HITOTSU_CLASSIC` と `HITOTSU_PARTY` のほか、自分で組み合わせることもできます。
 - **Pure and replayable.** Every function takes a game and returns a new one.
   A game is its set-up, a seed and its moves, kept as one line of text and read
   back by playing the moves again through the rules, so a saved game can never
   hold a position the rules would not reach.
+  **純粋関数で進め、再現できます。** どの関数もゲームの状態を受け取り、新しい状態を返します。設定、シード、手順を1行のテキストに保存し、読み込むときにルールどおりに手順を再現します。ルール上あり得ない局面は保存データに入りません。
 - **A computer player** that stacks rather than takes, challenges a big hand's
   Wild Draw Four, saves its wilds, never bluffs and always calls. It sees only
   what a player at the table could.
+  **コンピューター。** 引く代わりにドローカードを重ね、手札が多い相手のワイルドドローフォーには挑戦し、ワイルドは温存します。ブラフはせず、手札が1枚になったら必ず「ヒトツ！」と言います。テーブルにいる人と同じ情報だけを見ます。
 - **Ready for several devices.** `readTableSetUp`, `startTable` and
   `readTableMove` check what arrives over the wire, and jumping in, a race no
   server can referee fairly, is taken off.
+  **複数の端末に対応しています。** `readTableSetUp`、`startTable`、`readTableMove` は通信で受け取ったデータを確かめます。割り込みは、どちらが早かったかをサーバーで公平に判定できないため無効になります。
 - **A deck of its own**, drawn as SVG: each colour carries one of the five
   elements in its corners (火 fire, 土 earth, 木 wood, 水 water), so no card is
   told by colour alone.
+  **SVG で描いた専用デッキ。** 色ごとに五行のうち一つ（火・土・木・水）をカードの隅に入れているので、色だけに頼らず見分けられます。
 - **A table for any page**, in plain DOM, as a `<hitotsu-table>` tag, and as
   React components for the table and the cards. Light and dark, and themeable.
+  **どのページにも置けるテーブル。** DOM を直接使う方法、`<hitotsu-table>` タグ、テーブルとカードを表示する React コンポーネントが使えます。ライト・ダーク表示に対応し、見た目も変えられます。
 - **English, Japanese and French**, at the table and on the command line, following the
   page's `lang`.
+  **英語、日本語、フランス語。** テーブルとコマンドラインに対応しており、ページの `lang` に従います。
 - **Card sounds**, optional: cards dealt, played and shuffled, from real
   recordings, fetched only when the first one plays.
+  **カードの効果音。** 配る音、出す音、シャッフルする音には実際の録音を使います。効果音は任意で、最初に音を鳴らすときに読み込みます。
 - **A command line**, `hitotsu`, that deals a game, lets computers play it out
   and reads a saved game back through the rules.
+  **コマンドライン。** `hitotsu` でカードを配り、コンピューターに最後まで遊ばせ、ゲームの保存データをルールどおりに再現できます。
 
 
-### What's in it
+### What's in it / 画面で見る
 
 Each picture is the real table, drawn by the package and taken from [the demo](https://johnmorrisdotca.github.io/hitotsu/) with `pnpm screenshots:readme`, in light and dark.
+
+どの画像も、パッケージが描いた実際のテーブルです。[デモ](https://johnmorrisdotca.github.io/hitotsu/)から `pnpm screenshots:readme` でライトとダークの両方を撮っています。
 
 <table>
 <tr>
@@ -119,6 +144,7 @@ Each picture is the real table, drawn by the package and taken from [the demo](h
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hitotsu/main/docs/images/table-desk-light.webp" alt="A table of four on a desk after three turns of a classic game: the seats along the top (You, Computer 1, 2 and 3, with their card counts and points, and You outlined because it is your turn), the draw stock face down and a green four in play on a dark green felt, the line Your turn. Play green, the same number or symbol, or a wild, and your hand of four cards with the playable ones glowing" width="400">
 </picture>
 <br><em><strong>The table.</strong> The seats, the stock and the pile, and your hand with the cards you may play glowing.</em>
+<br><em><strong>テーブル。</strong> 各席、山札、捨て札の山が並び、手札のうち出せるカードが光ります。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -126,6 +152,7 @@ Each picture is the real table, drawn by the package and taken from [the demo](h
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hitotsu/main/docs/images/eight-players-desk-light.webp" alt="The largest table on a desk: eight seats at the top, seven in a row and Computer 7 below (You and Computer 1 to 7, each with seven cards and 0 points), the draw stock and a yellow four in play on the green felt, the line Your turn. Play yellow, the same number or symbol, or a wild, and a hand of seven cards with three glowing" width="400">
 </picture>
 <br><em><strong>Up to eight players.</strong> You and seven computers; the seats wrap on a narrow screen.</em>
+<br><em><strong>最大8人。</strong> 自分とコンピューター7人で遊べます。画面が狭いときは席が次の行に並びます。</em>
 </td>
 </tr>
 <tr>
@@ -135,6 +162,7 @@ Each picture is the real table, drawn by the package and taken from [the demo](h
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hitotsu/main/docs/images/party-phone-light.webp" alt="Party mode on a phone, a table of six: the seats in three rows of two, the draw stock with 77 cards left and a yellow four in play, the status line Your turn, a hand of five cards with the wild draw four glowing, and four round buttons to choose the colour: red, yellow, green and blue" width="240">
 </picture>
 <br><em><strong>Party mode.</strong> Stacking draw cards, jumping in, and sevens and zeros; a wild asks for its colour.</em>
+<br><em><strong>パーティーモード。</strong> ドローカードの重ね出し、割り込み、7と0の手札移動が使えます。ワイルドを出すと色を選びます。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -142,6 +170,7 @@ Each picture is the real table, drawn by the package and taken from [the demo](h
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hitotsu/main/docs/images/deck-desk-light.webp" alt="The whole deck of 108 cards in rows: zero to nine, skip, reverse and draw two in red, yellow, green and blue, each with an element character in the corners (火 fire on red, 土 earth on yellow, 木 wood on green, 水 water on blue), then the wilds with 五 and the wild draw fours, and the dark back of a card with the circle of four colours and 一つ" width="400">
 </picture>
 <br><em><strong>The deck.</strong> Four colours with an element in the corners, so no card is told by colour alone, and the wilds.</em>
+<br><em><strong>デッキ。</strong> 4色には隅に五行の文字があり、色だけに頼らずカードを見分けられます。ワイルドもあります。</em>
 </td>
 </tr>
 <tr>
@@ -151,6 +180,7 @@ Each picture is the real table, drawn by the package and taken from [the demo](h
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hitotsu/main/docs/images/set-up-desk-light.webp" alt="The demo's choices on a desk: the rules (Classic chosen, Party), the number of computers (1, 3 chosen, 5, 7), the Sound switch (Off chosen, On), the Deal again button, and the line Classic: seven cards, one hand; match the colour or the number; draw cards may not be stacked" width="400">
 </picture>
 <br><em><strong>The options.</strong> Classic or party rules, one to seven computers, and sound.</em>
+<br><em><strong>設定。</strong> クラシックかパーティーのルール、コンピューター1〜7人、効果音を選べます。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -158,13 +188,14 @@ Each picture is the real table, drawn by the package and taken from [the demo](h
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hitotsu/main/docs/images/using-it-desk-light.webp" alt="The demo's Using it panel on a desk: the table as a tag with its script line, as a script call to mountHitotsu, and the same deal on the command line, each in a box with a Copy button" width="400">
 </picture>
 <br><em><strong>The code behind the table.</strong> The panel shows the tag, the script and the command line that make the game on the screen.</em>
+<br><em><strong>テーブルを作るコード。</strong> 画面のゲームを作るタグ、スクリプト、コマンドラインがパネルに表示されます。</em>
 </td>
 </tr>
 </table>
 
-## Use it in your project
+## Use it in your project / プロジェクトで使う
 
-### Install under another name
+### Install under another name / 別名でインストール
 
 ```sh
 npm install card-game@npm:@johnmorrisdotca/hitotsu
@@ -175,7 +206,7 @@ import { startHitotsu } from "card-game";
 console.log(startHitotsu);
 ```
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/hitotsu
@@ -195,7 +226,7 @@ preview and code for a custom element, iframe, module, React, Vue, Svelte, Angul
 or a plain HTML block. [The embed guide](docs/embeds.md) covers host options,
 compatible match sizes and frame messages.
 
-### As a tag
+### As a tag / タグで使う
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hitotsu@1/dist/element-define.js"></script>
@@ -232,7 +263,7 @@ passes unknown tags through will carry it; Vue needs to be told that tags
 starting `hitotsu-` are custom elements (`isCustomElement`), and Angular needs
 `CUSTOM_ELEMENTS_SCHEMA`.
 
-### A table with a script
+### A table with a script / スクリプトでテーブルを置く
 
 ```html
 <div id="table"></div>
@@ -248,7 +279,7 @@ starting `hitotsu-` are custom elements (`isCustomElement`), and Angular needs
 </script>
 ```
 
-### In React
+### In React / React で使う
 
 ```tsx
 import { HITOTSU_CLASSIC } from "@johnmorrisdotca/hitotsu";
@@ -264,7 +295,7 @@ export const RedFive = () => <HitotsuCardImage card="R50" width={80} />;
 `HitotsuTable` mounts in the browser after the first render, so server
 rendering draws an empty box and nothing needs a provider.
 
-### Just the rules
+### Just the rules / ルールだけ使う
 
 ```ts
 import { HITOTSU_PARTY, hitotsuComputer, hitotsuMoves, hitotsuWinners, playHitotsu, startHitotsu } from "@johnmorrisdotca/hitotsu";
@@ -276,7 +307,7 @@ while (game.phase === "playing") game = playHitotsu(game, hitotsuComputer(game))
 hitotsuWinners(game);                // [1]
 ```
 
-### In Vue
+### In Vue / Vue で使う
 
 Vue needs to be told that tags starting `hitotsu-` are custom elements, which is a compiler option; after that the tag is used as it is, and its event is a native one.
 
@@ -301,7 +332,7 @@ import vue from "@vitejs/plugin-vue";
 export default { plugins: [vue({ template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith("hitotsu-") } } })] };
 ```
 
-### In Svelte
+### In Svelte / Svelte で使う
 
 Svelte passes unknown tags through, and `on:` listens to a custom event by its name.
 
@@ -317,7 +348,7 @@ Svelte passes unknown tags through, and `on:` listens to a custom event by its n
 <p>{JSON.stringify(news)}</p>
 ```
 
-### In Angular
+### In Angular / Angular で使う
 
 Angular needs `CUSTOM_ELEMENTS_SCHEMA` for a tag it does not know.
 
@@ -338,11 +369,11 @@ export class TableComponent {
 
 Each of these is taken from this page as it is written, built from the packed tarball in a project of its own, and played by a tap on the table in Chromium and WebKit, by `scripts/check-frameworks.mjs`, before a release names it.
 
-## Examples
+## Examples / 使用例
 
 Each example is a whole recipe: copy it and it works. The ones in TypeScript and JavaScript are run in CI against the built package (`pnpm test:readme`), so none of them is a guess, and the output shown is what they print.
 
-### A table in a page with no script of your own
+### A table in a page with no script of your own / 自分でスクリプトを書かずにテーブルを置く
 
 Save this as a file and open it. The tag registers itself when its module is imported, deals a game of four with the party rules, and plays it: you, and three computers.
 
@@ -354,7 +385,7 @@ Save this as a file and open it. The tag registers itself when its module is imp
 <hitotsu-table rules="party" computers="3" seed="2026" sound></hitotsu-table>
 ```
 
-### Listening to every move
+### Listening to every move / 手を打つたびに通知を受け取る
 
 Every move is announced as a `hitotsu-move` event carrying a copy of the game with generic seat labels in `detail`, so a page can keep a log, show a score of its own or send the game to a server.
 
@@ -372,7 +403,7 @@ Every move is announced as a `hitotsu-move` event carrying a copy of the game wi
 </script>
 ```
 
-### A table you configure from a script
+### A table you configure from a script / スクリプトでテーブルを設定する
 
 `mountHitotsu` takes an element and the choices, and gives back the game and a way to start again. Everything the table says can be replaced, and its colours are CSS variables.
 
@@ -392,7 +423,7 @@ table.restart();                              // deal again with the same choice
 table.destroy();                              // when the page lets it go
 ```
 
-### Play a whole game in code
+### Play a whole game in code / コードでゲームを最後まで進める
 
 The rules are pure functions over plain data: a game goes in, a new one comes out, and `hitotsuComputer` is a move for whoever is to play. This is the game the command line plays for seed 42 with three players and the party rules.
 
@@ -412,7 +443,7 @@ console.log(moves, "moves; winners:", hitotsuWinners(game), "scores:", game.scor
 28 moves; winners: [ 1 ] scores: [ 0, 71, 0 ]
 ```
 
-### A thousand games, in a loop
+### A thousand games, in a loop / ループで千回対戦する
 
 For a bot, a balance check or research, play a lot of hands: each is a seed, and any one of them can be replayed. Here, 200 hands of four computers on the classic rules.
 
@@ -432,7 +463,7 @@ console.log("hands won by seat:", wins);
 hands won by seat: [ 58, 51, 55, 36 ]
 ```
 
-### The house rules, as options
+### The house rules, as options / オプションでハウスルールを選ぶ
 
 The two ready-made sets are `HITOTSU_CLASSIC` and `HITOTSU_PARTY`; any mix is an object. `startHitotsu` is `null` for a table outside the limits.
 
@@ -461,7 +492,7 @@ same true [ 7, 7 ] 5
 null null
 ```
 
-### Keep a game as one line of text
+### Keep a game as one line of text / ゲームを1行のテキストに保存する
 
 A game is its set-up, a seed and its moves. Reading it back plays every move through the rules again, so a saved game can never hold a position the rules would not reach, and one changed by hand is `null`.
 
@@ -481,7 +512,7 @@ console.log(decodeHitotsu(kept.replace('"seed":42', '"seed":43')));    // a chan
 null
 ```
 
-### A table for several devices
+### A table for several devices / 複数の端末で遊ぶテーブル
 
 On a server, a game for friends each on their own phone needs three checks: the set-up the host sent, a move a player sent, and whose turn it is. `readTableSetUp` takes jumping in off, because a race between two phones is one no server can referee fairly.
 
@@ -501,7 +532,7 @@ playing 0
 { draw: true } null null
 ```
 
-### A card as a picture, in words
+### A card as a picture, in words / カードの絵と読み上げ
 
 The deck is drawn once, as shapes, and every drawing of it (the SVG here, the table, React's `HitotsuCardImage`) comes from those. Each colour carries its element in the corners, so no card is told by colour alone. `hitotsuWords` names a card for a screen reader.
 
@@ -518,7 +549,7 @@ red five | 赤の5 | green draw two
 true true
 ```
 
-### Deal, play and check from a terminal
+### Deal, play and check from a terminal / 端末で配る・遊ぶ・確かめる
 
 `hitotsu` deals a game, lets computers play it out and reads a saved game back through the rules. The same seed prints the same cards on every machine.
 
@@ -538,7 +569,7 @@ Scores: 0 71 0
 Hitotsu for 3, seed 42, 28 moves. Over: won by Seat 2.
 ```
 
-### Card sounds, off until asked
+### Card sounds, off until asked / 必要なときだけカードの音を鳴らす
 
 `sound: true` plays a card dealt, a card played and the deck shuffled, from real recordings fetched when the first one plays. For your own control, `createCardSounds` gives a sound you can mute and set the volume of.
 
@@ -551,7 +582,7 @@ mountHitotsu(document.querySelector<HTMLElement>("#table")!, { sound });
 document.querySelector("#unmute")!.addEventListener("click", () => sound.setMuted(false));   // a browser lets a page make sound only after a touch
 ```
 
-## The rules
+## The rules / ルール
 
 | Rule | Classic | Party | Option |
 | --- | --- | --- | --- |
@@ -573,7 +604,7 @@ A card is a short name: its colour (`R`, `Y`, `G`, `B`, or `W` for a wild),
 its face (a digit, `S` skip, `R` reverse, `D` draw two, `W` wild, `F` wild draw
 four) and which copy it is. The two red fives are `R50` and `R51`.
 
-## The command line
+## The command line / コマンドライン
 
 ```sh
 npx @johnmorrisdotca/hitotsu deal --seed 42                  # the hands, and the card to start the pile
@@ -600,7 +631,7 @@ The exit code is 0 when all went well, 1 when what was asked for could not be
 done and 2 when the command itself was wrong. The same seed prints the same
 cards on every machine.
 
-## Keeping a game
+## Keeping a game / ゲームの保存
 
 A game is its set-up, a seed and its moves, kept as one line of text:
 `encodeHitotsu(game)` and `decodeHitotsu(text)`. Reading it back plays every
@@ -609,7 +640,7 @@ rules would not reach, and a game that was changed by hand reads as `null`.
 `readHitotsuOptions` and `readHitotsuMove` check what arrives over the wire,
 and the table functions under the API below run a game on several devices.
 
-## Sounds
+## Sounds / 効果音
 
 Off unless asked: `sound: true` (or the `sound` attribute) plays a card dealt,
 a card played and the deck shuffled, from real recordings. Nothing is fetched
@@ -622,13 +653,13 @@ The recordings are Kenney's Casino Audio, CC0, and
 [CREDITS.md](./CREDITS.md) says which, with where each came from and
 the day its licence was checked.
 
-## API
+## API / API リファレンス
 
 The [documentation](https://johnmorrisdotca.github.io/hitotsu/docs/) has bilingual guides, local search and every public export’s signature, parameters, return values and checked examples. `pnpm docs:site` builds it from the source; the [API index](https://johnmorrisdotca.github.io/hitotsu/api.html) keeps its existing anchors.
 
 Every function is pure, and every type is exported.
 
-### Playing
+### Playing / ゲームを進める
 
 ```ts no-check
 startHitotsu(size, players, seed?, options?, computers?): HitotsuGame | null
@@ -644,7 +675,7 @@ type HitotsuMove =
   | { jump: HitotsuCard; seat: number; colour?: HitotsuColour; swap?: number; call?: boolean };
 ```
 
-### One seat's view
+### One seat's view / 一つの席から見たゲーム
 
 ```ts no-check
 movesFor(game, seat)            // its turn's moves, or its jump-ins at another's turn
@@ -654,14 +685,14 @@ waysFor(game, seat, card, call) // each way that card may go down
 quickMove(game, seat, card, call) // the one way, or null if there is a colour or a seat to choose
 ```
 
-### The computer
+### The computer / コンピューター
 
 ```ts no-check
 hitotsuComputer(game): HitotsuMove           // for the player to move
 hitotsuComputerJump(game): HitotsuMove | null // a computer seat jumping in
 ```
 
-### Keeping a game, and tables on several devices
+### Keeping a game, and tables on several devices / ゲームの保存と複数の端末での対戦
 
 ```ts no-check
 encodeHitotsu(game): string
@@ -674,7 +705,7 @@ readTableMove(sent): HitotsuMove | null          // never a jump
 tableToPlay(game), tableComputerMove(game, seat), namedTable(game, names)
 ```
 
-### The deck and its design
+### The deck and its design / デッキとカードのデザイン
 
 ```ts no-check
 HITOTSU_DECK, shuffledHitotsu(seed, hand), sortHitotsu(hand)
@@ -688,7 +719,7 @@ HITOTSU_COLOUR_LOOK, HITOTSU_FACE_MARK
 `hitotsuCardShapes` is the design, once: `hitotsuCardSvg`, the table and the
 React `HitotsuCardDrawing` all draw it.
 
-### The table
+### The table / テーブル
 
 ```ts no-check
 mountHitotsu(element, {
@@ -707,7 +738,7 @@ createCardSounds({ muted?, volume? })           // from "/card-sounds"
 ```
 
 
-### Entry points
+### Entry points / エントリーポイント
 
 | Import | What it holds |
 | --- | --- |
@@ -717,7 +748,7 @@ createCardSounds({ muted?, volume? })           // from "/card-sounds"
 | `@johnmorrisdotca/hitotsu/react` | `HitotsuTable`, `HitotsuCardImage` and `HitotsuCardDrawing` |
 | `@johnmorrisdotca/hitotsu/card-sounds` | `createCardSounds`: the card sounds, to mute or hand to a table |
 
-### The calls to learn first
+### The calls to learn first / 最初に覚える関数
 
 | Call | What it does |
 | --- | --- |
@@ -728,7 +759,7 @@ createCardSounds({ muted?, volume? })           // from "/card-sounds"
 | `encodeHitotsu(game)` and `decodeHitotsu(text)` | A game as one line of text, and back |
 | `mountHitotsu(element, options)` | The table, in plain DOM |
 
-## Theming
+## Theming / 見た目の設定
 
 Every colour is a CSS variable on `.ht-root`: `--ht-surface`, `--ht-ink`,
 `--ht-muted`, `--ht-rule`, `--ht-felt`, `--ht-felt-deep`, `--ht-felt-ink`,
@@ -741,7 +772,7 @@ and `theme` is laid over it. `HITOTSU_CLOTHS` lists the colours, and `clothVars`
 gives them as variables. The demo's header patches choose it, and the code on the
 page says which.
 
-## Limits
+## Limits / 上限と設定範囲
 
 | Limit | Value | Constant |
 | --- | --- | --- |
@@ -757,7 +788,7 @@ page says which.
 returns `null` for a move the rules refuse. The command line takes the same
 limits.
 
-## Accessibility
+## Accessibility / アクセシビリティ
 
 - **No card is told by colour alone.** Each colour carries one of the five elements in the card's corners (火 fire, 土 earth, 木 wood, 水 water, and 五 for a wild), and a face has its own mark (⊘ skip, ⇄ reverse, +2, +4), so a player who cannot tell red from green can still read the card.
 - **A screen reader hears every card and every turn.** Each card in the hand is a real `button` labelled with its name ("red five", 赤の5), and a card that may not be played is disabled. The line that says whose turn it is and what is wanted is an `aria-live="polite"` region, so the game is followed without moving focus; what just happened ("Computer 1 took 2.") is a plain line under it, which a screen reader finds by reading on, and is not announced by itself.
@@ -768,7 +799,7 @@ limits.
 - **Light and dark** follow the page, and every colour is a CSS variable (see [Theming](#theming)).
 - **Not yet.** The colour pairs have not been measured against WCAG contrast ratios, a computer takes 900 milliseconds to move (`computerMs` changes it) and a person cannot skip the wait, and the Japanese has not been read by a native reader (see [Languages](#languages)).
 
-## Browser support
+## Browser support / 対応ブラウザー
 
 Any browser from the last few years: the core and the table need ES2020, and
 the table CSS custom properties and `aspect-ratio` (Chrome and Edge 88,
@@ -778,7 +809,7 @@ in Node, Deno, Bun, a worker or a server function; the package is tested in
 Node 22 and 24, on Linux, macOS and Windows, installed from the tarball npm
 makes.
 
-## Languages
+## Languages / 対応言語
 
 The table speaks English, Japanese and French. It follows the page's `lang` (on the
 element, an ancestor or the document) unless you say `language: "ja"` when you
@@ -804,7 +835,7 @@ in Canadian French where the wording differs, is listed the same way in
 [docs/strings-fr.md](./docs/strings-fr.md). Any other language is a table of
 your own passed as `strings`.
 
-## Roadmap
+## Roadmap / 今後の予定
 
 - More house rules: seven-card Draw, No Mercy's bigger draw cards, and
   forced play
@@ -815,7 +846,7 @@ your own passed as `strings`.
 
 Ideas and pull requests are welcome.
 
-## Architecture
+## Architecture / 構成
 
 The rules, the computer player and the saved-game format are plain functions
 over plain data with no DOM and no dependency: a game is a value, and every
@@ -860,27 +891,27 @@ src/
 Tests sit beside the code they test (`*.test.ts`). `scripts/` builds the demo
 and its bilingual documentation and API index; `demo/` supplies the native pages published beside them on GitHub Pages.
 
-## The name
+## The name / 名前の由来
 
 *Hitotsu* (一つ) is Japanese for "one", the word for a single thing when you
 count: "one card" is *hitotsu*. It is said in three beats, *hi-to-tsu*. It is
 also the call at this table, made with one card left in your hand, which is
 why the game and the package carry it.
 
-## Where it comes from, and where it is used
+## Where it comes from, and where it is used / 成り立ちと利用例
 
 It began as the colour-card game on [Itsutsu](https://itsutsu.com/games/hitotsu),
 which uses this package for its rules, its computer player, its tables on
 several devices and its cards. The [demo](https://johnmorrisdotca.github.io/hitotsu/)
 is the table, set up with a few presses.
 
-### Used by
+### Used by / 利用しているサイト
 
 - [Itsutsu](https://itsutsu.com/games/hitotsu), a site for board and table games, for its rules, its computer player, its tables on several devices and its cards.
 
 Using it somewhere? [Tell us](https://github.com/johnmorrisdotca/hitotsu/issues/new?template=add-my-project.md).
 
-### The family
+### The family / 関連パッケージ
 
 <!-- family:start (made by scripts/family-readme.mjs from scripts/family-template.mjs; change those, not this) -->
 Hitotsu is one of thirty-two packages, each made for the same site, each at
@@ -946,7 +977,7 @@ Hitotsu is one of thirty-two packages, each made for the same site, each at
 **This package is Hitotsu.** The demos of all thirty-two share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
 Biome checks formatting and lint. `pnpm check` also runs strict TypeScript, the
 build, Vitest with a V8 coverage floor, and checks the packed package and source
@@ -980,14 +1011,14 @@ and review the PNGs in `e2e/site-quality.demo.mjs-snapshots/`.
 HITOTSU_TEST_PORT=8551 pnpm test:demo e2e/site-quality.demo.mjs --project=chromium-desk --update-snapshots
 ```
 
-## Contributing
+## Contributing / 開発への参加
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md). Please follow the [code of conduct](./CODE_OF_CONDUCT.md). Ideas and pull requests are welcome.
 
-## Changes
+## Changes / 変更履歴
 
 See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.7.0, puts the table, the card names and the command line in French.
 
-## Licence
+## Licence / ライセンス
 
 The code is [MIT](./LICENSE) © John Morris. The card sounds are Kenney's Casino Audio, which is CC0: [CREDITS.md](./CREDITS.md) says which recordings, where each came from and the day its licence was checked, and the package ships it.
