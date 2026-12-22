@@ -22,7 +22,7 @@ makes.
 - More house rules: seven-card Draw, No Mercy's bigger draw cards, and
   forced play
 
-  ハウスルールの追加を予定しています。7枚引く Draw、より多く引く No Mercy のドローカード、カードを必ず出すルールです。
+  ハウスルールを増やす予定です。7枚引くドローカード、No Mercy の大きなドローカード、出せるカードは必ず出すルールなどです。
 - A second computer player that counts cards
 
   カードを数える別のコンピュータープレイヤーを予定しています。
@@ -94,7 +94,7 @@ build, Vitest with a V8 coverage floor, and checks the packed package and source
 file sizes. CI runs the Playwright demo separately with axe accessibility checks
 and Linux desktop Chromium screenshot baselines.
 
-上記のツールで書式と静的解析を確認します。`pnpm check` では、TypeScript の厳格な型検査、ビルド、V8 で測るカバレッジの下限、配布用パッケージとソースファイルのサイズも確認します。CI ではデモのテストを別に実行し、アクセシビリティを検査して、Linux のデスクトップ版 Chromium で撮った画像を比較します。
+Biome で書式と静的解析を確認します。`pnpm check` では、TypeScript の厳格な型検査、ビルド、V8 で測るカバレッジの下限、配布用パッケージとソースファイルのサイズも確認します。CI ではデモのテストを別に実行し、アクセシビリティを検査して、Linux のデスクトップ版 Chromium で撮った画像を比較します。
 
 ```sh
 pnpm install
@@ -107,7 +107,7 @@ HITOTSU_TEST_PORT=8551 pnpm test:demo  # browser flows, screenshots and axe
 pnpm test:cli           # the command line, as a child process
 pnpm test:package       # pack it, install the tarball, and use it as published
 pnpm test:frameworks    # the framework examples, built from the packed tarball and played
-pnpm test:readme        # run every example in this README against the built package
+pnpm test:readme        # run the README's and the recipe guide's examples against the built package
 pnpm screenshots:readme # take the README's pictures from the built demo, in light and dark
 ```
 

@@ -46,7 +46,7 @@ left. It began as the colour-card game on [Itsutsu](https://itsutsu.com/games/hi
 a site for board and table games, which uses this package for its rules, its
 computer player, its tables on several devices and its cards.
 
-*Hitotsu* は日本語の「一つ」で、手札が1枚になったときの掛け声です。もともとはボードゲームやテーブルゲームを遊べるサイト [Itsutsu](https://itsutsu.com/games/hitotsu) の色を合わせるカードゲームです。同サイトではルール、コンピューター、複数の端末で遊ぶテーブル、カードにこのパッケージを使っています。
+*Hitotsu* は日本語の「一つ」で、手札が1枚になったときの掛け声です。もともとは、ボードゲームやテーブルゲームを遊べるサイト [Itsutsu](https://itsutsu.com/games/hitotsu) の色を合わせるカードゲームとして始まりました。同サイトではルール、コンピューター、複数の端末で遊ぶテーブル、カードにこのパッケージを使っています。
 
 ## In 30 seconds / 30秒で試す
 
@@ -137,7 +137,7 @@ Each picture is the real table, drawn by the package and taken from [the demo](h
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hitotsu/main/docs/images/deck-desk-light.webp" alt="The whole deck of 108 cards in rows: zero to nine, skip, reverse and draw two in red, yellow, green and blue, each with an element character in the corners (火 fire on red, 土 earth on yellow, 木 wood on green, 水 water on blue), then the wilds with 五 and the wild draw fours, and the dark back of a card with the circle of four colours and 一つ" width="400">
 </picture>
 <br><em><strong>The deck.</strong> Four colours with an element in the corners, so no card is told by colour alone, and the wilds.</em>
-<br><em><strong>デッキ。</strong> 4色には隅に五行の文字があり、色だけに頼らずカードを見分けられます。ワイルドもあります。</em>
+<br><em><strong>デッキ。</strong> 4色のカードは隅に五行の漢字があるので、色だけに頼らず見分けられます。ほかにワイルドがあります。</em>
 </td>
 </tr>
 <tr>
@@ -211,7 +211,7 @@ compatible match sizes and frame messages.
 | Attribute / 属性 | What it does / 役割 |
 | --- | --- |
 | `rules` | `classic` (the default) or `party`<br>`classic`（既定）か `party` |
-| `mode` | `classic` (the default), `all-wild` (a deck of wilds only) or `launcher` (a random number of cards fired in place of a draw)<br>`classic`（既定）、`all-wild`（ワイルドだけのデッキ）、`launcher`（引く代わりにランダムな枚数を出す） |
+| `mode` | `classic` (the default), `all-wild` (a deck of wilds only) or `launcher` (a random number of cards fired in place of a draw)<br>`classic`（既定）、`all-wild`（ワイルドだけのデッキ）、`launcher`（引くときにランダムな枚数のカードが飛び出す） |
 | `computers` | how many computers sit with you, 1 to 7<br>一緒に遊ぶコンピューターの数。1〜7人 |
 | `players` | the names at the table, comma-separated, seat 0 first (yours); two to eight of them<br>各席の名前をカンマで区切り、自分の席（席0）から順に2〜8人分 |
 | `size` | display `small`, `medium` or `large`; numeric `1`, `200`, `500` remain match-point aliases<br>表示サイズは `small`、`medium`、`large`。数値の `1`、`200`、`500` は引き続き試合の目標点の指定にも使えます |
@@ -236,7 +236,7 @@ passes unknown tags through will carry it; Vue needs to be told that tags
 starting `hitotsu-` are custom elements (`isCustomElement`), and Angular needs
 `CUSTOM_ELEMENTS_SCHEMA`.
 
-ゲームの設定を変えると配り直し、言語、効果音、見た目を変えたときはプレイを続けられます。属性はプロパティに反映され、`options` はテーブル本来の設定をすべて受け付けます。手を打つたびに、バブルしてシャドウ DOM の外にも届く `hitotsu-move` イベントが発生します。`detail` には JSON にできるゲームのコピーが入り、プレイヤー名は共通の席ラベルに置き換わります。要素には `game` プロパティと `deal()` メソッドもあります。上のスクリプトは `@johnmorrisdotca/hitotsu/element/define`（`@johnmorrisdotca/hitotsu/element-define` は同じファイルの以前の名前）で、インポートするとタグが登録されます。`@johnmorrisdotca/hitotsu/element` は同じクラスを公開し、`defineHitotsuTable()` を呼ぶまで登録しません。未知のタグをそのまま通すフレームワークなら使えます。Vue では `hitotsu-` で始まるタグをカスタム要素として指定し（`isCustomElement`）、Angular では `CUSTOM_ELEMENTS_SCHEMA` が必要です。
+ゲームの設定を変えると配り直し、言語、効果音、見た目を変えたときはプレイを続けられます。属性はプロパティに反映され、`options` はテーブル本来の設定をすべて受け付けます。手を打つたびに、バブルしてシャドウ DOM の外にも届く `hitotsu-move` イベントが発生します。`detail` には JSON にそのまま変換できるゲームのコピーが入り、プレイヤー名は共通の席ラベルに置き換わります。要素には `game` プロパティと `deal()` メソッドもあります。上のスクリプトは `@johnmorrisdotca/hitotsu/element/define`（`@johnmorrisdotca/hitotsu/element-define` は同じファイルの以前の名前）で、インポートするとタグが登録されます。`@johnmorrisdotca/hitotsu/element` は同じクラスを公開し、`defineHitotsuTable()` を呼ぶまで登録しません。未知のタグをそのまま通すフレームワークなら使えます。Vue では `hitotsu-` で始まるタグをカスタム要素として指定し（`isCustomElement`）、Angular では `CUSTOM_ELEMENTS_SCHEMA` が必要です。
 
 ### In React / React で使う
 
@@ -324,13 +324,13 @@ export class TableComponent {
 
 Each of these is taken from this page as it is written, built from the packed tarball in a project of its own, and played by a tap on the table in Chromium and WebKit, by `scripts/check-frameworks.mjs`, before a release names it.
 
-リリースでこれらの例に触れる前に、`scripts/check-frameworks.mjs` でこのページからそのまま取り出します。それぞれ個別のプロジェクトで配布用の tarball からビルドし、両方のブラウザーでテーブルをタップして遊びます。
+これらの例は、リリースで取り上げる前に `scripts/check-frameworks.mjs` で確かめます。このページに書いてあるとおりに取り出し、例ごとの別プロジェクトで配布用の tarball からビルドして、Chromium と WebKit でテーブルをタップして遊びます。
 
 ## Examples / 使用例
 
 Each example is a whole recipe: copy it and it works. The ones in TypeScript and JavaScript are run in CI against the built package (`pnpm test:readme`), so none of them is a guess, and the output shown is what they print.
 
-どの例も、コピーすればそのまま使えます。TypeScript と JavaScript の例は、ビルド済みのパッケージに対して CI で実行しています（`pnpm test:readme`）。掲載している出力も実際に表示されたものです。
+どの例も、コピーすればそのまま使えます。TypeScript と JavaScript の例は、ビルド済みのパッケージに対して CI で実行しています（`pnpm test:readme`）。推測で書いた例はなく、掲載している出力は実際に表示されるものです。
 
 ### A table in a page with no script of your own / 自分でスクリプトを書かずにテーブルを置く
 
@@ -587,7 +587,7 @@ count: "one card" is *hitotsu*. It is said in three beats, *hi-to-tsu*. It is
 also the call at this table, made with one card left in your hand, which is
 why the game and the package carry it.
 
-*Hitotsu*（一つ）は、日本語で物を一個数えるときの言葉です。カードが1枚なら *hitotsu* です。「ひ・と・つ」と3拍で発音します。テーブルで手札が1枚になったときの掛け声でもあるので、ゲームとパッケージの名前に使っています。
+*Hitotsu*（一つ）は、日本語で物を数えるときの「1個」を表す言葉です。カードが1枚なら *hitotsu* です。「ひ・と・つ」と3拍で発音します。テーブルで手札が1枚になったときの掛け声でもあるので、ゲームとパッケージの名前に使っています。
 
 ## Where it comes from, and where it is used / 成り立ちと利用例
 
@@ -596,7 +596,7 @@ which uses this package for its rules, its computer player, its tables on
 several devices and its cards. The [demo](https://johnmorrisdotca.github.io/hitotsu/)
 is the table, set up with a few presses.
 
-もともとは [Itsutsu](https://itsutsu.com/games/hitotsu) の色を合わせるカードゲームです。同サイトではルール、コンピューター、複数の端末で遊ぶテーブル、カードにこのパッケージを使っています。[デモ](https://johnmorrisdotca.github.io/hitotsu/)では、数回の操作でテーブルを設定できます。
+もともとは [Itsutsu](https://itsutsu.com/games/hitotsu) の色を合わせるカードゲームとして始まりました。同サイトではルール、コンピューター、複数の端末で遊ぶテーブル、カードにこのパッケージを使っています。[デモ](https://johnmorrisdotca.github.io/hitotsu/)では、数回の操作でテーブルを設定できます。
 
 ### Used by / 利用しているサイト
 
@@ -696,4 +696,4 @@ See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.7.0, puts the table, t
 
 The code is [MIT](./LICENSE) © John Morris. The card sounds are Kenney's Casino Audio, which is CC0: [CREDITS.md](./CREDITS.md) says which recordings, where each came from and the day its licence was checked, and the package ships it.
 
-コードは上記の著作権者による [MIT ライセンス](./LICENSE)です。カードの効果音には上記の CC0 の音源を使っています。[CREDITS.md](./CREDITS.md) に、使った録音、出典、ライセンスを確認した日を載せており、このファイルはパッケージに同梱しています。
+コードは [MIT ライセンス](./LICENSE)です（© John Morris）。カードの効果音は Kenney の Casino Audio（CC0）です。[CREDITS.md](./CREDITS.md) に、使った録音、それぞれの出典、ライセンスを確認した日を載せています。CREDITS.md はパッケージに同梱しています。

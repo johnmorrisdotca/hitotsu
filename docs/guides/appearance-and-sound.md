@@ -35,4 +35,4 @@ The recordings are Kenney's Casino Audio, CC0, and
 [CREDITS.md](../../CREDITS.md) says which, with where each came from and
 the day its licence was checked.
 
-録音は上記の CC0 の音源です。[CREDITS.md](../../CREDITS.md) に、使った録音、出典、ライセンスを確認した日を載せています。
+録音は Kenney の Casino Audio（CC0）です。[CREDITS.md](../../CREDITS.md) に、使った録音、出典、ライセンスを確認した日を載せています。

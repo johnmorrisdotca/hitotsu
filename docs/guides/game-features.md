@@ -38,6 +38,7 @@ description: See what the game, rules engine, table, and deck provide. / ゲー�
 - **A deck of its own**, drawn as SVG: each colour carries one of the five
   elements in its corners (火 fire, 土 earth, 木 wood, 水 water), so no card is
   told by colour alone.
+
   **SVG で描いた専用デッキ。** 色ごとに五行のうち一つ（火・土・木・水）をカードの隅に入れているので、色だけに頼らず見分けられます。
 - **A table for any page**, in plain DOM, as a `<hitotsu-table>` tag, and as
   React components for the table and the cards. Light and dark, and themeable.
