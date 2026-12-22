@@ -30,13 +30,22 @@ const {
 const readme = readFileSync("README.md", "utf8");
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const readGuide = (name) => readFileSync(`docs/guides/${name}.md`, "utf8");
-const cells = (line) => line.split(/(?<!\\)\|/).slice(1, -1).map((text) => text.replace(/\\\|/g, "|").trim());
+const cells = (line) =>
+  line
+    .split(/(?<!\\)\|/)
+    .slice(1, -1)
+    .map((text) => text.replace(/\\\|/g, "|").trim());
 
 /** The rows of the table under a heading: each row's cells. */
 function table(heading) {
   const lines = readme.split("\n");
-  const from = lines.findIndex((line) => line.startsWith("|")
-    && `| ${cells(line).map((text) => text.split(" / ", 1)[0]).join(" | ")} |` === heading);
+  const from = lines.findIndex(
+    (line) =>
+      line.startsWith("|") &&
+      `| ${cells(line)
+        .map((text) => text.split(" / ", 1)[0])
+        .join(" | ")} |` === heading,
+  );
   if (from < 0) throw new Error(`no “${heading}”`);
   const rows = [];
   for (const line of lines.slice(from + 2)) {
