@@ -27,7 +27,7 @@ Match the colour or the number, and call Hitotsu with one card left. Two to eigh
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hitotsu/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, in English, a few turns into a classic game for four: the page header with the language chooser, Docs and API reference links, five cloth patches and the Help switch, the choices of rules, computers and sound, the seats along the top (You outlined because it is your turn, and three computers), the stock face down and a card in play on the green felt, and your hand with the cards that may be played glowing" width="600">
 </picture>
 <br><em>The demo on a desk: a classic game for four, three turns in.</em>
-<br><em>パソコンでのデモです。4人でクラシックルールを遊び始めて3手目です。</em>
+<br><em>パソコンでのデモです。4人のクラシックルールで、3手進んだところです。</em>
 </td>
 <td align="center" valign="top">
 <picture>
@@ -75,16 +75,20 @@ no script of your own:
 - **Anybody putting a card game on a page.** The rules, the deal, the turn
   order, the scoring and a computer player are done, and so is a table to play
   it at. You can take all of it, or only the rules and draw your own.
+
   **ページにカードゲームを載せたい方。** ルール、カードの配り方、順番、得点、コンピューター、遊ぶためのテーブルまでそろっています。すべて使うことも、ルールだけを使って画面を自分で作ることもできます。
 - **Games sites and apps.** A table for several devices checks what arrives
   over the wire, and a saved game cannot hold a position the rules would not
   reach.
+
   **ゲームサイトやアプリ。** 複数の端末で遊ぶテーブルは、通信で受け取ったデータを確かめます。ルール上あり得ない局面は保存データに入りません。
 - **Bots and research.** Pure functions over plain data: play a thousand games
   in a loop, and replay any one from its seed.
+
   **ボットや研究。** 単純なデータを純粋関数で扱います。ループで千回対戦し、どのゲームもシードから再現できます。
 - **Teaching.** The rules are a few hundred lines you can read, with their
   tests beside them.
+
   **授業や学習。** ルールは数百行で読めます。テストも同じ場所にあります。
 
 ## Features / 特長
@@ -412,16 +416,16 @@ Hitotsu for 3, seed 42, 28 moves. Over: won by Seat 2.
 
 | Guide / ガイド | What it covers / 内容 |
 | --- | --- |
-| [Getting started / はじめに](docs/guides/getting-started.md) | Install, deal and play one move.<br>インストールして、カードを配り、最初の手を打ちます。 |
-| [House rules / ハウスルール](docs/guides/house-rules.md) | Presets and match lengths.<br>用意されているルールと試合の長さを選びます。 |
-| [Computer player / コンピューター](docs/guides/computer-player.md) | Ask a computer for a move.<br>コンピューターの手を取得します。 |
-| [Save and restore / 保存と再開](docs/guides/save-and-restore.md) | Replay a saved game.<br>保存データからゲームを再現します。 |
-| [Mount and embed / 表示と埋め込み](docs/guides/mount-and-embed.md) | Put a playable table on a page.<br>ページに遊べるテーブルを置きます。 |
-| [Shared tables / 共有テーブル](docs/guides/shared-tables.md) | Connect players on several devices.<br>複数の端末から対戦できるようにします。 |
-| [Engine and state / エンジンと状態](docs/guides/engine-and-state.md) | Card IDs, seeded shuffling and scoring.<br>カード ID、シードによるシャッフル、得点の仕組みを説明します。 |
-| [Cards and sounds / カードと効果音](docs/guides/cards-and-sounds.md) | Draw and name cards and load sound.<br>カードの描画と名前、効果音の読み込みを説明します。 |
-| [Troubleshooting / 困ったとき](docs/guides/troubleshooting.md) | Diagnose a failed deal, move or sound.<br>配れない、手を打てない、音が鳴らないときに確認します。 |
-| [Upgrading / 更新](docs/guides/upgrading.md) | Update or move from another game.<br>バージョンを更新したり、別のゲームから移行したりします。 |
+| [Getting started](docs/guides/getting-started.md) / [はじめに](docs/guides/ja/getting-started.md) | Install, deal and play one move.<br>インストールして、カードを配り、最初の手を打ちます。 |
+| [House rules](docs/guides/house-rules.md) / [ハウスルール](docs/guides/ja/house-rules.md) | Presets and match lengths.<br>用意されているルールと試合の長さを選びます。 |
+| [Computer player](docs/guides/computer-player.md) / [コンピューター](docs/guides/ja/computer-player.md) | Ask a computer for a move.<br>コンピューターの手を取得します。 |
+| [Save and restore](docs/guides/save-and-restore.md) / [保存と再開](docs/guides/ja/save-and-restore.md) | Replay a saved game.<br>保存データからゲームを再現します。 |
+| [Mount and embed](docs/guides/mount-and-embed.md) / [表示と埋め込み](docs/guides/ja/mount-and-embed.md) | Put a playable table on a page.<br>ページに遊べるテーブルを置きます。 |
+| [Shared tables](docs/guides/shared-tables.md) / [共有テーブル](docs/guides/ja/shared-tables.md) | Connect players on several devices.<br>複数の端末から対戦できるようにします。 |
+| [Engine and state](docs/guides/engine-and-state.md) / [エンジンと状態](docs/guides/ja/engine-and-state.md) | Card IDs, seeded shuffling and scoring.<br>カード ID、シードによるシャッフル、得点の仕組みを説明します。 |
+| [Cards and sounds](docs/guides/cards-and-sounds.md) / [カードと効果音](docs/guides/ja/cards-and-sounds.md) | Draw and name cards and load sound.<br>カードの描画と名前、効果音の読み込みを説明します。 |
+| [Troubleshooting](docs/guides/troubleshooting.md) / [困ったとき](docs/guides/ja/troubleshooting.md) | Diagnose a failed deal, move or sound.<br>配れない、手を打てない、音が鳴らないときに確認します。 |
+| [Upgrading](docs/guides/upgrading.md) / [更新](docs/guides/ja/upgrading.md) | Update or move from another game.<br>バージョンを更新したり、別のゲームから移行したりします。 |
 | [Game features / ゲームの特長](docs/guides/game-features.md) | Rules, deck, computer and table.<br>ルール、デッキ、コンピューター、テーブルを紹介します。 |
 | [Integration recipes / 組み込みの使用例](docs/guides/integration-recipes.md) | Examples for embedding, simulation and saving.<br>埋め込み、シミュレーション、保存の例を載せています。 |
 | [API overview / API の概要](docs/guides/api-overview.md) | Signatures for the rules, deck and table.<br>ルール、デッキ、テーブルの関数の形を確認できます。 |
@@ -574,6 +578,8 @@ See [Project development](docs/guides/project-development.md) for the source tre
 
 ソースの構成やルールとテーブルの関係は、[パッケージの開発](docs/guides/project-development.md)をご覧ください。
 
+<a name="the-name"></a>
+
 ## The name / 名前の由来
 
 *Hitotsu* (一つ) is Japanese for "one", the word for a single thing when you
@@ -595,6 +601,7 @@ is the table, set up with a few presses.
 ### Used by / 利用しているサイト
 
 - [Itsutsu](https://itsutsu.com/games/hitotsu), a site for board and table games, for its rules, its computer player, its tables on several devices and its cards.
+
   ボードゲームやテーブルゲームを遊べるサイト [Itsutsu](https://itsutsu.com/games/hitotsu) では、ルール、コンピューター、複数の端末で遊ぶテーブル、カードに使っています。
 
 Using it somewhere? [Tell us](https://github.com/johnmorrisdotca/hitotsu/issues/new?template=add-my-project.md).

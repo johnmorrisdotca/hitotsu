@@ -21,13 +21,17 @@ makes.
 
 - More house rules: seven-card Draw, No Mercy's bigger draw cards, and
   forced play
+
   ハウスルールの追加を予定しています。7枚引く Draw、より多く引く No Mercy のドローカード、カードを必ず出すルールです。
 - A second computer player that counts cards
+
   カードを数える別のコンピュータープレイヤーを予定しています。
 - A deal animation
+
   カードを配るアニメーションを予定しています。
 - Another language: a table of your own works today, and a real one is a
   native reader's to write
+
   ほかの言語も予定しています。今でも自分で文言の一覧を渡せます。正式に追加する文言は、その言語を母語とする方に書いてもらいます。
 
 Ideas and pull requests are welcome.
