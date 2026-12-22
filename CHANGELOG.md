@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The README is in English and Japanese: every heading is in both, and each English paragraph is followed by its Japanese. The keyword list is shorter.
+
 ### Fixed
 
 - The demo and docs have higher text contrast. The table exposes the card in play and the remaining draw count to assistive technology, and the standalone embed has a heading and main landmark.

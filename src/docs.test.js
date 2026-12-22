@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
 
 import { describe, expect, it } from "vitest";
+import { headings, sectionText } from "../scripts/readme-lint.mjs";
 import * as sounds from "./card-sounds.ts";
 import { CLI_STRINGS, runCli } from "./cli.ts";
 import * as element from "./element.ts";
@@ -28,34 +29,38 @@ const {
 
 const readme = readFileSync("README.md", "utf8");
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
-const cell = (text) => text.replace(/\\\|/g, "|").trim();
+const readGuide = (name) => readFileSync(`docs/guides/${name}.md`, "utf8");
+const cells = (line) =>
+  line
+    .split(/(?<!\\)\|/)
+    .slice(1, -1)
+    .map((text) => text.replace(/\\\|/g, "|").trim());
 
 /** The rows of the table under a heading: each row's cells. */
-function table(heading, doc = readme) {
-  const from = doc.indexOf(heading);
+function table(heading) {
+  const lines = readme.split("\n");
+  const from = lines.findIndex(
+    (line) =>
+      line.startsWith("|") &&
+      `| ${cells(line)
+        .map((text) => text.split(" / ", 1)[0])
+        .join(" | ")} |` === heading,
+  );
   if (from < 0) throw new Error(`no “${heading}”`);
   const rows = [];
-  for (const line of doc.slice(from).split("\n").slice(1)) {
-    if (line.startsWith("|"))
-      rows.push(
-        line
-          .split(/(?<!\\)\|/)
-          .slice(1, -1)
-          .map(cell),
-      );
-    else if (rows.length > 0) break;
+  for (const line of lines.slice(from + 2)) {
+    if (!line.startsWith("|")) break;
+    rows.push(cells(line).map((text) => text.split("<br>", 1)[0]));
   }
-  return rows.slice(1);
+  return rows;
 }
 
 /** The text of a section: from its heading to the next of the same level. */
-const section = (heading) => {
-  const from = readme.indexOf(`\n${heading}\n`);
-  if (from < 0) throw new Error(`no “${heading}”`);
-  const level = heading.match(/^#+/)[0];
-  const rest = readme.slice(from + heading.length + 2);
-  const next = rest.search(new RegExp(`^${level} `, "m"));
-  return next < 0 ? rest : rest.slice(0, next);
+const section = (doc, title) => {
+  const all = headings(doc);
+  const at = all.findIndex((heading) => heading.level === 2 && heading.title.split(" / ", 1)[0] === title);
+  if (at < 0) throw new Error(`no “${title}”`);
+  return sectionText(doc, all, at);
 };
 
 /** A line of a README example: the code, and what its comment says it comes to. */
@@ -63,7 +68,7 @@ const says = (code) => expect(readme, code).toContain(code);
 
 describe("the README's examples", () => {
   it("the rules-alone example ends where its comment says", () => {
-    says("hitotsuWinners(game);                // [1]");
+    expect(readGuide("integration-recipes")).toContain("hitotsuWinners(game);                // [1]");
     let game = hitotsu.startHitotsu(1, ["Ann", "Ben", "Cy"], 42, HITOTSU_PARTY);
     game = hitotsu.playHitotsu(game, { draw: true });
     while (game.phase === "playing") game = hitotsu.playHitotsu(game, hitotsu.hitotsuComputer(game));
@@ -96,7 +101,7 @@ describe("the README's examples", () => {
       "HitotsuCardImage",
       "HitotsuCardDrawing",
     ]);
-    const api = section("## API").replace(/\/\/.*$/gm, "");
+    const api = [section(readme, "API"), section(readGuide("api-overview"), "API")].join("\n").replace(/\/\/.*$/gm, "");
     const calls = new Set([...api.matchAll(/(?<![\w.])([a-z][A-Za-z]+)(?=\()/g)].map((match) => match[1]));
     const known = new Set(["mountHitotsu", "game", "restart", "set", "destroy"]);
     for (const name of calls)
@@ -186,7 +191,7 @@ describe("the README's theming", () => {
   it("lists the variables the stylesheet declares, and every one it declares", () => {
     const css = readFileSync("src/ui/style.ts", "utf8");
     const declared = new Set([...css.matchAll(/(--ht-[\w-]+):/g)].map((match) => match[1]));
-    const listed = new Set(section("## Theming").match(/--ht-[\w-]+/g));
+    const listed = new Set(section(readGuide("appearance-and-sound"), "Theming").match(/--ht-[\w-]+/g));
     expect([...listed].sort()).toEqual([...declared].sort());
   });
 });
