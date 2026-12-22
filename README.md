@@ -217,14 +217,20 @@ npm install @johnmorrisdotca/hitotsu
 Every version is also a GitHub release with the built package attached, if you
 would rather install that file by its address.
 
+どのバージョンもビルド済みのパッケージを添えて GitHub のリリースに載せているので、そのファイルのアドレスを指定してインストールすることもできます。
+
 ES modules with TypeScript types. The core and the table have no
 dependencies; the React components need React 18 or later. A page with no
 bundler loads the tag from a CDN (`@1` is the major version).
+
+TypeScript の型が付いた ES モジュールです。コアとテーブルに依存関係はなく、React コンポーネントには React 18 以降が必要です。バンドラーを使わないページでは、CDN からタグを読み込めます（`@1` はメジャーバージョンです）。
 
 [Build an embed](https://johnmorrisdotca.github.io/hitotsu/builder.html) with a live
 preview and code for a custom element, iframe, module, React, Vue, Svelte, Angular
 or a plain HTML block. [The embed guide](docs/embeds.md) covers host options,
 compatible match sizes and frame messages.
+
+[埋め込みを作成](https://johnmorrisdotca.github.io/hitotsu/builder.html)すると、その場でプレビューしながら、カスタム要素、iframe、モジュール、React、Vue、Svelte、Angular、または素の HTML のコードを取得できます。[埋め込みガイド](docs/embeds.md)では、埋め込み先の設定、対応する試合の長さ、フレーム間のメッセージを説明します。
 
 ### As a tag / タグで使う
 
@@ -235,21 +241,21 @@ compatible match sizes and frame messages.
 <hitotsu-table lang="ja" players="あなた,アキ,ベン"></hitotsu-table>
 ```
 
-| Attribute | What it does |
+| Attribute / 属性 | What it does / 役割 |
 | --- | --- |
-| `rules` | `classic` (the default) or `party` |
-| `mode` | `classic` (the default), `all-wild` (a deck of wilds only) or `launcher` (a random number of cards fired in place of a draw) |
-| `computers` | how many computers sit with you, 1 to 7 |
-| `players` | the names at the table, comma-separated, seat 0 first (yours); two to eight of them |
-| `size` | display `small`, `medium` or `large`; numeric `1`, `200`, `500` remain match-point aliases |
-| `points` | `1` for a single hand (default), or `200` / `500`; overrides numeric `size` |
-| `theme` | `auto` (default), `light` or `dark` |
-| `cloth` | the felt's cloth: `green` (unless said), `blue`, `red`, `black` or `wood`, the family's five; changed in place, keeping the game |
-| `width` | display width in pixels, fitting a narrower host |
-| `label` | an optional spoken label for the table |
-| `seed` | the number the deals are shuffled from; a fresh one if not given |
-| `lang` | `ja` for Japanese, `fr` for French; the page's language unless said |
-| `sound` | card sounds, when present (`sound="off"` turns them off again) |
+| `rules` | `classic` (the default) or `party`<br>`classic`（既定）か `party` |
+| `mode` | `classic` (the default), `all-wild` (a deck of wilds only) or `launcher` (a random number of cards fired in place of a draw)<br>`classic`（既定）、`all-wild`（ワイルドだけのデッキ）、`launcher`（引く代わりにランダムな枚数を出す） |
+| `computers` | how many computers sit with you, 1 to 7<br>一緒に遊ぶコンピューターの数。1〜7人 |
+| `players` | the names at the table, comma-separated, seat 0 first (yours); two to eight of them<br>各席の名前をカンマで区切り、自分の席（席0）から順に2〜8人分 |
+| `size` | display `small`, `medium` or `large`; numeric `1`, `200`, `500` remain match-point aliases<br>表示サイズは `small`、`medium`、`large`。数値の `1`、`200`、`500` は引き続き試合の目標点の指定にも使えます |
+| `points` | `1` for a single hand (default), or `200` / `500`; overrides numeric `size`<br>1回戦なら `1`（既定）、得点制なら `200` か `500`。数値の `size` より優先します |
+| `theme` | `auto` (default), `light` or `dark`<br>`auto`（既定）、`light`、`dark` のいずれか |
+| `cloth` | the felt's cloth: `green` (unless said), `blue`, `red`, `black` or `wood`, the family's five; changed in place, keeping the game<br>台の布はシリーズ共通の5種類で、`green`（指定がない場合）、`blue`、`red`、`black`、`wood`。ゲームを続けたまま切り替えられます |
+| `width` | display width in pixels, fitting a narrower host<br>ピクセル単位の表示幅。埋め込み先が狭ければその幅に収まります |
+| `label` | an optional spoken label for the table<br>テーブルを読み上げるときのラベル。省略できます |
+| `seed` | the number the deals are shuffled from; a fresh one if not given<br>配るカードをシャッフルするための数値。省略すると新しいシードを使います |
+| `lang` | `ja` for Japanese, `fr` for French; the page's language unless said<br>日本語なら `ja`、フランス語なら `fr`。指定がなければページの言語 |
+| `sound` | card sounds, when present (`sound="off"` turns them off again)<br>属性を付けるとカードの効果音が鳴ります（`sound="off"` で再び無音にできます） |
 
 Game-setting changes deal again; language, sound and appearance changes preserve play.
 Attributes reflect as properties, and `options` accepts all native settings. Every
@@ -262,6 +268,8 @@ exports the same class and registers nothing until you call `defineHitotsuTable(
 passes unknown tags through will carry it; Vue needs to be told that tags
 starting `hitotsu-` are custom elements (`isCustomElement`), and Angular needs
 `CUSTOM_ELEMENTS_SCHEMA`.
+
+ゲームの設定を変えると配り直し、言語、効果音、見た目を変えたときはプレイを続けられます。属性はプロパティに反映され、`options` はテーブル本来の設定をすべて受け付けます。手を打つたびに、バブルしてシャドウ DOM の外にも届く `hitotsu-move` イベントが発生します。`detail` には JSON にできるゲームのコピーが入り、プレイヤー名は共通の席ラベルに置き換わります。要素には `game` プロパティと `deal()` メソッドもあります。上のスクリプトは `@johnmorrisdotca/hitotsu/element/define`（`@johnmorrisdotca/hitotsu/element-define` は同じファイルの以前の名前）で、インポートするとタグが登録されます。`@johnmorrisdotca/hitotsu/element` は同じクラスを公開し、`defineHitotsuTable()` を呼ぶまで登録しません。未知のタグをそのまま通すフレームワークなら使えます。Vue では `hitotsu-` で始まるタグをカスタム要素として指定し（`isCustomElement`）、Angular では `CUSTOM_ELEMENTS_SCHEMA` が必要です。
 
 ### A table with a script / スクリプトでテーブルを置く
 
@@ -295,6 +303,8 @@ export const RedFive = () => <HitotsuCardImage card="R50" width={80} />;
 `HitotsuTable` mounts in the browser after the first render, so server
 rendering draws an empty box and nothing needs a provider.
 
+`HitotsuTable` は最初の描画のあとにブラウザーでマウントします。サーバー側で描画すると空の枠が表示され、プロバイダーは不要です。
+
 ### Just the rules / ルールだけ使う
 
 ```ts
@@ -310,6 +320,8 @@ hitotsuWinners(game);                // [1]
 ### In Vue / Vue で使う
 
 Vue needs to be told that tags starting `hitotsu-` are custom elements, which is a compiler option; after that the tag is used as it is, and its event is a native one.
+
+コンパイラーのオプションで、`hitotsu-` で始まるタグをカスタム要素として指定します。そのあとはタグをそのまま使い、イベントもネイティブのイベントとして扱えます。
 
 ```vue
 <script setup>
@@ -336,6 +348,8 @@ export default { plugins: [vue({ template: { compilerOptions: { isCustomElement:
 
 Svelte passes unknown tags through, and `on:` listens to a custom event by its name.
 
+未知のタグはそのまま通り、`on:` でカスタムイベントを名前で受け取れます。
+
 ```svelte
 <script>
   import "@johnmorrisdotca/hitotsu/element/define";
@@ -351,6 +365,8 @@ Svelte passes unknown tags through, and `on:` listens to a custom event by its n
 ### In Angular / Angular で使う
 
 Angular needs `CUSTOM_ELEMENTS_SCHEMA` for a tag it does not know.
+
+未知のタグを使うには `CUSTOM_ELEMENTS_SCHEMA` が必要です。
 
 ```ts no-check
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from "@angular/core";
@@ -369,13 +385,19 @@ export class TableComponent {
 
 Each of these is taken from this page as it is written, built from the packed tarball in a project of its own, and played by a tap on the table in Chromium and WebKit, by `scripts/check-frameworks.mjs`, before a release names it.
 
+リリースでこれらの例に触れる前に、`scripts/check-frameworks.mjs` でこのページからそのまま取り出します。それぞれ個別のプロジェクトで配布用の tarball からビルドし、両方のブラウザーでテーブルをタップして遊びます。
+
 ## Examples / 使用例
 
 Each example is a whole recipe: copy it and it works. The ones in TypeScript and JavaScript are run in CI against the built package (`pnpm test:readme`), so none of them is a guess, and the output shown is what they print.
 
+どの例も、コピーすればそのまま使えます。TypeScript と JavaScript の例は、ビルド済みのパッケージに対して CI で実行しています（`pnpm test:readme`）。掲載している出力も実際に表示されたものです。
+
 ### A table in a page with no script of your own / 自分でスクリプトを書かずにテーブルを置く
 
 Save this as a file and open it. The tag registers itself when its module is imported, deals a game of four with the party rules, and plays it: you, and three computers.
+
+ファイルに保存して開いてください。モジュールをインポートするとタグが登録され、パーティールールで4人にカードを配ります。自分とコンピューター3人で遊べます。
 
 ```html
 <!doctype html>
@@ -388,6 +410,8 @@ Save this as a file and open it. The tag registers itself when its module is imp
 ### Listening to every move / 手を打つたびに通知を受け取る
 
 Every move is announced as a `hitotsu-move` event carrying a copy of the game with generic seat labels in `detail`, so a page can keep a log, show a score of its own or send the game to a server.
+
+手を打つたびに `hitotsu-move` イベントが発生します。`detail` に共通の席ラベルを使ったゲームのコピーが入るので、ページ側で記録を残したり、独自の得点を表示したり、サーバーにゲームを送ったりできます。
 
 ```html
 <hitotsu-table id="table" rules="classic" computers="2"></hitotsu-table>
@@ -406,6 +430,8 @@ Every move is announced as a `hitotsu-move` event carrying a copy of the game wi
 ### A table you configure from a script / スクリプトでテーブルを設定する
 
 `mountHitotsu` takes an element and the choices, and gives back the game and a way to start again. Everything the table says can be replaced, and its colours are CSS variables.
+
+`mountHitotsu` は要素と設定を受け取り、ゲームの状態と配り直す手段を返します。テーブルに出る文言はすべて置き換えられ、色は CSS 変数で設定できます。
 
 ```ts no-run
 import { HITOTSU_PARTY, mountHitotsu } from "@johnmorrisdotca/hitotsu";
@@ -427,6 +453,8 @@ table.destroy();                              // when the page lets it go
 
 The rules are pure functions over plain data: a game goes in, a new one comes out, and `hitotsuComputer` is a move for whoever is to play. This is the game the command line plays for seed 42 with three players and the party rules.
 
+ルールは単純なデータを扱う純粋関数です。ゲームの状態を渡すと新しい状態が返り、`hitotsuComputer` は今の番のプレイヤーの手を返します。コマンドラインでシード42、3人、パーティールールを指定したときと同じゲームです。
+
 ```ts
 import { HITOTSU_PARTY, hitotsuComputer, hitotsuWinners, playHitotsu, startHitotsu } from "@johnmorrisdotca/hitotsu";
 
@@ -447,6 +475,8 @@ console.log(moves, "moves; winners:", hitotsuWinners(game), "scores:", game.scor
 
 For a bot, a balance check or research, play a lot of hands: each is a seed, and any one of them can be replayed. Here, 200 hands of four computers on the classic rules.
 
+ボットのための対戦や、バランスの確認、研究には、多くの回戦をまとめて進められます。回戦ごとにシードがあり、どの回戦も再現できます。ここではコンピューター4人がクラシックルールで200回戦を遊びます。
+
 ```ts
 import { HITOTSU_CLASSIC, hitotsuComputer, hitotsuWinners, playHitotsu, startHitotsu } from "@johnmorrisdotca/hitotsu";
 
@@ -466,6 +496,8 @@ hands won by seat: [ 58, 51, 55, 36 ]
 ### The house rules, as options / オプションでハウスルールを選ぶ
 
 The two ready-made sets are `HITOTSU_CLASSIC` and `HITOTSU_PARTY`; any mix is an object. `startHitotsu` is `null` for a table outside the limits.
+
+用意されているルールは `HITOTSU_CLASSIC` と `HITOTSU_PARTY` です。設定を組み合わせてオブジェクトで渡せます。テーブルが設定範囲を外れていると `startHitotsu` は `null` を返します。
 
 ```ts
 import { HITOTSU_CLASSIC, HITOTSU_PARTY, startHitotsu } from "@johnmorrisdotca/hitotsu";
@@ -496,6 +528,8 @@ null null
 
 A game is its set-up, a seed and its moves. Reading it back plays every move through the rules again, so a saved game can never hold a position the rules would not reach, and one changed by hand is `null`.
 
+ゲームは設定、シード、手順で表します。読み込むときにすべての手をルールどおりに再現するので、ルール上あり得ない局面は保存データに入らず、手で書き換えたデータは `null` になります。
+
 ```ts
 import { HITOTSU_PARTY, decodeHitotsu, encodeHitotsu, hitotsuComputer, playHitotsu, startHitotsu } from "@johnmorrisdotca/hitotsu";
 
@@ -515,6 +549,8 @@ null
 ### A table for several devices / 複数の端末で遊ぶテーブル
 
 On a server, a game for friends each on their own phone needs three checks: the set-up the host sent, a move a player sent, and whose turn it is. `readTableSetUp` takes jumping in off, because a race between two phones is one no server can referee fairly.
+
+友達がそれぞれのスマートフォンで遊ぶとき、サーバーではホストから届いた設定、プレイヤーから届いた手、誰の番かの3つを確かめます。2台の端末のどちらが早かったかをサーバーで公平に判定できないため、`readTableSetUp` で割り込みを無効にします。
 
 ```ts
 import { HITOTSU_PARTY, readTableMove, readTableSetUp, startTable, tableToPlay } from "@johnmorrisdotca/hitotsu";
@@ -536,6 +572,8 @@ playing 0
 
 The deck is drawn once, as shapes, and every drawing of it (the SVG here, the table, React's `HitotsuCardImage`) comes from those. Each colour carries its element in the corners, so no card is told by colour alone. `hitotsuWords` names a card for a screen reader.
 
+デッキの形は一か所で定義し、ここで使う SVG、テーブル、React の `HitotsuCardImage` はすべてその形から描きます。色ごとの五行の文字が隅にあり、色だけに頼らず見分けられます。`hitotsuWords` はスクリーンリーダーで読み上げるカードの名前を返します。
+
 ```ts
 import { hitotsuCardSvg, hitotsuWords } from "@johnmorrisdotca/hitotsu";
 
@@ -552,6 +590,8 @@ true true
 ### Deal, play and check from a terminal / 端末で配る・遊ぶ・確かめる
 
 `hitotsu` deals a game, lets computers play it out and reads a saved game back through the rules. The same seed prints the same cards on every machine.
+
+`hitotsu` でカードを配り、コンピューターに最後まで遊ばせ、保存データをルールどおりに再現できます。同じシードなら、どの端末でも同じカードが表示されます。
 
 ```sh
 npx @johnmorrisdotca/hitotsu deal --seed 42 --players 2
@@ -573,6 +613,8 @@ Hitotsu for 3, seed 42, 28 moves. Over: won by Seat 2.
 
 `sound: true` plays a card dealt, a card played and the deck shuffled, from real recordings fetched when the first one plays. For your own control, `createCardSounds` gives a sound you can mute and set the volume of.
 
+`sound: true` を指定すると、カードを配る音、出す音、デッキをシャッフルする音が鳴ります。実際の録音は最初に音を鳴らすときに読み込みます。自分で音を調整する場合は、`createCardSounds` で消音や音量の設定ができる効果音を作れます。
+
 ```ts no-run
 import { createCardSounds } from "@johnmorrisdotca/hitotsu/card-sounds";
 import { mountHitotsu } from "@johnmorrisdotca/hitotsu";
@@ -584,25 +626,29 @@ document.querySelector("#unmute")!.addEventListener("click", () => sound.setMute
 
 ## The rules / ルール
 
-| Rule | Classic | Party | Option |
+| Rule / ルール | Classic / クラシック | Party / パーティー | Option / オプション |
 | --- | --- | --- | --- |
-| Cards dealt | 7 | 5 | `deal: 7 \| 5` |
-| Stacking draw cards | off | any on any | `stacking: "off" \| "same" \| "any"` |
-| Jump-in (an identical card, out of turn) | off | on | `jumpIn` |
-| Sevens and zeros (a 7 swaps hands, a 0 passes every hand on) | off | on | `sevenZero` |
-| Drawing | one card | one card | `drawToMatch` |
-| Wild Draw Four | may be challenged | may be challenged | `wildFour: "challenge" \| "strict"` |
-| Finish on a number card (an action card or a wild cannot be the last card of a hand: that player draws instead) | off | off | `finishOnNumber` |
-| Mode: the deck and how a draw is dealt (`all-wild`: 112 wilds, nothing else; `launcher`: a draw fires 1 to 4 cards, a Draw Two 2 to 6, a Wild Draw Four 4 to 10, and nothing stacks) | classic | classic | `mode: "classic" \| "all-wild" \| "launcher"` |
+| Cards dealt<br>配る枚数 | 7 | 5 | `deal: 7 \| 5` |
+| Stacking draw cards<br>ドローカードの重ね出し | off<br>なし | any on any<br>どの組み合わせでも可 | `stacking: "off" \| "same" \| "any"` |
+| Jump-in (an identical card, out of turn)<br>割り込み（同じカードを自分の番以外に出す） | off<br>なし | on<br>あり | `jumpIn` |
+| Sevens and zeros (a 7 swaps hands, a 0 passes every hand on)<br>7と0の手札移動（7で手札を交換し、0で全員の手札を回す） | off<br>なし | on<br>あり | `sevenZero` |
+| Drawing<br>カードを引く | one card<br>1枚 | one card<br>1枚 | `drawToMatch` |
+| Wild Draw Four<br>ワイルドドローフォー | may be challenged<br>挑戦できる | may be challenged<br>挑戦できる | `wildFour: "challenge" \| "strict"` |
+| Finish on a number card (an action card or a wild cannot be the last card of a hand: that player draws instead)<br>数字カードで上がる（アクションカードやワイルドを手札の最後の1枚として出せず、代わりに引く） | off<br>なし | off<br>なし | `finishOnNumber` |
+| Mode: the deck and how a draw is dealt (`all-wild`: 112 wilds, nothing else; `launcher`: a draw fires 1 to 4 cards, a Draw Two 2 to 6, a Wild Draw Four 4 to 10, and nothing stacks)<br>モード。デッキとカードの引き方を決めます（`all-wild` はワイルド112枚のみ、`launcher` は通常のドローで1〜4枚、ドローツーで2〜6枚、ワイルドドローフォーで4〜10枚が飛び出し、重ね出しはできません） | classic | classic | `mode: "classic" \| "all-wild" \| "launcher"` |
 
 The length is separate: `startHitotsu(size, …)` with 200 or 500 points, or 1
 for a single hand. A card left in a hand scores its number, an action card 20
 and a wild 50. A hand nobody can finish, with the stock and pile spent and
 everybody passing, goes to whoever holds the fewest points.
 
+試合の長さは別に指定します。`startHitotsu(size, …)` で目標を200点か500点に設定し、1回戦だけなら1を指定します。手札に残った数字カードはその数字、アクションカードは20点、ワイルドは50点です。山札も捨て札も尽きて全員がパスし、誰も上がれない場合は、手札の合計点が最も少ない人の勝ちです。
+
 A card is a short name: its colour (`R`, `Y`, `G`, `B`, or `W` for a wild),
 its face (a digit, `S` skip, `R` reverse, `D` draw two, `W` wild, `F` wild draw
 four) and which copy it is. The two red fives are `R50` and `R51`.
+
+カードは色（`R`、`Y`、`G`、`B`、ワイルドなら `W`）、絵柄（数字、スキップの `S`、リバースの `R`、ドローツーの `D`、ワイルドの `W`、ワイルドドローフォーの `F`）、同じカードを区別する番号を合わせた短い名前で表します。赤の5は2枚あり、`R50` と `R51` です。
 
 ## The command line / コマンドライン
 
@@ -613,23 +659,25 @@ npx @johnmorrisdotca/hitotsu play --seed 42 --saved > game.json
 npx @johnmorrisdotca/hitotsu check game.json                 # read it back through the rules
 ```
 
-| Command or option | What it does |
+| Command or option / コマンドまたはオプション | What it does / 役割 |
 | --- | --- |
-| `deal` | prints each seat's hand and the card the pile starts with |
-| `play` | computers play a whole game; prints who won and the scores |
-| `check <file>` | reads a saved game back through the rules, from a file, from `--stdin`, or given as the text itself; exits 1 if the rules cannot play it out |
-| `-s`, `--seed N` | the number the deals are shuffled from; a fresh one is named on standard error if not given |
-| `-p`, `--players N` | how many play, 2 to 8 (4 if not given) |
-| `--rules R` | `classic` (the default) or `party` |
-| `--size N` | `1` for a single hand (the default), `200` or `500` points |
-| `--saved` | `play`: prints the saved game and nothing else |
-| `--stdin` | `check`: reads the saved game from standard input |
-| `-j`, `--json` | prints JSON |
+| `deal` | prints each seat's hand and the card the pile starts with<br>各席の手札と、場に出す最初のカードを表示します |
+| `play` | computers play a whole game; prints who won and the scores<br>コンピューターがゲームを最後まで遊び、勝者と得点を表示します |
+| `check <file>` | reads a saved game back through the rules, from a file, from `--stdin`, or given as the text itself; exits 1 if the rules cannot play it out<br>保存データをファイル、`--stdin`、またはテキストそのものから読み、ルールどおりに再現します。再現できないときは終了コード1を返します |
+| `-s`, `--seed N` | the number the deals are shuffled from; a fresh one is named on standard error if not given<br>配るカードをシャッフルするための数値です。省略すると新しいシードを標準エラー出力に表示します |
+| `-p`, `--players N` | how many play, 2 to 8 (4 if not given)<br>遊ぶ人数です。2〜8人で、省略すると4人です |
+| `--rules R` | `classic` (the default) or `party`<br>`classic`（既定）か `party` |
+| `--size N` | `1` for a single hand (the default), `200` or `500` points<br>1回戦だけなら `1`（既定）、得点制なら `200` か `500` |
+| `--saved` | `play`: prints the saved game and nothing else<br>`play` で保存データだけを表示します |
+| `--stdin` | `check`: reads the saved game from standard input<br>`check` で保存データを標準入力から読みます |
+| `-j`, `--json` | prints JSON<br>JSON で表示します |
 | `--lang L` | `en`, `ja` or `fr` |
 
 The exit code is 0 when all went well, 1 when what was asked for could not be
 done and 2 when the command itself was wrong. The same seed prints the same
 cards on every machine.
+
+終了コードは、正常に終われば0、指定された処理を行えなければ1、コマンド自体が正しくなければ2です。同じシードを指定すると、どの端末でも同じカードが表示されます。
 
 ## Keeping a game / ゲームの保存
 
@@ -640,6 +688,8 @@ rules would not reach, and a game that was changed by hand reads as `null`.
 `readHitotsuOptions` and `readHitotsuMove` check what arrives over the wire,
 and the table functions under the API below run a game on several devices.
 
+ゲームの設定、シード、手順は、`encodeHitotsu(game)` と `decodeHitotsu(text)` で1行のテキストに保存したり読み込んだりできます。読み込むときにすべての手をルールどおりに再現するので、ルール上あり得ない局面は保存データに入らず、手で書き換えたゲームは `null` になります。`readHitotsuOptions` と `readHitotsuMove` は通信で受け取ったデータを確かめ、下の API にあるテーブル用の関数で複数の端末から遊べます。
+
 ## Sounds / 効果音
 
 Off unless asked: `sound: true` (or the `sound` attribute) plays a card dealt,
@@ -649,9 +699,13 @@ made in the page stands in. For your own control, `createCardSounds` from
 `@johnmorrisdotca/hitotsu/card-sounds` gives a sound you can mute, set the
 volume of and hand to `sound`.
 
+効果音は指定しなければ鳴りません。`sound: true` または `sound` 属性を指定すると、配る音、出す音、シャッフルする音に実際の録音を使います。最初に音を鳴らすまでは何も読み込まず、ブラウザーで録音を再生できないときはページ上で作った短い音が代わりに鳴ります。音を自分で調整するには、`@johnmorrisdotca/hitotsu/card-sounds` の `createCardSounds` を使います。消音や音量の調整ができる効果音を作り、`sound` に渡せます。
+
 The recordings are Kenney's Casino Audio, CC0, and
 [CREDITS.md](./CREDITS.md) says which, with where each came from and
 the day its licence was checked.
+
+録音は上記の CC0 の音源です。[CREDITS.md](./CREDITS.md) に、使った録音、出典、ライセンスを確認した日を載せています。
 
 ## API / API リファレンス
 
@@ -984,9 +1038,7 @@ build, Vitest with a V8 coverage floor, and checks the packed package and source
 file sizes. CI runs the Playwright demo separately with axe accessibility checks
 and Linux desktop Chromium screenshot baselines.
 
-Biomeで書式と静的解析を確認します。`pnpm check` ではTypeScriptの厳格な型検査、
-ビルド、Vitestのカバレッジ下限、配布パッケージとソースのサイズも確認します。
-CIではPlaywrightでデモを操作し、axeとスクリーンショットで検証します。
+上記のツールで書式と静的解析を確認します。`pnpm check` では、TypeScript の厳格な型検査、ビルド、V8 で測るカバレッジの下限、配布用パッケージとソースファイルのサイズも確認します。CI ではデモのテストを別に実行し、アクセシビリティを検査して、Linux のデスクトップ版 Chromium で撮った画像を比較します。
 
 ```sh
 pnpm install
