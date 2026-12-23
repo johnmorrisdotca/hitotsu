@@ -59,6 +59,7 @@ export const CSS = `
 .ht-actions button[data-colour="Y"] { color: #1f1a12; }
 .ht-actions button[data-colour="G"] { color: #000; }
 @media (prefers-reduced-motion: reduce) { .ht-hand button { transition: none; } }
+.ht-root :where(button, select, summary, label, input[type=range], input[type=checkbox], input[type=radio], [role=button], [role=tab]) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 `;
 
 /** Install the native table stylesheet once per document or shadow root.
