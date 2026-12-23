@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-23
+
 ### Changed
 
 - The README is in English and Japanese: every heading is in both, and each English paragraph is followed by its Japanese. The keyword list is shorter.
@@ -15,6 +17,8 @@ All notable changes to this project are written here. The format follows
 - The demo and docs have higher text contrast. The table exposes the card in play and the remaining draw count to assistive technology, and the standalone embed has a heading and main landmark.
 - Switching between English and Japanese keeps the table and setup controls steady at tablet widths.
 - The React table applies the `cloth` option to the felt.
+- Buttons, tabs and other controls are no longer selected as text when they are pressed or dragged.
+- The buttons that choose yellow or green after a wild card have dark text, so their names can be read.
 
 ## [1.7.0] - 2026-12-06
 
@@ -219,7 +223,8 @@ Nothing that was exported has been changed or removed.
   `@johnmorrisdotca/hitotsu/react`.
 - A static demo, published to GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.7.1...HEAD
+[1.7.1]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.6.1...v1.7.0
 [1.6.1]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.5.0...v1.6.0
