@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.7.2] - 2026-12-24
+
 ### Added
 
 - The demo says what it is and credits its sources, has a "Put it in your page" panel with the code for a script tag, a module, React, Vue, Angular, Svelte and an iframe, and the embed page shows a credit line. デモに、ページ上部の説明とクレジット、「自分のページに入れる」パネルを加えました。パネルでは、script タグ、モジュール、React、Vue、Angular、Svelte、iframe のコードを選べます。埋め込みページにもクレジットを表示します。
@@ -239,7 +241,8 @@ Nothing that was exported has been changed or removed.
   `@johnmorrisdotca/hitotsu/react`.
 - A static demo, published to GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.7.1...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.7.2...HEAD
+[1.7.2]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.7.1...v1.7.2
 [1.7.1]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.6.1...v1.7.0
 [1.6.1]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.6.0...v1.6.1

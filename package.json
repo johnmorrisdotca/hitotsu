@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/hitotsu",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "description": "Hitotsu 一つ — Colour-card shedding game for two to eight: classic and party rules, a computer player, a table for several devices and its own deck. Zero dependencies.",
   "license": "MIT",
   "author": "John Morris",
@@ -137,7 +137,7 @@
     "@angular/platform-browser": "^22.2.4",
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.10",
-    "@johnmorrisdotca/kazoku-ui": "^1.14.3",
+    "@johnmorrisdotca/kazoku-ui": "^1.17.1",
     "@playwright/test": "^1.63.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@testing-library/dom": "^10.4.2",
