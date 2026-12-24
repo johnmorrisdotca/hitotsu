@@ -318,11 +318,7 @@ test("the tag works on a page of its own: <hitotsu-table>, its attributes and it
 });
 
 for (const [lang, pitch, rules] of [
-  [
-    "en",
-    "Match the colour or number, and call Hitotsu! with one card left.",
-    "Classic: seven cards, one hand.",
-  ],
+  ["en", "Match the colour or number, and call Hitotsu! with one card left.", "Classic: seven cards, one hand."],
   ["ja", "色か数字をそろえて出し、手札が1枚になったら「ヒトツ！」と言います。", "クラシック"],
 ])
   test(`the page's first sentence and its rules read right in ${lang}`, async ({ page }) => {
