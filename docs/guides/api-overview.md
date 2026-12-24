@@ -44,7 +44,7 @@ waysFor(game, seat, card, call) // each way that card may go down
 quickMove(game, seat, card, call) // the one way, or null if there is a colour or a seat to choose
 ```
 
-### The computer / コンピュータ
+### The computer / コンピューター
 
 ```ts no-check
 hitotsuComputer(game): HitotsuMove           // for the player to move

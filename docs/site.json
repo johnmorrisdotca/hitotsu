@@ -2,7 +2,7 @@
   "job": "Colour-card shedding game for two to eight",
   "pitch": {
     "en": "Match the colour or number, call with one card left, and play classic or party rules against computers or at a shared table.",
-    "ja": "色か数字をそろえて出し、手札が1枚になったら声をかけます。クラシックやパーティーのルールで、コンピュータや共有のテーブルで遊べます。"
+    "ja": "色か数字をそろえて出し、手札が1枚になったら声をかけます。クラシックやパーティーのルールで、コンピューターや共有のテーブルで遊べます。"
   },
   "name": {
     "en": "Hitotsu is Japanese for one: the call with one card left.",

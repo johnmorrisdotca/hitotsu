@@ -26,9 +26,9 @@ const words = {
     name: "「ヒトツ」は「一つ」。手札が1枚になったときに言う言葉です。",
     nameLink: "名前について",
     foot: "リンクには設定だけが入ります。イベントには席の番号を使い、埋め込みはプレイを保存しません。",
-    toGallery: "カードのテーブル",
-    makerTable: "カードのテーブル",
-    makerTableSays: "1〜7人のコンピュータと対戦できます。",
+    toGallery: "色つきカードのテーブル",
+    makerTable: "色つきカードのテーブル",
+    makerTableSays: "1〜7人のコンピューターと対戦できます。",
     copyLink: "このテーブルへのリンクをコピー",
     badSeed: "シードは1〜2147483647の整数で指定してください。",
   },
@@ -73,10 +73,16 @@ const options = [
       choiceLabels: { ja: { classic: "クラシック", "all-wild": "ワイルドのみ", launcher: "ランチャー" } },
     },
   ),
-  row("computers", "number", ["Computers", "One to seven computer seats."], ["コンピュータ", "1〜7人から選びます。"], {
-    default: 3,
-    range: { min: 1, max: 7, step: 1 },
-  }),
+  row(
+    "computers",
+    "number",
+    ["Computers", "One to seven computer seats."],
+    ["コンピューター", "1〜7人から選びます。"],
+    {
+      default: 3,
+      range: { min: 1, max: 7, step: 1 },
+    },
+  ),
   row(
     "points",
     "choice",

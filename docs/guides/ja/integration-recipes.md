@@ -53,7 +53,7 @@ hitotsuWinners(game);                // [1]
 
 ## ループで千回対戦する
 
-ボットのための対戦や、バランスの確認、研究には、何回もまとめて勝負を進められます。1回ごとにシードがあり、どの回も再現できます。ここではコンピュータ4人がクラシックルールで200回勝負します。
+ボットのための対戦や、バランスの確認、研究には、何回もまとめて勝負を進められます。1回ごとにシードがあり、どの回も再現できます。ここではコンピューター4人がクラシックルールで200回勝負します。
 
 ```ts
 import { HITOTSU_CLASSIC, hitotsuComputer, hitotsuWinners, playHitotsu, startHitotsu } from "@johnmorrisdotca/hitotsu";
