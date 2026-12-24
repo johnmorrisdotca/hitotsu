@@ -764,9 +764,9 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md). Please follow the [code of conduct](./
 
 ## Changes / 変更履歴
 
-See [CHANGELOG.md](./CHANGELOG.md). The latest release, 1.7.1, stops buttons, tabs and other controls being selected as text when they are pressed or dragged, and raises text contrast.
+See [CHANGELOG.md](./CHANGELOG.md).
 
-[CHANGELOG.md](./CHANGELOG.md) をご覧ください。最新の1.7.1では、文字のコントラストを上げて読みやすくし、ボタンやタブなどを押したりドラッグしたりしても、文字が選択されないようにしました。
+[CHANGELOG.md](./CHANGELOG.md) をご覧ください。
 
 ## Licence / ライセンス
 
