@@ -1,4 +1,4 @@
-// A seat's name keeps together: in Japanese with three computers, "コンピュータ1" is never broken inside the word, so its number
+// A seat's name keeps together: in Japanese with three computers, "コンピューター1" is never broken inside the word, so its number
 // is never left alone on a line, at the narrowest phones' widths and a wide desk's, and the seats make the same rows in
 // English and in Japanese. `pnpm test:demo` builds the demo and runs this.
 import { existsSync, readFileSync } from "node:fs";
@@ -56,7 +56,7 @@ for (const width of [320, 360, 390, 768, 1280])
       expect(seat.lines, `${seat.name} is on one line`).toBe(1);
       expect(seat.spills, `${seat.name} fits its seat`).toBe(false);
     }
-    expect(japanese.filter((seat) => /^コンピュータ\d$/.test(seat.name))).toHaveLength(3);
+    expect(japanese.filter((seat) => /^コンピューター\d$/.test(seat.name))).toHaveLength(3);
     // Seven computers, the most the table seats.
     await open(page, "lang=ja&rules=party&computers=7");
     for (const seat of await seats(page)) {

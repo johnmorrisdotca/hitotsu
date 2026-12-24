@@ -7,7 +7,7 @@ description: 遊べるテーブルをページに置き、配り直さずに設�
 
 ## 標準のテーブルを表示する
 
-[mountHitotsu](api:mountHitotsu)は席0の人と他の席のコンピュータが遊ぶDOMテーブルを置きます。スタイルとキー操作も含まれます。音は切ったままにできます。
+[mountHitotsu](api:mountHitotsu)は席0の人と他の席のコンピューターが遊ぶDOMテーブルを置きます。スタイルとキー操作も含まれます。音は切ったままにできます。
 
 ```ts no-run
 import { HITOTSU_PARTY, mountHitotsu } from "@johnmorrisdotca/hitotsu";
@@ -22,7 +22,7 @@ console.log(table.game().seed);
 
 ## 配り直さずに変更する
 
-ハンドルの`set`は言語、文言、テーマ、音、通知を変え、プレイを保ちます。設定を変えて配り直すには`restart`を使います。テーブルを外すときは`destroy`でイベントと待機中のコンピュータ処理を片付けます。
+ハンドルの`set`は言語、文言、テーマ、音、通知を変え、プレイを保ちます。設定を変えて配り直すには`restart`を使います。テーブルを外すときは`destroy`でイベントと待機中のコンピューター処理を片付けます。
 
 ## React、タグ、フレーム
 

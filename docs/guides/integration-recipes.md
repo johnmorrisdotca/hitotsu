@@ -57,7 +57,7 @@ Every move is announced as a `hitotsu-move` event carrying a copy of the game wi
 
 For a bot, a balance check or research, play a lot of hands: each is a seed, and any one of them can be replayed. Here, 200 hands of four computers on the classic rules.
 
-ボットのための対戦や、バランスの確認、研究には、何回もまとめて勝負を進められます。1回ごとにシードがあり、どの回も再現できます。ここではコンピュータ4人がクラシックルールで200回勝負します。
+ボットのための対戦や、バランスの確認、研究には、何回もまとめて勝負を進められます。1回ごとにシードがあり、どの回も再現できます。ここではコンピューター4人がクラシックルールで200回勝負します。
 
 ```ts
 import { HITOTSU_CLASSIC, hitotsuComputer, hitotsuWinners, playHitotsu, startHitotsu } from "@johnmorrisdotca/hitotsu";

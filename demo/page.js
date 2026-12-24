@@ -76,7 +76,7 @@ const WORDS = {
     pageRules: "ルール",
     pageClassic: "クラシック",
     pageParty: "パーティー",
-    pageComputers: "コンピュータ",
+    pageComputers: "コンピューター",
     pageDeal: "配り直す",
     noteClassic: "クラシック: 7枚で1回勝負。色か数字をそろえて出します。ドローカードは重ねられません。",
     noteParty: "パーティー: 5枚。どのドローカードも重ねて出せます。割り込みと、7と0の特別ルールもあります。",

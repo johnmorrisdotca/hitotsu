@@ -23,7 +23,7 @@ describe("the embed panel's code", () => {
     const chosen = { rules: "party", mode: "launcher", computers: 7, cloth: "wood", size: "small", lang: "ja" };
     expect(snippet("module", chosen)).toContain('mode: "launcher",\n  computers: "7",\n  cloth: "wood"');
     expect(snippet("iframe", chosen)).toContain('width="320"');
-    expect(snippet("iframe", chosen)).toContain('title="カードのテーブル"');
+    expect(snippet("iframe", chosen)).toContain('title="色つきカードのテーブル"');
     expect(snippet("iframe", USUAL)).toContain('title="A colour-card table"');
     expect(embedAddress(chosen, "")).toBe("embed/?rules=party&mode=launcher&computers=7&cloth=wood&size=small&lang=ja");
   });

@@ -29,7 +29,7 @@ description: See what the game, rules engine, table, and deck provide. / ゲー�
   Wild Draw Four, saves its wilds, never bluffs and always calls. It sees only
   what a player at the table could.
 
-  **コンピュータ。** 引く代わりにドローカードを重ね、手札が多い相手のワイルドドローフォーには挑戦し、ワイルドは温存します。ブラフはせず、手札が1枚になったら必ず「ヒトツ！」と言います。テーブルにいる人と同じ情報だけを見ます。
+  **コンピューター。** 引く代わりにドローカードを重ね、手札が多い相手のワイルドドローフォーには挑戦し、ワイルドは温存します。ブラフはせず、手札が1枚になったら必ず「ヒトツ！」と言います。テーブルにいる人と同じ情報だけを見ます。
 - **Ready for several devices.** `readTableSetUp`, `startTable` and
   `readTableMove` check what arrives over the wire, and jumping in, a race no
   server can referee fairly, is taken off.
@@ -55,4 +55,4 @@ description: See what the game, rules engine, table, and deck provide. / ゲー�
 - **A command line**, `hitotsu`, that deals a game, lets computers play it out
   and reads a saved game back through the rules.
 
-  **コマンドライン。** `hitotsu` でカードを配り、コンピュータに最後まで遊ばせ、ゲームの保存データをルールどおりに再現できます。
+  **コマンドライン。** `hitotsu` でカードを配り、コンピューターに最後まで遊ばせ、ゲームの保存データをルールどおりに再現できます。

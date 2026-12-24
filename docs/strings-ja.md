@@ -11,7 +11,7 @@ open a *Fix a translation* issue with the string's name. `{who}`, `{count}` and 
 | --- | --- | --- |
 | `embedError` | The table could not be shown. Check its settings. | テーブルを表示できません。設定を確認してください。 |
 | `you` | You | あなた |
-| `computer` | Computer {n} | コンピュータ{n} |
+| `computer` | Computer {n} | コンピューター{n} |
 | `yourTurn` | Your turn | あなたの番 |
 | `toPlay` | {who} to play | {who}の番 |
 | `follow` | Play {colour}, the same number or symbol, or a wild. | {colour}、同じ数字か記号、またはワイルドを出します。 |
@@ -113,11 +113,11 @@ and in Japanese:
 ```
 使い方: hitotsu <コマンド> [オプション]
 
-ヒトツ（色のカードゲーム）。配るか、コンピュータに最後まで遊ばせます。
+ヒトツ（色のカードゲーム）。配るか、コンピューターに最後まで遊ばせます。
 
 コマンド:
   deal              新しいゲームの手札と、場に出す最初のカードを表示します
-  play              コンピュータが1ゲームを最後まで遊び、勝者を表示します
+  play              コンピューターが1ゲームを最後まで遊び、勝者を表示します
   check <ファイル>  保存したゲームをルールどおりに再現して確かめます（--stdin でも可）
 
 オプション:

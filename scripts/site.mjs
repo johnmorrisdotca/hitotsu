@@ -33,7 +33,7 @@ const HEADER = {
   ja: {
     name: "一つ Hitotsu",
     what: "カードゲーム",
-    description: "1〜7人のコンピュータと遊べる、色と数字のカードゲームです。",
+    description: "1〜7人のコンピューターと遊べる、色と数字のカードゲームです。",
   },
 };
 const BUILDER_HEADER = {

@@ -112,7 +112,7 @@ ${object(choices, "    ")}
 
 const iframe = (choices, base) => `<iframe
   src="${embedAddress(choices, base).replace(/&/g, "&amp;")}"
-  title="${choices.lang === "ja" ? "カードのテーブル" : "A colour-card table"}"
+  title="${choices.lang === "ja" ? "色つきカードのテーブル" : "A colour-card table"}"
   width="${WIDTHS[choices.size]}"
   height="${frameHeight(choices)}"
   loading="lazy"
