@@ -11,6 +11,12 @@ body {
 kazoku-page-header {
   margin-bottom: 12px;
 }
+/* A phone needs two rows for these links in Japanese, so English takes two as well. */
+@media (max-width: 479px) {
+  header nav a {
+    padding: 0 10px;
+  }
+}
 .setup {
   display: grid;
   gap: 10px;
