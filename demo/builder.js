@@ -7,7 +7,7 @@ const words = {
   en: {
     ...FAMILY_EMBED_BUILDER_WORDS.en,
     pageDocs: "Docs",
-    pageApi: "API reference",
+    pageApi: "API",
     pitch: "Choose the rules and a seed, preview a colour-card table and copy the embed code.",
     name: "Hitotsu means one in Japanese: the call with one card left.",
     nameLink: "About the name",
