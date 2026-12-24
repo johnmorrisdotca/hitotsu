@@ -19,10 +19,10 @@ makes.
 
 ## Roadmap / 今後の予定
 
-- More house rules: seven-card Draw, No Mercy's bigger draw cards, and
+- More house rules: seven-card Draw and other bigger draw cards, and
   forced play
 
-  ハウスルールを増やす予定です。7枚引くドローカード、No Mercy の大きなドローカード、出せるカードは必ず出すルールなどです。
+  ハウスルールを増やす予定です。7枚引くカードなど、もっと多く引くドローカード、出せるカードは必ず出すルールなどです。
 - A second computer player that counts cards
 
   カードを数える別のコンピュータプレイヤーを予定しています。

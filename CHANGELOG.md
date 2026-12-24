@@ -14,6 +14,8 @@ All notable changes to this project are written here. The format follows
 ### Changed
 
 - The demo has the family's newest header, with the language button beside the Menu, and each setting is a row of buttons of its own. デモのヘッダーをファミリーの最新のものにしました。言語のボタンはメニューの横にあります。設定は、項目ごとにボタンの列にしました。
+- The demo's tag and script samples under the table are gone, since "Put it in your page" gives the code; the command line stays as one line under it. テーブルの下にあったタグとスクリプトの例をなくしました。コードは「自分のページに入れる」でコピーできます。コマンドラインは、その下に1行で残しています。
+- The iframe code's title is in the chosen language. iframe のコードの title は、選んだ言語になります。
 
 ### Fixed
 

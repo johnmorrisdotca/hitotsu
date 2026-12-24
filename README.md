@@ -141,21 +141,13 @@ Each picture is the real table, drawn by the package and taken from [the demo](h
 </td>
 </tr>
 <tr>
-<td align="center" valign="top" width="50%">
+<td align="center" valign="top" colspan="2">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/hitotsu/main/docs/images/set-up-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hitotsu/main/docs/images/set-up-desk-light.webp" alt="The demo's choices on a desk: the rules (Classic chosen, Party), the number of computers (1, 3 chosen, 5, 7), the Sound switch (Off chosen, On), the Deal again button, and the line Classic: seven cards, one hand; match the colour or the number; draw cards may not be stacked" width="400">
 </picture>
 <br><em><strong>The options.</strong> Classic or party rules, one to seven computers, and sound.</em>
 <br><em><strong>設定。</strong> クラシックかパーティーのルール、コンピュータ1〜7人、効果音を選べます。</em>
-</td>
-<td align="center" valign="top" width="50%">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/hitotsu/main/docs/images/using-it-desk-dark.webp">
-<img src="https://raw.githubusercontent.com/johnmorrisdotca/hitotsu/main/docs/images/using-it-desk-light.webp" alt="The demo's Using it panel on a desk: the table as a tag with its script line, as a script call to mountHitotsu, and the same deal on the command line, each in a box with a Copy button" width="400">
-</picture>
-<br><em><strong>The code behind the table.</strong> The panel shows the tag, the script and the command line that make the game on the screen.</em>
-<br><em><strong>テーブルを作るコード。</strong> 画面のゲームを作るタグ、スクリプト、コマンドラインがパネルに表示されます。</em>
 </td>
 </tr>
 </table>
@@ -588,11 +580,11 @@ See [Project development](docs/guides/project-development.md) for the source tre
 ## The name / 名前の由来
 
 *Hitotsu* (一つ) is Japanese for "one", the word for a single thing when you
-count: "one card" is *hitotsu*. It is said in three beats, *hi-to-tsu*. It is
+count. It is said in three beats, *hi-to-tsu*. It is
 also the call at this table, made with one card left in your hand, which is
 why the game and the package carry it.
 
-*Hitotsu*（一つ）は、日本語で物を数えるときの「1個」を表す言葉です。カードが1枚なら *hitotsu* です。「ひ・と・つ」と3拍で発音します。テーブルで手札が1枚になったときの掛け声でもあるので、ゲームとパッケージの名前に使っています。
+*Hitotsu*（一つ）は、日本語で物を数えるときの「1個」を表す言葉です。「ひ・と・つ」と3拍で発音します。テーブルで手札が1枚になったときの掛け声でもあるので、ゲームとパッケージの名前に使っています。
 
 ## Where it comes from, and where it is used / 成り立ちと利用例
 
@@ -624,11 +616,11 @@ Hitotsu は、同じサイトのために作られた 49 個のパッケージ�
 **Games — board / ボードゲーム**
 
 - [Domino](https://github.com/johnmorrisdotca/domino) (ドミノ), [demo](https://johnmorrisdotca.github.io/domino/): dominoes and Mexican Train.
-  ドミノと Mexican Train。
+  ドミノとメキシカントレイン。
 - [Gunjin](https://github.com/johnmorrisdotca/gunjin) (軍人), [demo](https://johnmorrisdotca.github.io/gunjin/): hidden-rank strategy games.
   駒の階級を隠して遊ぶ戦略ゲーム。
 - [Narabe](https://github.com/johnmorrisdotca/narabe) (並べ), [demo](https://johnmorrisdotca.github.io/narabe/): abstract board games on one engine.
-  アブストラクトなボードゲームを一つのエンジンで。
+  アブストラクトゲームを一つのエンジンで。
 - [Sugoroku](https://github.com/johnmorrisdotca/sugoroku) (双六), [demo](https://johnmorrisdotca.github.io/sugoroku/): backgammon and its variants.
   バックギャモンとその派生ルール。
 - [Tenka](https://github.com/johnmorrisdotca/tenka) (天下), [demo](https://johnmorrisdotca.github.io/tenka/): a conquest game on a real map.
@@ -743,7 +735,7 @@ Hitotsu は、同じサイトのために作られた 49 個のパッケージ�
 - [Microma JP](https://github.com/johnmorrisdotca/michroma-jp) (ミクロマ), [demo](https://johnmorrisdotca.github.io/michroma-jp/): a wide Latin and kana display font.
   横長の欧文・かな書体。
 - [Moji Editor](https://github.com/johnmorrisdotca/moji-editor) (文字エディター), [demo](https://johnmorrisdotca.github.io/moji-editor/): an open-source glyph editor.
-  オープンソースの文字エディター。
+  フォントの字形を描くオープンソースのエディター。
 
 **Developer tools / 開発ツール**
 
