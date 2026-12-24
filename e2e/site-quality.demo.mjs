@@ -35,6 +35,7 @@ for (const view of views) {
       await table.getByRole("button", { name: "wild draw four" }).click();
       await expect(table.getByRole("button", { name: "yellow" })).toBeVisible();
     }
+    await page.evaluate(() => Promise.all(document.getAnimations().map(({ finished }) => finished)));
     const { violations } = await new AxeBuilder({ page }).analyze();
     const failures = [];
     for (const { id, nodes } of violations) {
@@ -61,7 +62,10 @@ for (const view of views) {
 
   if (view.screenshot) {
     test(`${view.name} matches its screenshot`, async ({ page }, { project }) => {
-      test.skip(project.name !== "chromium-desk" || process.platform !== "linux", "Linux Chromium desktop baseline");
+      test.skip(
+        project.name !== "chromium-desk" || process.platform !== "linux" || process.arch !== "x64",
+        "Linux x64 Chromium desktop baseline",
+      );
       await page.goto(view.url);
       await expect(page.locator(view.ready)).toBeVisible();
       await page.evaluate(() => document.fonts.ready);

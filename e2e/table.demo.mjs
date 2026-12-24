@@ -253,11 +253,6 @@ test("an address opens the deal it names, and the command line shows the same ca
   await expect(page.locator('[data-testid="rules"] [data-mode="party"]')).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator('[data-testid="counts"] [data-count="5"]')).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(`${OWN} .ht-hand button`)).toHaveCount(5);
-  // The page's own account of how to get this table in a page of your own names this deal.
-  await expect(page.locator('[data-testid="using-tag"]')).toContainText(
-    '<hitotsu-table rules="party" computers="5" seed="42"></hitotsu-table>',
-  );
-  await expect(page.locator('[data-testid="using-script"]')).toContainText("seed: 42");
   const command = await page.locator('[data-testid="using-cli"]').textContent();
   expect(command).toContain("deal --seed 42 --players 6 --rules party");
   const dealt = runCli(["deal", "--seed", "42", "--players", "6", "--rules", "party"])
@@ -271,25 +266,21 @@ test("an address opens the deal it names, and the command line shows the same ca
   await sound(page, errors);
 });
 
-test("the Sound switch is off at first, and on it is written into the tag", async ({ page }) => {
+test("the Sound switch is off at first, and can be turned on and off again", async ({ page }) => {
   const errors = await open(page, "?lang=en&seed=42");
   await expect(page.locator('[data-testid="sound"] [data-sound="off"]')).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator('[data-testid="using-tag"]')).not.toContainText(" sound");
   await tap(page, '[data-testid="sound"] [data-sound="on"]');
   await expect(page.locator('[data-testid="sound"] [data-sound="on"]')).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator('[data-testid="using-tag"]')).toContainText(" sound></hitotsu-table>");
   await tap(page, '[data-testid="sound"] [data-sound="off"]');
-  await expect(page.locator('[data-testid="using-tag"]')).not.toContainText(" sound");
+  await expect(page.locator('[data-testid="sound"] [data-sound="off"]')).toHaveAttribute("aria-pressed", "true");
   await sound(page, errors);
 });
 
-test("in Japanese the tag says so, and the same deal stays on the table", async ({ page }) => {
+test("in Japanese the same deal stays on the table", async ({ page }) => {
   await open(page, "?lang=en&seed=42");
   const before = await page.locator(`${OWN} .ht-hand button`).count();
   const cards = () => page.locator(`${OWN} .ht-hand button`).evaluateAll((buttons) => buttons.length);
   await speak(page, "ja");
-  await expect(page.locator('[data-testid="using-tag"]')).toContainText('lang="ja"');
-  await expect(page.locator('[data-testid="using-tag"]')).toContainText('seed="42"');
   expect(await cards()).toBe(before);
   const label = await page.locator(`${OWN} .ht-hand button`).first().getAttribute("aria-label");
   expect(label).toMatch(/[赤黄緑青ワ]/);
@@ -326,14 +317,25 @@ test("the tag works on a page of its own: <hitotsu-table>, its attributes and it
   expect(errors).toEqual([]);
 });
 
-test("the code on the page says which cloth the table is laid in", async ({ page }) => {
-  await open(page);
-  await expect(page.locator("#using-tag")).not.toContainText("cloth=");
-  await inMenu(page, 'button[data-cloth="blue"]');
-  await expect(page.locator("#using-tag")).toContainText('cloth="blue"');
-  await expect(page.locator("#using-script")).toContainText('cloth: "blue"');
-  await tap(page, '[data-testid="rules"] [data-mode="party"]');
-  await expect(page.locator("#using-tag")).toContainText('rules="party"');
-  await inMenu(page, 'button[data-cloth="green"]');
-  await expect(page.locator("#using-tag")).not.toContainText("cloth=");
+for (const [lang, pitch, rules] of [
+  [
+    "en",
+    "Match the colour or number, and call Hitotsu! with one card left.",
+    "Classic: seven cards, one hand.",
+  ],
+  ["ja", "色か数字をそろえて出し、手札が1枚になったら「ヒトツ！」と言います。", "クラシック"],
+])
+  test(`the page's first sentence and its rules read right in ${lang}`, async ({ page }) => {
+    await open(page, `?lang=${lang}`);
+    await expect(page.locator('[data-say="pitch"]')).toHaveText(pitch);
+    await expect(page.locator('[data-testid="rules-note"]')).toContainText(rules);
+  });
+
+test("on a desk the whole hand is on the screen, and the panel comes before the cards", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page, "?lang=en&seed=42");
+  for (const card of await page.locator(`${OWN} .ht-hand button`).all())
+    await expect(card).toBeInViewport({ ratio: 1 });
+  const top = (selector) => page.locator(selector).evaluate((el) => el.getBoundingClientRect().top);
+  expect(await top("#embed-panel")).toBeLessThan(await top("#deck"));
 });

@@ -27,6 +27,27 @@ kazoku-page-header {
 .setup .fam-button {
   grid-column: 2;
 }
+/* Two choices stand side by side where the window has room, so that the hand stays on the screen. */
+.setup-pair {
+  display: contents;
+}
+@media (min-width: 700px) {
+  .setup-pair {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 28px;
+  }
+  .setup-pair .fam-row {
+    grid-template-columns: auto auto;
+  }
+  .setup-pair .fam-row:first-child {
+    grid-template-columns: 6.5rem auto;
+  }
+  .setup-pair .fam-button {
+    grid-column: 1;
+  }
+}
 .setup fieldset,
 .embed-options fieldset {
   min-inline-size: 0;
@@ -40,6 +61,32 @@ kazoku-page-header {
 }
 .fam-seg button {
   min-width: 44px;
+}
+
+/* On a narrow window the links take a row of their own in both languages, whichever words are longer. */
+@media (max-width: 1099px) {
+  header .intro {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 420px) {
+  .setup .fam-seg button {
+    padding-inline: 8px;
+  }
+}
+
+/* The same deal on the command line, under the panel. */
+.cli {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 12px;
+}
+.cli code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.85rem;
 }
 
 /* "Put it in your page". */

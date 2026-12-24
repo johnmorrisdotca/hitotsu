@@ -1,7 +1,9 @@
-main {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 24px;
+:root {
+  --intro-room: 8rem;
+  --intro-room-wide: 5.25rem;
+}
+kazoku-page-header {
+  margin-bottom: 12px;
 }
 .family-bld-layout {
   display: grid;
@@ -42,7 +44,8 @@ main {
   align-items: center;
 }
 .family-bld-number input[type="number"] {
-  max-width: 100px;
+  width: 104px;
+  flex: none;
 }
 .family-bld-number input[type="range"] {
   flex: 1;

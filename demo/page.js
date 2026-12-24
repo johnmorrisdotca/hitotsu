@@ -44,11 +44,6 @@ const WORDS = {
     pageCopyLink: "Copy link to this deal",
     pageCopied: "Copied",
     pageCopyFailed: "Copy the address bar",
-    pageUsing: "Using it",
-    pageUsingNote:
-      "The table above, as you would put it in your own page, or deal it on the command line. The seed is this deal's, so the command line shows the same cards.",
-    pageUsingTag: "As a tag",
-    pageUsingScript: "With a script",
     pageUsingCli: "On the command line",
     pageCopy: "Copy",
     pageEmbed: "Put it in your page",
@@ -94,11 +89,6 @@ const WORDS = {
     pageCopyLink: "この配りのリンクをコピー",
     pageCopied: "コピーしました",
     pageCopyFailed: "アドレスバーからコピーしてください",
-    pageUsing: "使い方",
-    pageUsingNote:
-      "上のテーブルを、自分のページに置くときの書き方と、コマンドラインで配る方法です。シードはこの配りのものなので、コマンドラインでも同じカードが出ます。",
-    pageUsingTag: "タグで",
-    pageUsingScript: "スクリプトで",
     pageUsingCli: "コマンドラインで",
     pageCopy: "コピー",
     pageEmbed: "自分のページに入れる",
@@ -221,7 +211,6 @@ for (const button of $("sound").children) {
     sounds.setMuted(!on);
     press("sound", "sound", on ? "on" : "off");
     if (on) sounds.play("deal");
-    using();
   });
 }
 
@@ -253,26 +242,12 @@ function dealLink() {
 }
 $("share").addEventListener("click", () => copy($("share"), dealLink(), "pageCopyLink"));
 
-/** The three ways to put this table in a page of your own, written out for what is on the screen. */
+/** The deal on the screen, as the command line makes it. */
 function using() {
-  const lang = language.lang === "ja" ? "ja" : "en";
-  const seedNow = table.game().seed;
-  const sound = sounds.muted ? "" : " sound";
-  const cloth = document.documentElement.dataset.cloth ?? "green";
-  $("using-tag").textContent =
-    `<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hitotsu@1/dist/element-define.js"></script>\n<hitotsu-table rules="${mode}" computers="${computers}" seed="${seedNow}"${cloth === "green" ? "" : ` cloth="${cloth}"`}${lang === "ja" ? ' lang="ja"' : ""}${sound}></hitotsu-table>`;
-  $("using-script").textContent =
-    `import { ${mode === "party" ? "HITOTSU_PARTY" : "HITOTSU_CLASSIC"}, mountHitotsu } from "@johnmorrisdotca/hitotsu";\n\nmountHitotsu(document.getElementById("table"), {\n  rules: ${mode === "party" ? "HITOTSU_PARTY" : "HITOTSU_CLASSIC"},\n  players: [${chosen()
-      .players.map((name) => JSON.stringify(name))
-      .join(
-        ", ",
-      )}],\n  seed: ${seedNow},\n  language: "${lang}",${cloth === "green" ? "" : `\n  cloth: "${cloth}",`}${sound === "" ? "" : "\n  sound: true,"}\n});`;
   $("using-cli").textContent =
-    `npx @johnmorrisdotca/hitotsu deal --seed ${seedNow} --players ${computers + 1} --rules ${mode}\nnpx @johnmorrisdotca/hitotsu play --seed ${seedNow} --players ${computers + 1} --rules ${mode}`;
+    `npx @johnmorrisdotca/hitotsu deal --seed ${table.game().seed} --players ${computers + 1} --rules ${mode}`;
 }
-document.addEventListener("family-cloth", using);
-for (const id of ["tag", "script", "cli"])
-  $(`copy-${id}`).addEventListener("click", () => copy($(`copy-${id}`), $(`using-${id}`).textContent, "pageCopy"));
+$("copy-cli").addEventListener("click", () => copy($("copy-cli"), $("using-cli").textContent, "pageCopy"));
 
 const shown = HITOTSU_DECK.filter((card) => card.endsWith("0"));
 $("deck").innerHTML = [...shown, null].map((card) => hitotsuCardSvg(card, { width: 100 })).join("");

@@ -138,14 +138,6 @@ await takePictures({
       ready: READY,
       target: "section.setup",
     },
-    // The code for the table on the screen, as a tag, as a script and as the command line.
-    {
-      subject: "using-it",
-      views: ["desk"],
-      url: address("rules=party&computers=3"),
-      ready: READY,
-      target: 'section[aria-labelledby="using-title"]',
-    },
   ],
   // The family's thumbnail, dark thumbnail and icon (scripts/family-thumbnail.mjs): a hand of seven cards of the package's
   // own deck, drawn by hitotsuCardSvg and fanned (a seven, skip, reverse and draw two in the four colours, a nine, a wild
