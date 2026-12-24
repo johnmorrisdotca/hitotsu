@@ -33,7 +33,7 @@ const HEADER = {
   ja: {
     name: "一つ Hitotsu",
     what: "カードゲーム",
-    description: "1〜7人のコンピューターと遊べる、色と数字のカードゲームです。",
+    description: "1〜7人のコンピュータと遊べる、色と数字のカードゲームです。",
   },
 };
 const BUILDER_HEADER = {
@@ -56,7 +56,7 @@ const API_HEADER = {
   },
   ja: {
     name: "一つ Hitotsu",
-    what: "API リファレンス",
+    what: "API リファレンス（英語）",
     description: "パッケージのすべてのエクスポートを、シグネチャとドキュメントつきで載せています。",
   },
 };
@@ -149,7 +149,7 @@ writeFileSync(
         id: "hitotsu",
         words: {
           en: words("Every export of every entry point, with its signature and its doc comment. Made from the source when the site is built, so it cannot fall behind the code.", "The table", "Hitotsu is Japanese for “one”: the call you make with one card left.", "About the name", "Open source under the MIT licence."),
-          ja: words("すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。サイトをビルドするときにソースから作るので、コードとずれません。", "テーブル", "「ヒトツ」は「一つ」。手札が1枚になったときに言う言葉です。", "名前について（英語）", "MITライセンスのオープンソースです。"),
+          ja: words("すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。サイトをビルドするときにソースから作るので、コードとずれません。", "テーブル", "「ヒトツ」は「一つ」。手札が1枚になったときに言う言葉です。", "名前について", "MITライセンスのオープンソースです。"),
         },
       });
     </script>`,

@@ -15,11 +15,11 @@ description: ゲームが始まらない、手が拒否される、値がnullに
 
 ## その他のnull
 
-`colourOf`はワイルドでnull、`hitotsuComputerJump`は可能な割り込みがない場合にnullです。`decodeHitotsu`は読めない保存や不正な手順を拒否します。設定と手の読み取りは不正な形にnullを返し、共有テーブルでは割り込みも拒否します。`tableToPlay`は終了後にnull、`tableComputerMove`はその席を待っていない場合にnullです。toPlay、drawn、pendingFace、challengeなどの状態もnullになる場合があり、ゲームの型に意味があります。
+`colourOf`はワイルドでnull、`hitotsuComputerJump`は可能な割り込みがない場合にnullです。`decodeHitotsu`は読めない保存や不正な手順を拒否します。設定と手の読み取りは不正な形にnullを返し、共有テーブルでは割り込みも拒否します。`tableToPlay`は終了後にnull、`tableComputerMove`はその席の番でない場合にnullです。toPlay、drawn、pendingFace、challengeなどの状態もnullになる場合があります。それぞれの意味はゲームの型で確認できます。
 
 ## タグを使えない・音が鳴らない
 
-定義用のエントリーを読み込んでタグを登録します。指定した場合は消音や無音で始まり、ブラウザーの音にはユーザーの操作が必要です。無音の例には`sound: false`を使います。ゲームの終了後はコンピューターの手を選ばせません。
+定義用のエントリーを読み込んでタグを登録します。指定すると、消音した状態や音のない状態で始まります。ブラウザーの音にはユーザーの操作が必要です。無音の例には`sound: false`を使います。ゲームの終了後はコンピュータの手を選ばせません。
 
 ## 見た目を変えたら試合の長さも変わった
 

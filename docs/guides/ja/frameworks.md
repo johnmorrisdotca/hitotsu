@@ -145,4 +145,4 @@ void bootstrapApplication(TableComponent, { providers: [provideZonelessChangeDet
 
 ## Next.js, Nuxt, SvelteKit
 
-ページがない環境で読み込んでもページには触れないので、サーバーでも描画できます。Next.js の App Router では、コンポーネントのファイルの先頭に `"use client"` を書きます。
+ページのない環境で読み込んでもページを操作しないので、これらのコンポーネントはサーバーでも描画できます。Next.js の App Router では、コンポーネントのファイルの先頭に `"use client"` を書きます。

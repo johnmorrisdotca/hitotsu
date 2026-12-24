@@ -109,7 +109,7 @@ export const HITOTSU_STRINGS: Required<HitotsuStrings> = {
 export const HITOTSU_STRINGS_JA: Required<HitotsuStrings> = {
   embedError: "テーブルを表示できません。設定を確認してください。",
   you: "あなた",
-  computer: (n) => `コンピューター${n}`,
+  computer: (n) => `コンピュータ${n}`,
   yourTurn: "あなたの番",
   toPlay: (who) => `${who}の番`,
   follow: (colour) => `${colour}、同じ数字か記号、またはワイルドを出します。`,

@@ -18,6 +18,7 @@ All notable changes to this project are written here. The format follows
 ### Fixed
 
 - The embed page now takes `mode` from its address, so the iframe code for a wilds-only or launcher table shows that table. 埋め込みページがアドレスの `mode` を読むようになりました。ワイルドのみやランチャーの iframe のコードで、そのとおりのテーブルが表示されます。
+- Japanese spells "computer" コンピュータ, without the long mark, as the sister packages do, and a few other words are plainer. 日本語の表記を、ほかのパッケージに合わせて「コンピュータ」にしました。ほかにもいくつかの言葉を分かりやすくしました。
 
 ## [1.7.1] - 2026-12-23
 

@@ -32,4 +32,4 @@ console.log(game.moves.length, next?.moves.length);
 
 ## 組み込み方を選ぶ
 
-[テーブルの表示と埋め込み](mount-and-embed.md)、[コンピューター](computer-player.md)、[保存と再開](save-and-restore.md)、[共有テーブル](shared-tables.md)へ進みます。[基本エントリー](entry:main)に公開APIがあります。
+[テーブルの表示と埋め込み](mount-and-embed.md)、[コンピュータ](computer-player.md)、[保存と再開](save-and-restore.md)、[共有テーブル](shared-tables.md)へ進みます。[基本エントリー](entry:main)に公開APIがあります。

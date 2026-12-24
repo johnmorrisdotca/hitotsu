@@ -2,7 +2,7 @@
 title: Appearance and sound / 見た目と効果音
 section: how-to
 order: 9
-description: Change the table’s cloth, colours, and card sounds. / テーブルの布や色、カードの効果音を変えます。
+description: Change the table’s cloth, colours, and card sounds. / テーブルの色や配色、カードの効果音を変えます。
 ---
 
 ## Theming / 見た目の設定
@@ -18,7 +18,7 @@ and `theme` is laid over it. `HITOTSU_CLOTHS` lists the colours, and `clothVars`
 gives them as variables. The demo's header patches choose it, and the code on the
 page says which.
 
-色はすべて `.ht-root` の CSS 変数です。`--ht-surface`、`--ht-ink`、`--ht-muted`、`--ht-rule`、`--ht-felt`、`--ht-felt-deep`、`--ht-felt-ink`、`--ht-accent`、`--ht-accent-ink`、`--ht-playable`、`--ht-radius`、`--ht-card`、`--ht-font` があります。マウントするときに `theme` で渡すか、`hitotsu-table .ht-root { --ht-felt: #234; }` のように `.ht-root` の CSS ルールで指定します。itsutsu.com の盤面と同じ5種類の布を使うには、タグに `cloth="blue"` と書くか、マウント時に `cloth: "blue"` と指定します。`set({ cloth })` ならゲームを続けたまま変えられ、`theme` の指定がその上に適用されます。`HITOTSU_CLOTHS` は色の一覧で、`clothVars` はそれを変数として返します。デモでは上部の布見本から選べ、選んだ布はページ内のコードに表示されます。
+色はすべて `.ht-root` の CSS 変数です。`--ht-surface`、`--ht-ink`、`--ht-muted`、`--ht-rule`、`--ht-felt`、`--ht-felt-deep`、`--ht-felt-ink`、`--ht-accent`、`--ht-accent-ink`、`--ht-playable`、`--ht-radius`、`--ht-card`、`--ht-font` があります。マウントするときに `theme` で渡すか、`hitotsu-table .ht-root { --ht-felt: #234; }` のように `.ht-root` の CSS ルールで指定します。itsutsu.com と同じ5種類のテーブルの色を使うには、タグに `cloth="blue"` と書くか、マウント時に `cloth: "blue"` と指定します。`set({ cloth })` ならゲームを続けたまま変えられ、`theme` の指定がその上に適用されます。`HITOTSU_CLOTHS` は色の一覧で、`clothVars` はそれを変数として返します。デモでは上部の色見本から選べ、選んだ色はページ内のコードに反映されます。
 
 ## Sounds / 効果音
 

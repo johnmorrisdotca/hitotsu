@@ -2,7 +2,7 @@
 title: HTML と CDN
 section: how-to
 order: 16
-description: jsDelivr か unpkg の script タグ1つで、ビルドなしのページにテーブルを置きます。
+description: jsDelivr か unpkg の script タグ1つで、ビルドしないページにテーブルを置きます。
 ---
 
 ビルドは要りません。CDN の script タグ1つで `<hitotsu-table>` が使えるようになります。
@@ -54,4 +54,4 @@ description: jsDelivr か unpkg の script タグ1つで、ビルドなしのペ
 ## 注意
 
 - `<script type="module">` を使ってください。
-- アドレスはメジャーバージョン（`@1`）を指定しています。同じ版を使い続けるには、特定のバージョンを指定してください。
+- アドレスはメジャーバージョン（`@1`）を指定しています。同じバージョンを使い続けるには、正確なバージョン番号を指定してください。

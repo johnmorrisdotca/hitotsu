@@ -7,13 +7,6 @@ description: テーブルの言語を選び、文言を置き換えます。
 
 ## 対応言語
 
-The table speaks English, Japanese and French. It follows the page's `lang` (on the
-element, an ancestor or the document) unless you say `language: "ja"` when you
-mount it, and the `<hitotsu-table>` tag redraws when `<html lang>` changes, as
-a language chooser does. Card names read to a screen reader follow it too: "red
-five", 赤の5 or « cinq rouge ». The command line takes `--lang`, or the environment's
-language.
-
 テーブルは英語、日本語、フランス語に対応しています。マウント時に `language: "ja"` のように指定しなければ、要素、その祖先要素、または文書の `lang` に従います。言語切り替えなどで `<html lang>` が変わると、`<hitotsu-table>` を描き直します。スクリーンリーダーが読むカードの名前も、「red five」「赤の5」「cinq rouge」のように言語に合わせて変わります。コマンドラインでは `--lang` で指定でき、省略時は実行環境の言語に従います。
 
 ```ts no-check

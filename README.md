@@ -5,7 +5,7 @@
 <p align="center"><strong>The colour-card game, with the house rules people actually play.</strong><br>
 Match the colour or the number, and call Hitotsu with one card left. Two to eight players, a computer for any seat, a table for several devices, and a deck of its own.</p>
 
-<p align="center" lang="ja"><strong>ふだん遊ばれているハウスルールで楽しめる、色を合わせるカードゲームです。</strong><br>色か数字を合わせ、手札が1枚になったら「ヒトツ！」と言います。2〜8人で遊べて、どの席にもコンピューターを置けます。複数の端末で遊べるテーブルと、専用のデッキもあります。</p>
+<p align="center" lang="ja"><strong>ふだん遊ばれているハウスルールで楽しめる、色を合わせるカードゲームです。</strong><br>色か数字を合わせ、手札が1枚になったら「ヒトツ！」と言います。2〜8人で遊べて、どの席にもコンピュータを置けます。複数の端末で遊べるテーブルと、専用のデッキもあります。</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/hitotsu/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/hitotsu/actions/workflows/ci.yml/badge.svg"></a>
@@ -46,7 +46,7 @@ left. It began as the colour-card game on [Itsutsu](https://itsutsu.com/games/hi
 a site for board and table games, which uses this package for its rules, its
 computer player, its tables on several devices and its cards.
 
-*Hitotsu* は日本語の「一つ」で、手札が1枚になったときの掛け声です。もともとは、ボードゲームやテーブルゲームを遊べるサイト [Itsutsu](https://itsutsu.com/games/hitotsu) の色を合わせるカードゲームとして始まりました。同サイトではルール、コンピューター、複数の端末で遊ぶテーブル、カードにこのパッケージを使っています。
+*Hitotsu* は日本語の「一つ」で、手札が1枚になったときの掛け声です。もともとは、ボードゲームやテーブルゲームを遊べるサイト [Itsutsu](https://itsutsu.com/games/hitotsu) の色を合わせるカードゲームとして始まりました。同サイトではルール、コンピュータ、複数の端末で遊ぶテーブル、カードにこのパッケージを使っています。
 
 ## In 30 seconds / 30秒で試す
 
@@ -63,7 +63,7 @@ mountHitotsu(document.getElementById("table")!, { rules: HITOTSU_PARTY });
 That is a whole table: you and three computers, with the party rules. Or with
 no script of your own:
 
-これだけで、自分とコンピューター3人がパーティールールで遊べるテーブルができます。自分でスクリプトを書かずに置くこともできます。
+これだけで、自分とコンピュータ3人がパーティールールで遊べるテーブルができます。自分でスクリプトを書かずに置くこともできます。
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hitotsu@1/dist/element-define.js"></script>
@@ -76,7 +76,7 @@ no script of your own:
   order, the scoring and a computer player are done, and so is a table to play
   it at. You can take all of it, or only the rules and draw your own.
 
-  **ページにカードゲームを載せたい方。** ルール、カードの配り方、順番、得点、コンピューター、遊ぶためのテーブルまでそろっています。すべて使うことも、ルールだけを使って画面を自分で作ることもできます。
+  **ページにカードゲームを載せたい方。** ルール、カードの配り方、順番、得点、コンピュータ、遊ぶためのテーブルまでそろっています。すべて使うことも、ルールだけを使って画面を自分で作ることもできます。
 - **Games sites and apps.** A table for several devices checks what arrives
   over the wire, and a saved game cannot hold a position the rules would not
   reach.
@@ -95,7 +95,7 @@ no script of your own:
 
 See [Game features](docs/guides/game-features.md) for the deck, house rules, computer player and tables on several devices.
 
-デッキ、ハウスルール、コンピューター、複数の端末で遊ぶテーブルについては、[ゲームの特長](docs/guides/game-features.md)をご覧ください。
+デッキ、ハウスルール、コンピュータ、複数の端末で遊ぶテーブルについては、[ゲームの特長](docs/guides/game-features.md)をご覧ください。
 
 ### What's in it / 画面で見る
 
@@ -119,7 +119,7 @@ Each picture is the real table, drawn by the package and taken from [the demo](h
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hitotsu/main/docs/images/eight-players-desk-light.webp" alt="The largest table on a desk: eight seats at the top, seven in a row and Computer 7 below (You and Computer 1 to 7, each with seven cards and 0 points), the draw stock and a yellow four in play on the green felt, the line Your turn. Play yellow, the same number or symbol, or a wild, and a hand of seven cards with three glowing" width="400">
 </picture>
 <br><em><strong>Up to eight players.</strong> You and seven computers; the seats wrap on a narrow screen.</em>
-<br><em><strong>最大8人。</strong> 自分とコンピューター7人で遊べます。画面が狭いときは席が次の行に並びます。</em>
+<br><em><strong>最大8人。</strong> 自分とコンピュータ7人で遊べます。画面が狭いときは席が次の行に並びます。</em>
 </td>
 </tr>
 <tr>
@@ -147,7 +147,7 @@ Each picture is the real table, drawn by the package and taken from [the demo](h
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/hitotsu/main/docs/images/set-up-desk-light.webp" alt="The demo's choices on a desk: the rules (Classic chosen, Party), the number of computers (1, 3 chosen, 5, 7), the Sound switch (Off chosen, On), the Deal again button, and the line Classic: seven cards, one hand; match the colour or the number; draw cards may not be stacked" width="400">
 </picture>
 <br><em><strong>The options.</strong> Classic or party rules, one to seven computers, and sound.</em>
-<br><em><strong>設定。</strong> クラシックかパーティーのルール、コンピューター1〜7人、効果音を選べます。</em>
+<br><em><strong>設定。</strong> クラシックかパーティーのルール、コンピュータ1〜7人、効果音を選べます。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -197,7 +197,7 @@ preview and code for a custom element, iframe, module, React, Vue, Svelte, Angul
 or a plain HTML block. [The embed guide](docs/embeds.md) covers host options,
 compatible match sizes and frame messages.
 
-[埋め込みを作成](https://johnmorrisdotca.github.io/hitotsu/builder.html)すると、その場でプレビューしながら、カスタム要素、iframe、モジュール、React、Vue、Svelte、Angular、または素の HTML のコードを取得できます。[埋め込みガイド](docs/embeds.md)では、埋め込み先の設定、対応する試合の長さ、フレーム間のメッセージを説明します。
+[埋め込みコードの作成](https://johnmorrisdotca.github.io/hitotsu/builder.html)ページでは、その場でプレビューしながら、カスタム要素、iframe、モジュール、React、Vue、Svelte、Angular、または素の HTML のコードを取得できます。[埋め込みガイド](docs/embeds.md)では、埋め込み先の設定、対応する試合の長さ、フレーム間のメッセージを説明します。
 
 ### As a tag / タグで使う
 
@@ -212,12 +212,12 @@ compatible match sizes and frame messages.
 | --- | --- |
 | `rules` | `classic` (the default) or `party`<br>`classic`（既定）か `party` |
 | `mode` | `classic` (the default), `all-wild` (a deck of wilds only) or `launcher` (a random number of cards fired in place of a draw)<br>`classic`（既定）、`all-wild`（ワイルドだけのデッキ）、`launcher`（引くときにランダムな枚数のカードが飛び出す） |
-| `computers` | how many computers sit with you, 1 to 7<br>一緒に遊ぶコンピューターの数。1〜7人 |
+| `computers` | how many computers sit with you, 1 to 7<br>一緒に遊ぶコンピュータの数。1〜7人 |
 | `players` | the names at the table, comma-separated, seat 0 first (yours); two to eight of them<br>各席の名前をカンマで区切り、自分の席（席0）から順に2〜8人分 |
 | `size` | display `small`, `medium` or `large`; numeric `1`, `200`, `500` remain match-point aliases<br>表示サイズは `small`、`medium`、`large`。数値の `1`、`200`、`500` は引き続き試合の目標点の指定にも使えます |
-| `points` | `1` for a single hand (default), or `200` / `500`; overrides numeric `size`<br>1回戦なら `1`（既定）、得点制なら `200` か `500`。数値の `size` より優先します |
+| `points` | `1` for a single hand (default), or `200` / `500`; overrides numeric `size`<br>1回勝負なら `1`（既定）、得点制なら `200` か `500`。数値の `size` より優先します |
 | `theme` | `auto` (default), `light` or `dark`<br>`auto`（既定）、`light`、`dark` のいずれか |
-| `cloth` | the felt's cloth: `green` (unless said), `blue`, `red`, `black` or `wood`, the family's five; changed in place, keeping the game<br>台の布はシリーズ共通の5種類で、`green`（指定がない場合）、`blue`、`red`、`black`、`wood`。ゲームを続けたまま切り替えられます |
+| `cloth` | the felt's cloth: `green` (unless said), `blue`, `red`, `black` or `wood`, the family's five; changed in place, keeping the game<br>テーブルの色はシリーズ共通の5種類で、`green`（指定がない場合）、`blue`、`red`、`black`、`wood`。ゲームを続けたまま切り替えられます |
 | `width` | display width in pixels, fitting a narrower host<br>ピクセル単位の表示幅。埋め込み先が狭ければその幅に収まります |
 | `label` | an optional spoken label for the table<br>テーブルを読み上げるときのラベル。省略できます |
 | `seed` | the number the deals are shuffled from; a fresh one if not given<br>配るカードをシャッフルするための数値。省略すると新しいシードを使います |
@@ -236,7 +236,7 @@ passes unknown tags through will carry it; Vue needs to be told that tags
 starting `hitotsu-` are custom elements (`isCustomElement`), and Angular needs
 `CUSTOM_ELEMENTS_SCHEMA`.
 
-ゲームの設定を変えると配り直し、言語、効果音、見た目を変えたときはプレイを続けられます。属性はプロパティに反映され、`options` はテーブル本来の設定をすべて受け付けます。手を打つたびに、バブルしてシャドウ DOM の外にも届く `hitotsu-move` イベントが発生します。`detail` には JSON にそのまま変換できるゲームのコピーが入り、プレイヤー名は共通の席ラベルに置き換わります。要素には `game` プロパティと `deal()` メソッドもあります。上のスクリプトは `@johnmorrisdotca/hitotsu/element/define`（`@johnmorrisdotca/hitotsu/element-define` は同じファイルの以前の名前）で、インポートするとタグが登録されます。`@johnmorrisdotca/hitotsu/element` は同じクラスを公開し、`defineHitotsuTable()` を呼ぶまで登録しません。未知のタグをそのまま通すフレームワークなら使えます。Vue では `hitotsu-` で始まるタグをカスタム要素として指定し（`isCustomElement`）、Angular では `CUSTOM_ELEMENTS_SCHEMA` が必要です。
+ゲームの設定を変えると配り直し、言語、効果音、見た目を変えたときはプレイを続けられます。属性はプロパティに反映され、`options` はテーブルの設定をすべて受け付けます。手を打つたびに、バブルしてシャドウ DOM の外にも届く `hitotsu-move` イベントが発生します。`detail` には JSON にそのまま変換できるゲームのコピーが入り、プレイヤー名は共通の席ラベルに置き換わります。要素には `game` プロパティと `deal()` メソッドもあります。上のスクリプトで読み込んでいるのは `@johnmorrisdotca/hitotsu/element/define`（`@johnmorrisdotca/hitotsu/element-define` は同じファイルの以前の名前）で、インポートするとタグが登録されます。`@johnmorrisdotca/hitotsu/element` は同じクラスを公開し、`defineHitotsuTable()` を呼ぶまで登録しません。未知のタグをそのまま通すフレームワークなら使えます。Vue では `hitotsu-` で始まるタグをカスタム要素として指定し（`isCustomElement`）、Angular では `CUSTOM_ELEMENTS_SCHEMA` が必要です。
 
 ### In React / React で使う
 
@@ -324,7 +324,7 @@ export class TableComponent {
 
 Each of these is taken from this page as it is written, built from the packed tarball in a project of its own, and played by a tap on the table in Chromium and WebKit, by `scripts/check-frameworks.mjs`, before a release names it.
 
-これらの例は、リリースで取り上げる前に `scripts/check-frameworks.mjs` で確かめます。このページに書いてあるとおりに取り出し、例ごとの別プロジェクトで配布用の tarball からビルドして、Chromium と WebKit でテーブルをタップして遊びます。
+これらの例は、リリースで紹介する前に `scripts/check-frameworks.mjs` で確かめます。このページに書いてあるとおりに取り出し、例ごとの別プロジェクトで配布用の tarball からビルドして、Chromium と WebKit でテーブルをタップして遊びます。
 
 ## Examples / 使用例
 
@@ -336,7 +336,7 @@ Each example is a whole recipe: copy it and it works. The ones in TypeScript and
 
 Save this as a file and open it. The tag registers itself when its module is imported, deals a game of four with the party rules, and plays it: you, and three computers.
 
-ファイルに保存して開いてください。モジュールをインポートするとタグが登録され、パーティールールで4人にカードを配ります。自分とコンピューター3人で遊べます。
+ファイルに保存して開いてください。モジュールをインポートするとタグが登録され、パーティールールで4人にカードを配ります。自分とコンピュータ3人で遊べます。
 
 ```html
 <!doctype html>
@@ -394,7 +394,7 @@ console.log(moves, "moves; winners:", hitotsuWinners(game), "scores:", game.scor
 
 `hitotsu` deals a game, lets computers play it out and reads a saved game back through the rules. The same seed prints the same cards on every machine.
 
-`hitotsu` でカードを配り、コンピューターに最後まで遊ばせ、保存データをルールどおりに再現できます。同じシードなら、どの端末でも同じカードが表示されます。
+`hitotsu` でカードを配り、コンピュータに最後まで遊ばせ、保存データをルールどおりに再現できます。同じシードなら、どの端末でも同じカードが表示されます。
 
 ```sh
 npx @johnmorrisdotca/hitotsu deal --seed 42 --players 2
@@ -418,7 +418,7 @@ Hitotsu for 3, seed 42, 28 moves. Over: won by Seat 2.
 | --- | --- |
 | [Getting started](docs/guides/getting-started.md) / [はじめに](docs/guides/ja/getting-started.md) | Install, deal and play one move.<br>インストールして、カードを配り、最初の手を打ちます。 |
 | [House rules](docs/guides/house-rules.md) / [ハウスルール](docs/guides/ja/house-rules.md) | Presets and match lengths.<br>用意されているルールと試合の長さを選びます。 |
-| [Computer player](docs/guides/computer-player.md) / [コンピューター](docs/guides/ja/computer-player.md) | Ask a computer for a move.<br>コンピューターの手を取得します。 |
+| [Computer player](docs/guides/computer-player.md) / [コンピュータ](docs/guides/ja/computer-player.md) | Ask a computer for a move.<br>コンピュータの手を取得します。 |
 | [Save and restore](docs/guides/save-and-restore.md) / [保存と再開](docs/guides/ja/save-and-restore.md) | Replay a saved game.<br>保存データからゲームを再現します。 |
 | [Mount and embed](docs/guides/mount-and-embed.md) / [表示と埋め込み](docs/guides/ja/mount-and-embed.md) | Put a playable table on a page.<br>ページに遊べるテーブルを置きます。 |
 | [Shared tables](docs/guides/shared-tables.md) / [共有テーブル](docs/guides/ja/shared-tables.md) | Connect players on several devices.<br>複数の端末から対戦できるようにします。 |
@@ -426,10 +426,10 @@ Hitotsu for 3, seed 42, 28 moves. Over: won by Seat 2.
 | [Cards and sounds](docs/guides/cards-and-sounds.md) / [カードと効果音](docs/guides/ja/cards-and-sounds.md) | Draw and name cards and load sound.<br>カードの描画と名前、効果音の読み込みを説明します。 |
 | [Troubleshooting](docs/guides/troubleshooting.md) / [困ったとき](docs/guides/ja/troubleshooting.md) | Diagnose a failed deal, move or sound.<br>配れない、手を打てない、音が鳴らないときに確認します。 |
 | [Upgrading](docs/guides/upgrading.md) / [更新](docs/guides/ja/upgrading.md) | Update or move from another game.<br>バージョンを更新したり、別のゲームから移行したりします。 |
-| [Game features / ゲームの特長](docs/guides/game-features.md) | Rules, deck, computer and table.<br>ルール、デッキ、コンピューター、テーブルを紹介します。 |
+| [Game features / ゲームの特長](docs/guides/game-features.md) | Rules, deck, computer and table.<br>ルール、デッキ、コンピュータ、テーブルを紹介します。 |
 | [Integration recipes / 組み込みの使用例](docs/guides/integration-recipes.md) | Examples for embedding, simulation and saving.<br>埋め込み、シミュレーション、保存の例を載せています。 |
 | [API overview / API の概要](docs/guides/api-overview.md) | Signatures for the rules, deck and table.<br>ルール、デッキ、テーブルの関数の形を確認できます。 |
-| [Appearance and sound / 見た目と効果音](docs/guides/appearance-and-sound.md) | Cloth, CSS variables and sound controls.<br>布、CSS 変数、効果音を設定します。 |
+| [Appearance and sound / 見た目と効果音](docs/guides/appearance-and-sound.md) | Cloth, CSS variables and sound controls.<br>テーブルの色、CSS 変数、効果音を設定します。 |
 | [Language settings / 言語の設定](docs/guides/language-settings.md) | Choose a language and replace strings.<br>言語を選び、文言を置き換えます。 |
 | [Table accessibility / テーブルのアクセシビリティ](docs/guides/table-accessibility.md) | Keyboard, screen reader and display support.<br>キーボード、スクリーンリーダー、表示設定への対応を説明します。 |
 | [Project development / パッケージの開発](docs/guides/project-development.md) | Support, roadmap, source layout and checks.<br>対応環境、今後の予定、ソースの構成、検証方法を載せています。 |
@@ -457,7 +457,7 @@ for a single hand. A card left in a hand scores its number, an action card 20
 and a wild 50. A hand nobody can finish, with the stock and pile spent and
 everybody passing, goes to whoever holds the fewest points.
 
-試合の長さは別に指定します。`startHitotsu(size, …)` で目標を200点か500点に設定し、1回戦だけなら1を指定します。手札に残った数字カードはその数字、アクションカードは20点、ワイルドは50点です。山札も捨て札も尽きて全員がパスし、誰も上がれない場合は、手札の合計点が最も少ない人の勝ちです。
+試合の長さは別に指定します。`startHitotsu(size, …)` で目標を200点か500点に設定し、1回勝負なら1を指定します。手札に残った数字カードはその数字、アクションカードは20点、ワイルドは50点です。山札も捨て札も尽きて全員がパスし、誰も上がれない場合は、手札の合計点が最も少ない人の勝ちです。
 
 A card is a short name: its colour (`R`, `Y`, `G`, `B`, or `W` for a wild),
 its face (a digit, `S` skip, `R` reverse, `D` draw two, `W` wild, `F` wild draw
@@ -477,12 +477,12 @@ npx @johnmorrisdotca/hitotsu check game.json                 # read it back thro
 | Command or option / コマンドまたはオプション | What it does / 役割 |
 | --- | --- |
 | `deal` | prints each seat's hand and the card the pile starts with<br>各席の手札と、場に出す最初のカードを表示します |
-| `play` | computers play a whole game; prints who won and the scores<br>コンピューターがゲームを最後まで遊び、勝者と得点を表示します |
+| `play` | computers play a whole game; prints who won and the scores<br>コンピュータがゲームを最後まで遊び、勝者と得点を表示します |
 | `check <file>` | reads a saved game back through the rules, from a file, from `--stdin`, or given as the text itself; exits 1 if the rules cannot play it out<br>保存データをファイル、`--stdin`、またはテキストそのものから読み、ルールどおりに再現します。再現できないときは終了コード1を返します |
 | `-s`, `--seed N` | the number the deals are shuffled from; a fresh one is named on standard error if not given<br>配るカードをシャッフルするための数値です。省略すると新しいシードを標準エラー出力に表示します |
 | `-p`, `--players N` | how many play, 2 to 8 (4 if not given)<br>遊ぶ人数です。2〜8人で、省略すると4人です |
 | `--rules R` | `classic` (the default) or `party`<br>`classic`（既定）か `party` |
-| `--size N` | `1` for a single hand (the default), `200` or `500` points<br>1回戦だけなら `1`（既定）、得点制なら `200` か `500` |
+| `--size N` | `1` for a single hand (the default), `200` or `500` points<br>1回勝負なら `1`（既定）、得点制なら `200` か `500` |
 | `--saved` | `play`: prints the saved game and nothing else<br>`play` で保存データだけを表示します |
 | `--stdin` | `check`: reads the saved game from standard input<br>`check` で保存データを標準入力から読みます |
 | `-j`, `--json` | prints JSON<br>JSON で表示します |
@@ -512,7 +512,7 @@ See the [API overview](docs/guides/api-overview.md) for the rules, the deck, sav
 
 | Import / インポート先 | What it holds / 内容 |
 | --- | --- |
-| `@johnmorrisdotca/hitotsu` | The rules, the deck, the computer player, saved games, the table functions, the card's drawing and `mountHitotsu`<br>ルール、デッキ、コンピューター、ゲームの保存、テーブルの関数、カードの描画、`mountHitotsu` |
+| `@johnmorrisdotca/hitotsu` | The rules, the deck, the computer player, saved games, the table functions, the card's drawing and `mountHitotsu`<br>ルール、デッキ、コンピュータ、ゲームの保存、テーブルの関数、カードの描画、`mountHitotsu` |
 | `@johnmorrisdotca/hitotsu/element` | The `<hitotsu-table>` class and `defineHitotsuTable()`, which registers nothing until called<br>`<hitotsu-table>` のクラスと `defineHitotsuTable()`。関数を呼ぶまで登録しません |
 | `@johnmorrisdotca/hitotsu/element/define` | Registers `<hitotsu-table>` by being imported (`/element-define` is the same file under its first name)<br>インポートすると `<hitotsu-table>` を登録します（`/element-define` は同じファイルの以前の名前です） |
 | `@johnmorrisdotca/hitotsu/react` | `HitotsuTable`, `HitotsuCardImage` and `HitotsuCardDrawing` |
@@ -533,14 +533,14 @@ See the [API overview](docs/guides/api-overview.md) for the rules, the deck, sav
 
 See [Appearance and sound](docs/guides/appearance-and-sound.md) for CSS variables and table cloths.
 
-CSS 変数とテーブルの布については、[見た目と効果音](docs/guides/appearance-and-sound.md)をご覧ください。
+CSS 変数とテーブルの色については、[見た目と効果音](docs/guides/appearance-and-sound.md)をご覧ください。
 
 ## Limits / 上限と設定範囲
 
 | Limit / 項目 | Value / 値 | Constant / 定数 |
 | --- | --- | --- |
 | Players<br>プレイヤー | 2 to 8<br>2〜8人 | `HITOTSU_MOST_PLAYERS` |
-| How long a game lasts<br>試合の長さ | 1 (a single hand), 200 or 500 points<br>1（1回戦）、200点、500点のいずれか | `HITOTSU_SIZES` |
+| How long a game lasts<br>試合の長さ | 1 (a single hand), 200 or 500 points<br>1（1回勝負）、200点、500点のいずれか | `HITOTSU_SIZES` |
 | Cards in the deck<br>デッキの枚数 | 108 | `HITOTSU_DECK_SIZE` |
 | Cards dealt<br>配る枚数 | 7, or 5 in party mode<br>7枚。パーティーモードは5枚 | `deal` in the options<br>オプションの `deal` |
 | Cards taken for forgetting to call<br>掛け声を忘れたときに引く枚数 | 2 | `HITOTSU_CAUGHT` |
@@ -601,13 +601,13 @@ which uses this package for its rules, its computer player, its tables on
 several devices and its cards. The [demo](https://johnmorrisdotca.github.io/hitotsu/)
 is the table, set up with a few presses.
 
-もともとは [Itsutsu](https://itsutsu.com/games/hitotsu) の色を合わせるカードゲームとして始まりました。同サイトではルール、コンピューター、複数の端末で遊ぶテーブル、カードにこのパッケージを使っています。[デモ](https://johnmorrisdotca.github.io/hitotsu/)では、数回の操作でテーブルを設定できます。
+もともとは [Itsutsu](https://itsutsu.com/games/hitotsu) の色を合わせるカードゲームとして始まりました。同サイトではルール、コンピュータ、複数の端末で遊ぶテーブル、カードにこのパッケージを使っています。[デモ](https://johnmorrisdotca.github.io/hitotsu/)では、数回の操作でテーブルを設定できます。
 
 ### Used by / 利用しているサイト
 
 - [Itsutsu](https://itsutsu.com/games/hitotsu), a site for board and table games, for its rules, its computer player, its tables on several devices and its cards.
 
-  ボードゲームやテーブルゲームを遊べるサイト [Itsutsu](https://itsutsu.com/games/hitotsu) では、ルール、コンピューター、複数の端末で遊ぶテーブル、カードに使っています。
+  ボードゲームやテーブルゲームを遊べるサイト [Itsutsu](https://itsutsu.com/games/hitotsu) では、ルール、コンピュータ、複数の端末で遊ぶテーブル、カードに使っています。
 
 Using it somewhere? [Tell us](https://github.com/johnmorrisdotca/hitotsu/issues/new?template=add-my-project.md).
 

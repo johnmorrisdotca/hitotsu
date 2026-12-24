@@ -7,7 +7,7 @@ description: ルール、デッキ、テーブルの関数を確認できます�
 
 ## ゲームの保存
 
-ゲームの設定、シード、手順は、`encodeHitotsu(game)` と `decodeHitotsu(text)` で1行のテキストに保存したり読み込んだりできます。読み込むときにすべての手をルールどおりに再現するので、ルール上あり得ない局面は保存データに入らず、手で書き換えたゲームは `null` になります。`readHitotsuOptions` と `readHitotsuMove` は通信で受け取ったデータを確かめ、下の API にあるテーブル用の関数で複数の端末から遊べます。
+ゲームの設定、シード、手順は、`encodeHitotsu(game)` と `decodeHitotsu(text)` で1行のテキストに保存したり読み込んだりできます。読み込むときにすべての手をルールどおりに再現するので、ルール上あり得ない局面は保存データに入らず、手作業で書き換えた保存データは `null` になります。`readHitotsuOptions` と `readHitotsuMove` は通信で受け取ったデータを確かめ、下の API にあるテーブル用の関数で複数の端末から遊べます。
 
 ## API リファレンス
 
@@ -27,7 +27,7 @@ type HitotsuMove =
   | { jump: HitotsuCard; seat: number; colour?: HitotsuColour; swap?: number; call?: boolean };
 ```
 
-### 一つの席から見たゲーム
+### 1つの席から見たゲーム
 
 ```ts no-check
 movesFor(game, seat)            // its turn's moves, or its jump-ins at another's turn
@@ -37,7 +37,7 @@ waysFor(game, seat, card, call) // each way that card may go down
 quickMove(game, seat, card, call) // the one way, or null if there is a colour or a seat to choose
 ```
 
-### コンピューター
+### コンピュータ
 
 ```ts no-check
 hitotsuComputer(game): HitotsuMove           // for the player to move
