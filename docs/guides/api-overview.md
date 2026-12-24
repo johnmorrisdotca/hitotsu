@@ -14,7 +14,7 @@ rules would not reach, and a game that was changed by hand reads as `null`.
 `readHitotsuOptions` and `readHitotsuMove` check what arrives over the wire,
 and the table functions under the API below run a game on several devices.
 
-ゲームの設定、シード、手順は、`encodeHitotsu(game)` と `decodeHitotsu(text)` で1行のテキストに保存したり読み込んだりできます。読み込むときにすべての手をルールどおりに再現するので、ルール上あり得ない局面は保存データに入らず、手で書き換えたゲームは `null` になります。`readHitotsuOptions` と `readHitotsuMove` は通信で受け取ったデータを確かめ、下の API にあるテーブル用の関数で複数の端末から遊べます。
+ゲームの設定、シード、手順は、`encodeHitotsu(game)` と `decodeHitotsu(text)` で1行のテキストに保存したり読み込んだりできます。読み込むときにすべての手をルールどおりに再現するので、ルール上あり得ない局面は保存データに入らず、手作業で書き換えた保存データは `null` になります。`readHitotsuOptions` と `readHitotsuMove` は通信で受け取ったデータを確かめ、下の API にあるテーブル用の関数で複数の端末から遊べます。
 
 ## API / API リファレンス
 
@@ -44,7 +44,7 @@ waysFor(game, seat, card, call) // each way that card may go down
 quickMove(game, seat, card, call) // the one way, or null if there is a colour or a seat to choose
 ```
 
-### The computer / コンピューター
+### The computer / コンピュータ
 
 ```ts no-check
 hitotsuComputer(game): HitotsuMove           // for the player to move

@@ -15,17 +15,17 @@ in Node, Deno, Bun, a worker or a server function; the package is tested in
 Node 22 and 24, on Linux, macOS and Windows, installed from the tarball npm
 makes.
 
-ここ数年のブラウザーなら動きます。コアとテーブルには ES2020 が必要で、テーブルにはさらに CSS カスタムプロパティと `aspect-ratio` が必要です（Chrome と Edge は88、Firefox は89、Safari は15）。デモは Chromium と Safari のエンジンである WebKit でテストしています。コアは DOM や特定の環境に頼らず、Node、Deno、Bun、ワーカー、サーバー関数で同じように動きます。配布用の tarball からインストールしたパッケージを、Linux、macOS、Windows の Node 22 と24でテストしています。
+ここ数年のブラウザーなら動きます。コアとテーブルには ES2020 が必要で、テーブルにはさらに CSS カスタムプロパティと `aspect-ratio` が必要です（Chrome と Edge は88以降、Firefox は89以降、Safari は15以降）。デモは Chromium と Safari のエンジンである WebKit でテストしています。コアは DOM や特定の環境に頼らず、Node、Deno、Bun、ワーカー、サーバー関数で同じように動きます。配布用の tarball からインストールしたパッケージを、Linux、macOS、Windows の Node 22 と24でテストしています。
 
 ## Roadmap / 今後の予定
 
-- More house rules: seven-card Draw, No Mercy's bigger draw cards, and
+- More house rules: seven-card Draw and other bigger draw cards, and
   forced play
 
-  ハウスルールを増やす予定です。7枚引くドローカード、No Mercy の大きなドローカード、出せるカードは必ず出すルールなどです。
+  ハウスルールを増やす予定です。7枚引くカードなど、もっと多く引くドローカード、出せるカードは必ず出すルールなどです。
 - A second computer player that counts cards
 
-  カードを数える別のコンピュータープレイヤーを予定しています。
+  カードを数える別のコンピュータプレイヤーを予定しています。
 - A deal animation
 
   カードを配るアニメーションを予定しています。
@@ -47,7 +47,7 @@ move returns the next one. The table is drawn by a small DOM layer under
 look is decided in one place (`card.ts`) that plain DOM and React both draw
 from.
 
-ルール、コンピューター、ゲームの保存形式は、単純なデータを扱う関数でできており、DOM も依存関係もありません。ゲームは一つの値で、手を打つたびに次の値が返ります。テーブルは `ui/` にある小さな DOM の処理で描画します。サーバーやテストがルールだけを使えるように分けてあります。カードの見た目は `card.ts` にまとめてあり、DOM を直接使う場合も React も、そこから描画します。
+ルール、コンピュータ、ゲームの保存形式は、単純なデータを扱う関数でできており、DOM も依存関係もありません。ゲームは一つの値で、手を打つたびに次の値が返ります。テーブルは `ui/` にある小さな DOM の処理で描画します。サーバーやテストがルールだけを使えるように分けてあります。カードの見た目は `card.ts` にまとめてあり、DOM を直接使う場合も React も、そこから描画します。
 
 ```text
 src/

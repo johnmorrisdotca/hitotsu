@@ -12,7 +12,7 @@ description: See what the game, rules engine, table, and deck provide. / ゲー�
   forgetting it. Scored by the cards left in the other hands, to 200 or 500
   points, or a single hand.
 
-  **おなじみの遊び方。** 4色の数字カードに、スキップ、リバース、ドローツー、ワイルド、ワイルドドローフォーがあります。手札が1枚になったら「ヒトツ！」と言い、忘れると2枚引きます。ほかの人の手札に残ったカードを得点にし、200点か500点を目指すか、1回戦だけ遊びます。
+  **おなじみの遊び方。** 4色の数字カードに、スキップ、リバース、ドローツー、ワイルド、ワイルドドローフォーがあります。手札が1枚になったら「ヒトツ！」と言い、忘れると2枚引きます。上がった人は、ほかの人の手札に残ったカードが得点になります。200点か500点を目指すことも、1回勝負で遊ぶこともできます。
 - **The house rules, as options.** Stacking draw cards (the same card, or any
   on any), jump-in, sevens and zeros, draw until you can play, and the Wild
   Draw Four challenged or played without bluffing. `HITOTSU_CLASSIC` and
@@ -29,7 +29,7 @@ description: See what the game, rules engine, table, and deck provide. / ゲー�
   Wild Draw Four, saves its wilds, never bluffs and always calls. It sees only
   what a player at the table could.
 
-  **コンピューター。** 引く代わりにドローカードを重ね、手札が多い相手のワイルドドローフォーには挑戦し、ワイルドは温存します。ブラフはせず、手札が1枚になったら必ず「ヒトツ！」と言います。テーブルにいる人と同じ情報だけを見ます。
+  **コンピュータ。** 引く代わりにドローカードを重ね、手札が多い相手のワイルドドローフォーには挑戦し、ワイルドは温存します。ブラフはせず、手札が1枚になったら必ず「ヒトツ！」と言います。テーブルにいる人と同じ情報だけを見ます。
 - **Ready for several devices.** `readTableSetUp`, `startTable` and
   `readTableMove` check what arrives over the wire, and jumping in, a race no
   server can referee fairly, is taken off.
@@ -55,4 +55,4 @@ description: See what the game, rules engine, table, and deck provide. / ゲー�
 - **A command line**, `hitotsu`, that deals a game, lets computers play it out
   and reads a saved game back through the rules.
 
-  **コマンドライン。** `hitotsu` でカードを配り、コンピューターに最後まで遊ばせ、ゲームの保存データをルールどおりに再現できます。
+  **コマンドライン。** `hitotsu` でカードを配り、コンピュータに最後まで遊ばせ、ゲームの保存データをルールどおりに再現できます。

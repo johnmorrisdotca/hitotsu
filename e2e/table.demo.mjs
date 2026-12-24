@@ -8,6 +8,7 @@ import { expect, test } from "@playwright/test";
 
 import { runCli } from "../dist/cli.js";
 import { hitotsuWords } from "../dist/index.js";
+import { inMenu, speak } from "./header.mjs";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const TYPES = {
@@ -50,9 +51,10 @@ async function tap(page, selector) {
   else await target.click();
 }
 
-/** The page fits the screen, and everything to press is at least 44 pixels. */
+/** The page fits the screen, and everything to press is big enough: 44 pixels for a finger. */
 async function sound(page, errors) {
-  const found = await page.evaluate(() => {
+  const least = test.info().project.use.hasTouch === true ? 43.5 : 29.5;
+  const found = await page.evaluate((least) => {
     const seen = (el) => {
       const box = el.getBoundingClientRect();
       return box.width > 0 && box.height > 0 && getComputedStyle(el).visibility !== "hidden";
@@ -63,23 +65,25 @@ async function sound(page, errors) {
         what: el.id || el.className || el.textContent.trim().slice(0, 20),
         box: el.getBoundingClientRect(),
       }))
-      .filter(({ box }) => box.width < 43.5 || box.height < 43.5)
+      .filter(({ box }) => box.width < least || box.height < least)
       .map(({ what, box }) => `${what} ${Math.round(box.width)}×${Math.round(box.height)}`);
     return { over: document.documentElement.scrollWidth - window.innerWidth, small };
-  });
+  }, least);
   expect(found.over, "the page scrolls sideways").toBeLessThanOrEqual(0);
-  expect(found.small, "something to press is under 44px").toEqual([]);
+  expect(found.small, "something to press is too small").toEqual([]);
   expect(errors, "the page complained").toEqual([]);
 }
 
-const seats = (page) => page.locator(".ht-seat");
+// The embed panel further down draws a table of its own: these keep to the page's own, or to a tag a test lays.
+const OWN = ":is(#table, #t)";
+const seats = (page) => page.locator(`${OWN} .ht-seat`);
 
 test("opens on a table of four, in the family's look, with the deck below", async ({ page }) => {
   const errors = await open(page);
   await expect(page.locator("h1")).toHaveText("Hitotsu一つ");
   await expect(seats(page)).toHaveCount(4);
   await expect(seats(page).first()).toContainText("You");
-  await expect(page.locator(".ht-hand button")).toHaveCount(7);
+  await expect(page.locator(`${OWN} .ht-hand button`)).toHaveCount(7);
   await expect(page.locator('[data-testid="deck"] > svg')).toHaveCount(55);
   await expect(page.locator("footer .family a[aria-current='page']")).toHaveText("Hitotsu");
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toMatch(
@@ -113,7 +117,7 @@ test("the draw pile and the card in play sit level with each other", async ({ pa
   });
   expect(Math.abs(middle.arrow - middle.card)).toBeLessThanOrEqual(3);
   // And still level after a card is played and one is drawn: they keep one shape.
-  const playable = page.locator(".ht-hand button[data-playable='true']").first();
+  const playable = page.locator(`${OWN} .ht-hand button[data-playable='true']`).first();
   if ((await playable.count()) > 0) await tap(page, playable);
   await page.waitForTimeout(300);
   const after = await tops();
@@ -126,12 +130,12 @@ test("the rules and the number of computers are chosen with a press, and deal a 
   await expect(seats(page)).toHaveCount(8);
   await expect(page.locator('[data-testid="counts"] [data-count="7"]')).toHaveAttribute("aria-pressed", "true");
   await tap(page, '[data-testid="rules"] [data-mode="party"]');
-  await expect(page.locator(".ht-hand button")).toHaveCount(5);
+  await expect(page.locator(`${OWN} .ht-hand button`)).toHaveCount(5);
   await expect(page.locator('[data-testid="rules-note"]')).toContainText("Party");
   await tap(page, '[data-testid="counts"] [data-count="1"]');
   await expect(seats(page)).toHaveCount(2);
   await tap(page, '[data-testid="rules"] [data-mode="classic"]');
-  await expect(page.locator(".ht-hand button")).toHaveCount(7);
+  await expect(page.locator(`${OWN} .ht-hand button`)).toHaveCount(7);
   await tap(page, '[data-testid="deal"]');
   await expect(seats(page)).toHaveCount(2);
   await sound(page, errors);
@@ -139,14 +143,14 @@ test("the rules and the number of computers are chosen with a press, and deal a 
 
 test("a card that glows is played by a tap, and the computers answer", async ({ page }) => {
   const errors = await open(page);
-  const playable = page.locator(".ht-hand button[data-playable='true']");
-  if ((await playable.count()) === 0) await tap(page, '[data-testid="ht-stock"]');
-  await expect(page.locator(".ht-status")).not.toBeEmpty();
+  const playable = page.locator(`${OWN} .ht-hand button[data-playable='true']`);
+  if ((await playable.count()) === 0) await tap(page, '#table [data-testid="ht-stock"], #t [data-testid="ht-stock"]');
+  await expect(page.locator(`${OWN} .ht-status`)).not.toBeEmpty();
   const before = await page.evaluate(() => document.querySelector(".ht-status").textContent);
   if ((await playable.count()) > 0) {
-    const cards = await page.locator(".ht-hand button").count();
+    const cards = await page.locator(`${OWN} .ht-hand button`).count();
     await tap(page, playable.first());
-    await expect.poll(() => page.locator(".ht-hand button").count()).not.toBe(cards);
+    await expect.poll(() => page.locator(`${OWN} .ht-hand button`).count()).not.toBe(cards);
   }
   expect(typeof before).toBe("string");
   await sound(page, errors);
@@ -154,25 +158,25 @@ test("a card that glows is played by a tap, and the computers answer", async ({ 
 
 test("the cloth patches in the header change the felt of the table", async ({ page }) => {
   await open(page);
-  const felt = () => page.locator(".ht-felt").evaluate((el) => getComputedStyle(el).backgroundImage);
+  const felt = () => page.locator(`${OWN} .ht-felt`).evaluate((el) => getComputedStyle(el).backgroundImage);
   const green = await felt();
-  await tap(page, 'button[data-cloth="red"]');
+  await inMenu(page, 'button[data-cloth="red"]');
   expect(await felt()).not.toBe(green);
   await expect(page.locator("html")).toHaveAttribute("data-cloth", "red");
-  await tap(page, 'button[data-cloth="green"]');
+  await inMenu(page, 'button[data-cloth="green"]');
   expect(await felt()).toBe(green);
 });
 
 test("in Japanese the page and the table speak Japanese, and the unreviewed note shows", async ({ page }) => {
   const errors = await open(page, "?lang=en");
-  await tap(page, 'button[data-lang="ja"]');
+  await speak(page, "ja");
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await expect(page.locator('[data-testid="deal"]')).toHaveText("配り直す");
   await expect(seats(page).first()).toContainText("あなた");
-  await expect(page.locator(".ht-pile")).toContainText("場のカード");
+  await expect(page.locator(`${OWN} .ht-pile`)).toContainText("場のカード");
   await expect(page.locator("#unreviewed")).toBeVisible();
   await sound(page, errors);
-  await tap(page, 'button[data-lang="en"]');
+  await speak(page, "en");
   await expect(seats(page).first()).toContainText("You");
   await expect(page.locator("#unreviewed")).toBeHidden();
 });
@@ -189,7 +193,7 @@ test("the existing API address keeps export anchors and links to the documentati
   await sound(page, errors);
 });
 
-// The Help switch in the family header (scripts/family-template.mjs): off, the page is as it was; on, every
+// The Help switch in the family header (Kazoku UI's family template): off, the page is as it was; on, every
 // option row says in one line what it does, in the page's language, and every control in it has hover words.
 test("Help is off at first, and on it shows a line under each option row, in either language, without resizing the play area", async ({
   page,
@@ -202,7 +206,7 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   await expect(lines.first()).toBeHidden();
   const surface = page.locator('[data-testid="table"]').first();
   const before = await surface.boundingBox();
-  await page.locator("[data-help-switch]").click();
+  await inMenu(page, "[data-help-switch]");
   await expect(page.locator("html")).toHaveAttribute("data-help", "on");
   for (const row of await rows.all()) {
     // A row in a tab that is not showing has its line, and shows it when the tab opens.
@@ -233,12 +237,12 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   );
   expect(untitled).toEqual([]);
   const english = await lines.first().textContent();
-  await page.locator('[data-lang="ja"]').click();
+  await speak(page, "ja");
   await expect(lines.first()).not.toHaveText(english);
   // The choice is kept, and turning it off hides every line again.
   await page.reload();
   await expect(page.locator("[data-help-switch]")).toHaveAttribute("aria-pressed", "true");
-  await page.locator("[data-help-switch]").click();
+  await inMenu(page, "[data-help-switch]");
   await expect(lines.first()).toBeHidden();
   expect(errors).toEqual([]);
 });
@@ -248,12 +252,7 @@ test("an address opens the deal it names, and the command line shows the same ca
   await expect(seats(page)).toHaveCount(6);
   await expect(page.locator('[data-testid="rules"] [data-mode="party"]')).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator('[data-testid="counts"] [data-count="5"]')).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".ht-hand button")).toHaveCount(5);
-  // The page's own account of how to get this table in a page of your own names this deal.
-  await expect(page.locator('[data-testid="using-tag"]')).toContainText(
-    '<hitotsu-table rules="party" computers="5" seed="42"></hitotsu-table>',
-  );
-  await expect(page.locator('[data-testid="using-script"]')).toContainText("seed: 42");
+  await expect(page.locator(`${OWN} .ht-hand button`)).toHaveCount(5);
   const command = await page.locator('[data-testid="using-cli"]').textContent();
   expect(command).toContain("deal --seed 42 --players 6 --rules party");
   const dealt = runCli(["deal", "--seed", "42", "--players", "6", "--rules", "party"])
@@ -261,33 +260,29 @@ test("an address opens the deal it names, and the command line shows the same ca
     .replace("Seat 1: ", "")
     .split(" ");
   const shown = await page
-    .locator(".ht-hand button")
+    .locator(`${OWN} .ht-hand button`)
     .evaluateAll((buttons) => buttons.map((button) => button.getAttribute("aria-label")));
   expect([...shown].sort()).toEqual(dealt.map((card) => hitotsuWords(`${card}0`)).sort());
   await sound(page, errors);
 });
 
-test("the Sound switch is off at first, and on it is written into the tag", async ({ page }) => {
+test("the Sound switch is off at first, and can be turned on and off again", async ({ page }) => {
   const errors = await open(page, "?lang=en&seed=42");
   await expect(page.locator('[data-testid="sound"] [data-sound="off"]')).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator('[data-testid="using-tag"]')).not.toContainText(" sound");
   await tap(page, '[data-testid="sound"] [data-sound="on"]');
   await expect(page.locator('[data-testid="sound"] [data-sound="on"]')).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator('[data-testid="using-tag"]')).toContainText(" sound></hitotsu-table>");
   await tap(page, '[data-testid="sound"] [data-sound="off"]');
-  await expect(page.locator('[data-testid="using-tag"]')).not.toContainText(" sound");
+  await expect(page.locator('[data-testid="sound"] [data-sound="off"]')).toHaveAttribute("aria-pressed", "true");
   await sound(page, errors);
 });
 
-test("in Japanese the tag says so, and the same deal stays on the table", async ({ page }) => {
+test("in Japanese the same deal stays on the table", async ({ page }) => {
   await open(page, "?lang=en&seed=42");
-  const before = await page.locator(".ht-hand button").count();
-  const cards = () => page.locator(".ht-hand button").evaluateAll((buttons) => buttons.length);
-  await tap(page, 'button[data-lang="ja"]');
-  await expect(page.locator('[data-testid="using-tag"]')).toContainText('lang="ja"');
-  await expect(page.locator('[data-testid="using-tag"]')).toContainText('seed="42"');
+  const before = await page.locator(`${OWN} .ht-hand button`).count();
+  const cards = () => page.locator(`${OWN} .ht-hand button`).evaluateAll((buttons) => buttons.length);
+  await speak(page, "ja");
   expect(await cards()).toBe(before);
-  const label = await page.locator(".ht-hand button").first().getAttribute("aria-label");
+  const label = await page.locator(`${OWN} .ht-hand button`).first().getAttribute("aria-label");
   expect(label).toMatch(/[赤黄緑青ワ]/);
 });
 
@@ -308,28 +303,35 @@ test("the tag works on a page of its own: <hitotsu-table>, its attributes and it
   await page.goto("/tag.html");
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   await expect(seats(page)).toHaveCount(3);
-  await expect(page.locator(".ht-hand button")).toHaveCount(5);
+  await expect(page.locator(`${OWN} .ht-hand button`)).toHaveCount(5);
   await page.locator("#t").evaluate((el) => el.setAttribute("rules", "classic"));
-  await expect(page.locator(".ht-hand button")).toHaveCount(7);
+  await expect(page.locator(`${OWN} .ht-hand button`)).toHaveCount(7);
   await page.locator("#t").evaluate((el) => el.setAttribute("lang", "ja"));
   await page.locator("#t").evaluate((el) => el.setAttribute("rules", "party"));
   await page.locator("#t").evaluate((el) => el.setAttribute("rules", "classic"));
-  const playable = page.locator(".ht-hand button[data-playable='true']");
-  if ((await playable.count()) === 0) await tap(page, '[data-testid="ht-stock"]');
+  const playable = page.locator(`${OWN} .ht-hand button[data-playable='true']`);
+  if ((await playable.count()) === 0) await tap(page, '#table [data-testid="ht-stock"], #t [data-testid="ht-stock"]');
   else await tap(page, playable.first());
   await expect.poll(() => page.evaluate(() => window.moves)).toBeGreaterThan(0);
   expect(await page.locator("#t").evaluate((el) => el.game.seed)).toBeGreaterThan(0);
   expect(errors).toEqual([]);
 });
 
-test("the code on the page says which cloth the table is laid in", async ({ page }) => {
-  await open(page);
-  await expect(page.locator("#using-tag")).not.toContainText("cloth=");
-  await tap(page, 'button[data-cloth="blue"]');
-  await expect(page.locator("#using-tag")).toContainText('cloth="blue"');
-  await expect(page.locator("#using-script")).toContainText('cloth: "blue"');
-  await tap(page, '[data-testid="rules"] [data-mode="party"]');
-  await expect(page.locator("#using-tag")).toContainText('rules="party"');
-  await tap(page, 'button[data-cloth="green"]');
-  await expect(page.locator("#using-tag")).not.toContainText("cloth=");
+for (const [lang, pitch, rules] of [
+  ["en", "Match the colour or number, and call Hitotsu! with one card left.", "Classic: seven cards, one hand."],
+  ["ja", "色か数字をそろえて出し、手札が1枚になったら「ヒトツ！」と言います。", "クラシック"],
+])
+  test(`the page's first sentence and its rules read right in ${lang}`, async ({ page }) => {
+    await open(page, `?lang=${lang}`);
+    await expect(page.locator('[data-say="pitch"]')).toHaveText(pitch);
+    await expect(page.locator('[data-testid="rules-note"]')).toContainText(rules);
+  });
+
+test("on a desk the whole hand is on the screen, and the panel comes before the cards", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page, "?lang=en&seed=42");
+  for (const card of await page.locator(`${OWN} .ht-hand button`).all())
+    await expect(card).toBeInViewport({ ratio: 1 });
+  const top = (selector) => page.locator(selector).evaluate((el) => el.getBoundingClientRect().top);
+  expect(await top("#embed-panel")).toBeLessThan(await top("#deck"));
 });

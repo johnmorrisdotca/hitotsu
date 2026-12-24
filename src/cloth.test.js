@@ -1,7 +1,7 @@
 // One cloth list across the family: the package's own table is held to the family's by this test.
-import { describe, expect, it } from "vitest";
 
-import { FAMILY_CLOTHS } from "../scripts/family-template.mjs";
+import { FAMILY_CLOTHS } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { describe, expect, it } from "vitest";
 import { clothVars, HITOTSU_CLOTHS, isCloth } from "./ui/cloth.ts";
 
 describe("the cloths", () => {

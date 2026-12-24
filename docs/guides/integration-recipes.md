@@ -57,7 +57,7 @@ Every move is announced as a `hitotsu-move` event carrying a copy of the game wi
 
 For a bot, a balance check or research, play a lot of hands: each is a seed, and any one of them can be replayed. Here, 200 hands of four computers on the classic rules.
 
-ボットのための対戦や、バランスの確認、研究には、多くの回戦をまとめて進められます。回戦ごとにシードがあり、どの回戦も再現できます。ここではコンピューター4人がクラシックルールで200回戦を遊びます。
+ボットのための対戦や、バランスの確認、研究には、何回もまとめて勝負を進められます。1回ごとにシードがあり、どの回も再現できます。ここではコンピュータ4人がクラシックルールで200回勝負します。
 
 ```ts
 import { HITOTSU_CLASSIC, hitotsuComputer, hitotsuWinners, playHitotsu, startHitotsu } from "@johnmorrisdotca/hitotsu";
@@ -79,7 +79,7 @@ hands won by seat: [ 58, 51, 55, 36 ]
 
 The two ready-made sets are `HITOTSU_CLASSIC` and `HITOTSU_PARTY`; any mix is an object. `startHitotsu` is `null` for a table outside the limits.
 
-用意されているルールは `HITOTSU_CLASSIC` と `HITOTSU_PARTY` です。設定を組み合わせてオブジェクトで渡せます。テーブルが設定範囲を外れていると `startHitotsu` は `null` を返します。
+用意されているルールは `HITOTSU_CLASSIC` と `HITOTSU_PARTY` です。設定を組み合わせてオブジェクトで渡せます。人数などの設定が範囲外だと `startHitotsu` は `null` を返します。
 
 ```ts
 import { HITOTSU_CLASSIC, HITOTSU_PARTY, startHitotsu } from "@johnmorrisdotca/hitotsu";
@@ -110,7 +110,7 @@ null null
 
 A game is its set-up, a seed and its moves. Reading it back plays every move through the rules again, so a saved game can never hold a position the rules would not reach, and one changed by hand is `null`.
 
-ゲームは設定、シード、手順で表します。読み込むときにすべての手をルールどおりに再現するので、ルール上あり得ない局面は保存データに入らず、手で書き換えたデータは `null` になります。
+ゲームは設定、シード、手順で表します。読み込むときにすべての手をルールどおりに再現するので、ルール上あり得ない局面は保存データに入らず、手作業で書き換えたデータは `null` になります。
 
 ```ts
 import { HITOTSU_PARTY, decodeHitotsu, encodeHitotsu, hitotsuComputer, playHitotsu, startHitotsu } from "@johnmorrisdotca/hitotsu";

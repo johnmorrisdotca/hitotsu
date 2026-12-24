@@ -31,17 +31,20 @@ for (const view of views) {
     await page.goto(view.url);
     await expect(page.locator(view.ready)).toBeVisible();
     if (view.chooseColour) {
-      await page.getByRole("button", { name: "wild draw four" }).click();
-      await expect(page.getByRole("button", { name: "yellow" })).toBeVisible();
+      const table = page.locator("#table");
+      await table.getByRole("button", { name: "wild draw four" }).click();
+      await expect(table.getByRole("button", { name: "yellow" })).toBeVisible();
     }
+    await page.evaluate(() => Promise.all(document.getAnimations().map(({ finished }) => finished)));
     const { violations } = await new AxeBuilder({ page }).analyze();
     const failures = [];
     for (const { id, nodes } of violations) {
       for (const { target, failureSummary } of nodes) {
         // The text inside the SVG depicts card faces and the deck logo. The buttons have localized names for the cards and the draw action.
-        if (id === "label-content-name-mismatch" && target.length === 1 && typeof target[0] === "string") {
+        if (id === "label-content-name-mismatch" && target.length === 1) {
+          // A card inside the embed panel's preview comes as a path through its shadow root.
           const artwork = await page
-            .locator(target[0])
+            .locator([target[0]].flat().join(" "))
             .evaluateAll((elements) =>
               elements.map(
                 (element) =>
@@ -59,7 +62,10 @@ for (const view of views) {
 
   if (view.screenshot) {
     test(`${view.name} matches its screenshot`, async ({ page }, { project }) => {
-      test.skip(project.name !== "chromium-desk" || process.platform !== "linux", "Linux Chromium desktop baseline");
+      test.skip(
+        project.name !== "chromium-desk" || process.platform !== "linux" || process.arch !== "x64",
+        "Linux x64 Chromium desktop baseline",
+      );
       await page.goto(view.url);
       await expect(page.locator(view.ready)).toBeVisible();
       await page.evaluate(() => document.fonts.ready);

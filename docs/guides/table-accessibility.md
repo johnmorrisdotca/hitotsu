@@ -12,7 +12,7 @@ description: Understand how the table works with keyboards, screen readers, and 
   **カードは色だけに頼らずに見分けられます。** 色ごとに五行のうち一つ（火、土、木、水。ワイルドは五）を隅に入れ、絵柄ごとに記号（スキップは⊘、リバースは⇄、ほかに+2と+4）を付けています。赤と緑を区別しにくい人でもカードを読めます。
 - **A screen reader hears every card and every turn.** Each card in the hand is a real `button` labelled with its name ("red five", 赤の5), and a card that may not be played is disabled. The line that says whose turn it is and what is wanted is an `aria-live="polite"` region, so the game is followed without moving focus; what just happened ("Computer 1 took 2.") is a plain line under it, which a screen reader finds by reading on, and is not announced by itself.
 
-  **スクリーンリーダーでカードと各ターンを確認できます。** 手札のカードはどれも名前（「red five」「赤の5」など）が付いた `button` 要素で、出せないカードは無効になっています。誰の番か、何をすればよいかを示す行は `aria-live="polite"` の領域なので、フォーカスを移さずにゲームを追えます。直前の出来事（「コンピューター1は2枚引きました。」など）はその下に通常のテキストで表示され、読み進めると確認できます。自動では読み上げられません。
+  **スクリーンリーダーでカードと各ターンを確認できます。** 手札のカードはどれも名前（「red five」「赤の5」など）が付いた `button` 要素で、出せないカードは無効になっています。誰の番か、何をすればよいかを示す行は `aria-live="polite"` の領域なので、フォーカスを移さずにゲームを追えます。直前の出来事（「コンピュータ1は2枚引きました。」など）はその下に通常のテキストで表示され、読み進めると確認できます。自動では読み上げられません。
 - **The keyboard.** The whole table is native buttons: Tab to a card, the draw stock, the call of Hitotsu or a colour, Enter or Space to press it.
 
   **キーボードで操作できます。** テーブルの操作には標準のボタンを使っています。Tab でカード、山札、「ヒトツ！」の掛け声、色の選択に移動し、Enter か Space で押します。
@@ -30,4 +30,4 @@ description: Understand how the table works with keyboards, screen readers, and 
   **ライト・ダーク表示**はページの設定に従い、すべての色は CSS 変数です（[見た目の設定](appearance-and-sound.md)を参照）。
 - **Not yet.** The colour pairs have not been measured against WCAG contrast ratios, a computer takes 900 milliseconds to move (`computerMs` changes it) and a person cannot skip the wait, and the Japanese has not been read by a native reader (see [Languages](language-settings.md)).
 
-  **まだ対応していないこと。** 色の組み合わせは WCAG のコントラスト比を測っていません。コンピューターが手を打つまで900ミリ秒かかり（`computerMs` で変更できます）、プレイヤーは待ち時間を飛ばせません。日本語はまだ母語話者の確認を受けていません（[対応言語](language-settings.md)を参照）。
+  **まだ対応していないこと。** 色の組み合わせは WCAG のコントラスト比を測っていません。コンピュータが手を打つまで900ミリ秒かかり（`computerMs` で変更できます）、プレイヤーは待ち時間を飛ばせません。日本語はまだ母語話者の確認を受けていません（[対応言語](language-settings.md)を参照）。

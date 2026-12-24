@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import process from "node:process";
 import { expect, test } from "@playwright/test";
+import { speak } from "./header.mjs";
 
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
 for (const path of ["/", "/builder.html"]) {
@@ -18,9 +19,9 @@ for (const path of ["/", "/builder.html"]) {
     const docs = page.locator('[data-say="pageDocs"]');
     await expect(docs).toHaveText("ドキュメント");
     await expect(docs).toHaveAttribute("href", "docs/ja/index.html");
-    await page.locator('[data-lang="en"]').click();
+    await speak(page, "en");
     await expect(docs).toHaveAttribute("href", "docs/index.html");
-    await page.locator('[data-lang="ja"]').click();
+    await speak(page, "ja");
     await docs.click();
     await expect(page).toHaveURL("/docs/ja/index.html");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");

@@ -18,12 +18,11 @@ const $ = (id) => document.getElementById(id);
 const WORDS = {
   en: {
     pageBuilder: "Build an embed",
-    pitch:
-      "Match the colour or the number, and call Hitotsu! with one card left. Play against one to seven computers, by the classic rules or the party ones.",
+    pitch: "Match the colour or number, and call Hitotsu! with one card left.",
     name: "Hitotsu is Japanese for “one”: the call you make with one card left.",
     nameLink: "About the name",
     pageDocs: "Docs",
-    pageApi: "API reference",
+    pageApi: "API",
     pageBack: "The table",
     pageApiIntro:
       "Every export of every entry point, with its signature and its doc comment. Made from the source when the site is built, so it cannot fall behind the code.",
@@ -45,22 +44,31 @@ const WORDS = {
     pageCopyLink: "Copy link to this deal",
     pageCopied: "Copied",
     pageCopyFailed: "Copy the address bar",
-    pageUsing: "Using it",
-    pageUsingNote:
-      "The table above, as you would put it in your own page, or deal it on the command line. The seed is this deal's, so the command line shows the same cards.",
-    pageUsingTag: "As a tag",
-    pageUsingScript: "With a script",
     pageUsingCli: "On the command line",
     pageCopy: "Copy",
+    pageEmbed: "Put it in your page",
+    pageEmbedNote: "Choose the rules and the look, then copy the code.",
+    pageMode: "Mode",
+    pageAllWild: "Wilds only",
+    pageLauncher: "Launcher",
+    pageCloth: "Cloth",
+    clothGreen: "Green",
+    clothBlue: "Blue",
+    clothRed: "Red",
+    clothBlack: "Black",
+    clothWood: "Wood",
+    pageSize: "Size",
+    sizeSmall: "Small",
+    sizeMedium: "Medium",
+    sizeLarge: "Large",
   },
   ja: {
-    pageBuilder: "埋め込みを作る",
-    pitch:
-      "色か数字をそろえて出し、手札が1枚になったら「ヒトツ！」と言います。コンピューター1〜7人と、クラシックかパーティーのルールで遊べます。",
+    pageBuilder: "埋め込みコードの作成",
+    pitch: "色か数字をそろえて出し、手札が1枚になったら「ヒトツ！」と言います。",
     name: "「ヒトツ」は「一つ」。手札が1枚になったときに言う言葉です。",
-    nameLink: "名前について（英語）",
+    nameLink: "名前について",
     pageDocs: "ドキュメント",
-    pageApi: "API リファレンス",
+    pageApi: "API",
     pageBack: "テーブル",
     pageApiIntro:
       "すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。サイトをビルドするときにソースから作るので、コードとずれません。",
@@ -68,12 +76,12 @@ const WORDS = {
     pageRules: "ルール",
     pageClassic: "クラシック",
     pageParty: "パーティー",
-    pageComputers: "コンピューター",
+    pageComputers: "コンピュータ",
     pageDeal: "配り直す",
-    noteClassic: "クラシック: 7枚で1回戦。色か数字をそろえて出します。ドローカードは重ねられません。",
-    noteParty: "パーティー: 5枚。どのドローカードにもドローカードを重ねられ、割り込みも、7と0の特別ルールもあります。",
+    noteClassic: "クラシック: 7枚で1回勝負。色か数字をそろえて出します。ドローカードは重ねられません。",
+    noteParty: "パーティー: 5枚。どのドローカードも重ねて出せます。割り込みと、7と0の特別ルールもあります。",
     pageDeck: "カード",
-    pageDeckNote: "4色108枚。色ごとに四隅の元素（火 土 木 水）もあるので、色だけで見分ける必要はありません。",
+    pageDeckNote: "4色108枚。四隅には色ごとの五行の漢字（火 土 木 水）もあるので、色だけで見分ける必要はありません。",
     foot: "MITライセンスのオープンソースです。ここでは何も保存せず、どこにも送りません。",
     pageSound: "音",
     pageSoundOn: "あり",
@@ -81,13 +89,23 @@ const WORDS = {
     pageCopyLink: "この配りのリンクをコピー",
     pageCopied: "コピーしました",
     pageCopyFailed: "アドレスバーからコピーしてください",
-    pageUsing: "使い方",
-    pageUsingNote:
-      "上のテーブルを、自分のページに置くときの書き方と、コマンドラインで配る方法です。シードはこの配りのものなので、コマンドラインでも同じカードが出ます。",
-    pageUsingTag: "タグで",
-    pageUsingScript: "スクリプトで",
     pageUsingCli: "コマンドラインで",
     pageCopy: "コピー",
+    pageEmbed: "自分のページに入れる",
+    pageEmbedNote: "ルールと見た目を選ぶと、コードをコピーできます。",
+    pageMode: "モード",
+    pageAllWild: "ワイルドのみ",
+    pageLauncher: "ランチャー",
+    pageCloth: "テーブルの色",
+    clothGreen: "緑",
+    clothBlue: "青",
+    clothRed: "赤",
+    clothBlack: "黒",
+    clothWood: "木目",
+    pageSize: "大きさ",
+    sizeSmall: "小",
+    sizeMedium: "中",
+    sizeLarge: "大",
   },
 };
 
@@ -193,7 +211,6 @@ for (const button of $("sound").children) {
     sounds.setMuted(!on);
     press("sound", "sound", on ? "on" : "off");
     if (on) sounds.play("deal");
-    using();
   });
 }
 
@@ -225,26 +242,12 @@ function dealLink() {
 }
 $("share").addEventListener("click", () => copy($("share"), dealLink(), "pageCopyLink"));
 
-/** The three ways to put this table in a page of your own, written out for what is on the screen. */
+/** The deal on the screen, as the command line makes it. */
 function using() {
-  const lang = language.lang === "ja" ? "ja" : "en";
-  const seedNow = table.game().seed;
-  const sound = sounds.muted ? "" : " sound";
-  const cloth = document.documentElement.dataset.cloth ?? "green";
-  $("using-tag").textContent =
-    `<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/hitotsu@1/dist/element-define.js"></script>\n<hitotsu-table rules="${mode}" computers="${computers}" seed="${seedNow}"${cloth === "green" ? "" : ` cloth="${cloth}"`}${lang === "ja" ? ' lang="ja"' : ""}${sound}></hitotsu-table>`;
-  $("using-script").textContent =
-    `import { ${mode === "party" ? "HITOTSU_PARTY" : "HITOTSU_CLASSIC"}, mountHitotsu } from "@johnmorrisdotca/hitotsu";\n\nmountHitotsu(document.getElementById("table"), {\n  rules: ${mode === "party" ? "HITOTSU_PARTY" : "HITOTSU_CLASSIC"},\n  players: [${chosen()
-      .players.map((name) => JSON.stringify(name))
-      .join(
-        ", ",
-      )}],\n  seed: ${seedNow},\n  language: "${lang}",${cloth === "green" ? "" : `\n  cloth: "${cloth}",`}${sound === "" ? "" : "\n  sound: true,"}\n});`;
   $("using-cli").textContent =
-    `npx @johnmorrisdotca/hitotsu deal --seed ${seedNow} --players ${computers + 1} --rules ${mode}\nnpx @johnmorrisdotca/hitotsu play --seed ${seedNow} --players ${computers + 1} --rules ${mode}`;
+    `npx @johnmorrisdotca/hitotsu deal --seed ${table.game().seed} --players ${computers + 1} --rules ${mode}`;
 }
-document.addEventListener("family-cloth", using);
-for (const id of ["tag", "script", "cli"])
-  $(`copy-${id}`).addEventListener("click", () => copy($(`copy-${id}`), $(`using-${id}`).textContent, "pageCopy"));
+$("copy-cli").addEventListener("click", () => copy($("copy-cli"), $("using-cli").textContent, "pageCopy"));
 
 const shown = HITOTSU_DECK.filter((card) => card.endsWith("0"));
 $("deck").innerHTML = [...shown, null].map((card) => hitotsuCardSvg(card, { width: 100 })).join("");

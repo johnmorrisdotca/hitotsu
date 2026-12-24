@@ -6,18 +6,18 @@
 // Output: docs/images/<subject>-<desk|phone>-<light|dark>.webp.
 import { takePictures } from "./readme-pictures-lib.mjs";
 
-const READY = 'html[data-ready="true"] .ht-hand';
+const READY = 'html[data-ready="true"] #table .ht-hand';
 const address = (query, lang = "en") => `/?lang=${lang}&help=off&seed=2026&${query}`;
 const TABLE = '[data-testid="table"]';
-const MINE = ".ht-actions button:not(:disabled):not([aria-pressed])";
-const PLAYABLE = ".ht-hand button[data-playable]";
-const STOCK = '[data-testid="ht-stock"]';
+const MINE = "#table .ht-actions button:not(:disabled):not([aria-pressed])";
+const PLAYABLE = "#table .ht-hand button[data-playable]";
+const STOCK = '#table [data-testid="ht-stock"]';
 
 /** The game as the table shows it now, so that a move can be waited for. */
 const looks = (page) =>
   page.evaluate(
     () =>
-      `${document.querySelectorAll(".ht-hand button").length}|${document.querySelector('[data-testid="ht-pile"]')?.innerHTML.length}|${document.querySelector(".ht-status")?.textContent}|${[...document.querySelectorAll(".ht-seat")].map((seat) => seat.textContent).join("/")}|${document.querySelector(".ht-actions")?.textContent}`,
+      `${document.querySelectorAll("#table .ht-hand button").length}|${document.querySelector('[data-testid="ht-pile"]')?.innerHTML.length}|${document.querySelector(".ht-status")?.textContent}|${[...document.querySelectorAll(".ht-seat")].map((seat) => seat.textContent).join("/")}|${document.querySelector(".ht-actions")?.textContent}`,
   );
 
 /** Play `count` turns as a person does: choose a colour for a wild, else tap a glowing card, else draw, else press what is offered. */
@@ -40,7 +40,7 @@ async function play(page, count) {
     else await page.locator(MINE).first().click();
     await page.waitForFunction(
       (was) =>
-        `${document.querySelectorAll(".ht-hand button").length}|${document.querySelector('[data-testid="ht-pile"]')?.innerHTML.length}|${document.querySelector(".ht-status")?.textContent}|${[...document.querySelectorAll(".ht-seat")].map((seat) => seat.textContent).join("/")}|${document.querySelector(".ht-actions")?.textContent}` !==
+        `${document.querySelectorAll("#table .ht-hand button").length}|${document.querySelector('[data-testid="ht-pile"]')?.innerHTML.length}|${document.querySelector(".ht-status")?.textContent}|${[...document.querySelectorAll(".ht-seat")].map((seat) => seat.textContent).join("/")}|${document.querySelector(".ht-actions")?.textContent}` !==
         was,
       before,
     );
@@ -137,14 +137,6 @@ await takePictures({
       url: address("rules=classic&computers=3"),
       ready: READY,
       target: "section.setup",
-    },
-    // The code for the table on the screen, as a tag, as a script and as the command line.
-    {
-      subject: "using-it",
-      views: ["desk"],
-      url: address("rules=party&computers=3"),
-      ready: READY,
-      target: 'section[aria-labelledby="using-title"]',
     },
   ],
   // The family's thumbnail, dark thumbnail and icon (scripts/family-thumbnail.mjs): a hand of seven cards of the package's

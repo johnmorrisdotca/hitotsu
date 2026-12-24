@@ -11,7 +11,7 @@ open a *Fix a translation* issue with the string's name. `{who}`, `{count}` and 
 | --- | --- | --- |
 | `embedError` | The table could not be shown. Check its settings. | テーブルを表示できません。設定を確認してください。 |
 | `you` | You | あなた |
-| `computer` | Computer {n} | コンピューター{n} |
+| `computer` | Computer {n} | コンピュータ{n} |
 | `yourTurn` | Your turn | あなたの番 |
 | `toPlay` | {who} to play | {who}の番 |
 | `follow` | Play {colour}, the same number or symbol, or a wild. | {colour}、同じ数字か記号、またはワイルドを出します。 |
@@ -60,7 +60,7 @@ Names are the keys of `CLI_STRINGS`. `{n}`, `{seed}` and the other braces are fi
 | `langBad` | --lang takes en, ja or fr | --lang は en、ja、fr のどれかです |
 | `seedBad` | --seed takes a whole number from 1 to {most} | --seed は1〜{most}の整数です |
 | `playersBad` | --players takes a whole number from 2 to 8 | --players は2〜8の整数です |
-| `sizeBad` | --size takes 1 (one hand), 200 or 500 | --size は 1（1回戦）、200、500のどれかです |
+| `sizeBad` | --size takes 1 (one hand), 200 or 500 | --size は 1（1回勝負）、200、500のどれかです |
 | `rulesBad` | --rules takes classic or party | --rules は classic か party です |
 | `noCommand` | “{part}” is not a command | 「{part}」はコマンドではありません |
 | `noSave` | there is no saved game to check | 確かめる保存データがありません |
@@ -113,18 +113,18 @@ and in Japanese:
 ```
 使い方: hitotsu <コマンド> [オプション]
 
-ヒトツ（色のカードゲーム）。配るか、コンピューターに最後まで遊ばせます。
+ヒトツ（色のカードゲーム）。配るか、コンピュータに最後まで遊ばせます。
 
 コマンド:
   deal              新しいゲームの手札と、場に出す最初のカードを表示します
-  play              コンピューターが1ゲームを最後まで遊び、勝者を表示します
+  play              コンピュータが1ゲームを最後まで遊び、勝者を表示します
   check <ファイル>  保存したゲームをルールどおりに再現して確かめます（--stdin でも可）
 
 オプション:
   -s, --seed N      配るときのシード（指定しなければ新しいシードを表示します）
   -p, --players N   遊ぶ人数、2〜8（指定しなければ4）
       --rules R     classic（既定）か party
-      --size N      1は1回戦（既定）、200か500は目標点
+      --size N      1は1回勝負（既定）、200か500は目標点
       --saved       play: 保存データだけを表示します（check にそのまま渡せます）
   -j, --json        JSONで表示します
       --stdin       check: 標準入力から保存データを読みます
