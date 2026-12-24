@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--family:head-->
+    <!--family:thumbnail-->
+    <link rel="icon" href="<!--family:icon-->" />
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="hitotsu.css" />
+  </head>
+  <body>
+    <main>
+      <!--family:header-->
+      <!--frame:header-->
+      <section class="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" class="fam-sr" data-say="pageSetup"></h2>
+        <div class="fam-row" data-help-en="Classic is the standard game. Party adds stacking draw cards, jumping in, and special sevens and zeros." data-help-ja="クラシックは標準のルールです。パーティーは、ドローカードの重ね出し、割り込み、7と0の特別ルールが加わります。">
+          <span class="fam-label" id="rules-label" data-say="pageRules"></span>
+          <fieldset class="fam-seg" id="rules" aria-labelledby="rules-label" data-testid="rules">
+            <button type="button" data-mode="classic" aria-pressed="true" data-say="pageClassic"></button>
+            <button type="button" data-mode="party" aria-pressed="false" data-say="pageParty"></button>
+          </fieldset>
+        </div>
+        <div class="fam-row" data-help-en="How many computer players sit at the table with you: one, three, five or seven. The table is dealt again." data-help-ja="いっしょに遊ぶコンピューターの人数です（1・3・5・7人）。選ぶと配り直します。">
+          <span class="fam-label" id="count-label" data-say="pageComputers"></span>
+          <fieldset class="fam-seg" id="counts" aria-labelledby="count-label" data-testid="counts">
+            <button type="button" data-count="1" aria-pressed="false">1</button>
+            <button type="button" data-count="3" aria-pressed="true">3</button>
+            <button type="button" data-count="5" aria-pressed="false">5</button>
+            <button type="button" data-count="7" aria-pressed="false">7</button>
+          </fieldset>
+        </div>
+        <div class="fam-row" data-help-en="Card sounds: a card dealt, played and the deck shuffled. Off until you turn them on." data-help-ja="カードの音（配る・出す・切る）です。オンにするまでは鳴りません。">
+          <span class="fam-label" id="sound-label" data-say="pageSound"></span>
+          <fieldset class="fam-seg" id="sound" aria-labelledby="sound-label" data-testid="sound">
+            <button type="button" data-sound="off" aria-pressed="true" data-say="pageSoundOff"></button>
+            <button type="button" data-sound="on" aria-pressed="false" data-say="pageSoundOn"></button>
+          </fieldset>
+        </div>
+        <div class="fam-row">
+          <button type="button" class="fam-button" data-primary="true" id="deal" data-testid="deal" data-say="pageDeal" data-tip-en="Shuffle and deal a new game with the same rules and players" data-tip-ja="同じルールと人数で、新しく配り直します"></button>
+        </div>
+        <p class="fam-fine rules-note" id="rules-note" data-testid="rules-note"></p>
+      </section>
+      <div id="table" data-testid="table"></div>
+      <div class="fam-actions">
+        <button type="button" class="fam-button" id="share" data-testid="share" data-say="pageCopyLink" data-tip-en="Copy an address that opens this deal again: the same rules, computers and shuffle" data-tip-ja="同じルール・人数・配りをもう一度開くアドレスをコピーします"></button>
+      </div>
+      <!--family:unreviewed-->
+      <section aria-labelledby="using-title">
+        <h2 id="using-title" data-say="pageUsing"></h2>
+        <p class="fam-muted" data-say="pageUsingNote"></p>
+        <h3 class="fam-label" data-say="pageUsingTag"></h3>
+        <pre id="using-tag" data-testid="using-tag" tabindex="0"></pre>
+        <div class="fam-actions"><button type="button" class="fam-button" id="copy-tag" data-say="pageCopy"></button></div>
+        <h3 class="fam-label" data-say="pageUsingScript"></h3>
+        <pre id="using-script" data-testid="using-script" tabindex="0"></pre>
+        <div class="fam-actions"><button type="button" class="fam-button" id="copy-script" data-say="pageCopy"></button></div>
+        <h3 class="fam-label" data-say="pageUsingCli"></h3>
+        <pre id="using-cli" data-testid="using-cli" tabindex="0"></pre>
+        <div class="fam-actions"><button type="button" class="fam-button" id="copy-cli" data-say="pageCopy"></button></div>
+      </section>
+      <section aria-labelledby="deck-title">
+        <h2 id="deck-title" data-say="pageDeck"></h2>
+        <p class="fam-muted" data-say="pageDeckNote"></p>
+        <div class="deck" id="deck" data-testid="deck"></div>
+      </section>
+      <section class="fam-panel card" aria-labelledby="embed-title">
+        <h2 id="embed-title" data-say="pageEmbed">Put it in your page</h2>
+        <p data-say="pageEmbedNote">Choose the rules and the look, then copy the code.</p>
+        <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size kinds="html module react vue angular svelte iframe" aspect="1.2" open-href="embed/" docs-href="docs/index.html">
+          <div slot="options" class="embed-options" id="embed-options">
+            <div class="fam-row">
+              <span class="fam-label" id="embed-rules-label" data-say="pageRules">Rules</span>
+              <fieldset class="fam-seg" data-choice="rules" aria-labelledby="embed-rules-label">
+                <button type="button" data-value="classic" data-say="pageClassic">Classic</button>
+                <button type="button" data-value="party" data-say="pageParty">Party</button>
+              </fieldset>
+            </div>
+            <div class="fam-row">
+              <span class="fam-label" id="embed-mode-label" data-say="pageMode">Mode</span>
+              <fieldset class="fam-seg" data-choice="mode" aria-labelledby="embed-mode-label">
+                <button type="button" data-value="classic" data-say="pageClassic">Classic</button>
+                <button type="button" data-value="all-wild" data-say="pageAllWild">Wilds only</button>
+                <button type="button" data-value="launcher" data-say="pageLauncher">Launcher</button>
+              </fieldset>
+            </div>
+            <div class="fam-row">
+              <span class="fam-label" id="embed-computers-label" data-say="pageComputers">Computers</span>
+              <fieldset class="fam-seg" data-choice="computers" aria-labelledby="embed-computers-label">
+                <button type="button" data-value="1">1</button>
+                <button type="button" data-value="3">3</button>
+                <button type="button" data-value="5">5</button>
+                <button type="button" data-value="7">7</button>
+              </fieldset>
+            </div>
+            <div class="fam-row">
+              <span class="fam-label" id="embed-cloth-label" data-say="pageCloth">Cloth</span>
+              <fieldset class="fam-seg" data-choice="cloth" aria-labelledby="embed-cloth-label">
+                <button type="button" data-value="green" data-say="clothGreen">Green</button>
+                <button type="button" data-value="blue" data-say="clothBlue">Blue</button>
+                <button type="button" data-value="red" data-say="clothRed">Red</button>
+                <button type="button" data-value="black" data-say="clothBlack">Black</button>
+                <button type="button" data-value="wood" data-say="clothWood">Wood</button>
+              </fieldset>
+            </div>
+            <div class="fam-row">
+              <span class="fam-label" id="embed-size-label" data-say="pageSize">Size</span>
+              <fieldset class="fam-seg" data-choice="size" aria-labelledby="embed-size-label">
+                <button type="button" data-value="small" data-say="sizeSmall">Small</button>
+                <button type="button" data-value="medium" data-say="sizeMedium">Medium</button>
+                <button type="button" data-value="large" data-say="sizeLarge">Large</button>
+              </fieldset>
+            </div>
+          </div>
+        </kazoku-embed-panel>
+      </section>
+      <!--frame:credits-->
+      <!--family:footer-->
+    </main>
+    <!--family:script-->
+    <script type="module" src="page.js"></script>
+    <script type="module" src="embed-panel.js"></script>
+  </body>
+</html>

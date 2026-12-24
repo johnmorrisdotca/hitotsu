@@ -1,9 +1,9 @@
 // The documents that are made from the source, or that quote it, checked against it.
 // Plain JavaScript, so that reading files needs no Node types. `pnpm docs:make` rewrites what is made.
-import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
 
+import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 import { describe, expect, it } from "vitest";
 import { headings, sectionText } from "../scripts/readme-lint.mjs";
 import * as sounds from "./card-sounds.ts";
@@ -361,19 +361,10 @@ describe("package.json", () => {
 });
 
 describe("the family's look", () => {
-  const css = readFileSync("demo/family.css", "utf8");
-
-  it("demo/family.css is the family's file, byte for byte: never edit it here", () => {
-    const [first, ...rest] = css.split("\n");
-    const hash = createHash("sha256").update(rest.join("\n")).digest("hex");
-    expect(first).toBe(`/* sha256 of every line after this one: ${hash} */`);
-    expect(hash).toBe("c1e392564a7fd94d0bb5cfaefb6d4fedfd147fc3e27f3a7afd8d8dac8c94a227");
-  });
-
-  it("scripts/family-template.mjs is the family's file too", () => {
-    expect(createHash("sha256").update(readFileSync("scripts/family-template.mjs")).digest("hex")).toBe(
-      "fcc192026cf284303344e108b20e6181126607c670a881a6b3bf8479da26ab03",
-    );
+  it("has no copy of the family's stylesheet or template: both come from Kazoku UI", () => {
+    expect(existsSync("demo/family.css")).toBe(false);
+    expect(existsSync("scripts/family-template.mjs")).toBe(false);
+    expect(readFileSync(familyCssPath(), "utf8")).toContain(".fam-felt");
   });
 
   it("the site script uses the family's header and footer", () => {
