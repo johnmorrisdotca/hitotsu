@@ -369,16 +369,10 @@ describe("the family's look", () => {
 
   it("the site script uses the family's header and footer", () => {
     const site = readFileSync("scripts/site.mjs", "utf8");
-    for (const part of [
-      "familyHead(",
-      "familyHeader(",
-      "familyUnreviewed(",
-      "familyFooter(",
-      "FAMILY_SCRIPT",
-      'href="family.css"',
-      'href="hitotsu.css"',
-    ])
+    for (const part of ["familyHead(", "familyHeader(", "familyUnreviewed(", "familyFooter(", "FAMILY_SCRIPT"])
       expect(site).toContain(part);
-    expect(site.indexOf('href="family.css"')).toBeLessThan(site.indexOf('href="hitotsu.css"'));
+    const page = readFileSync("demo/index.html", "utf8");
+    expect(page).toContain('href="family.css"');
+    expect(page.indexOf('href="family.css"')).toBeLessThan(page.indexOf('href="hitotsu.css"'));
   });
 });

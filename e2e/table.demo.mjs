@@ -8,7 +8,7 @@ import { expect, test } from "@playwright/test";
 
 import { runCli } from "../dist/cli.js";
 import { hitotsuWords } from "../dist/index.js";
-import { inMenu, speak } from "./header.mjs";
+import { inMenu, pageLink, speak } from "./header.mjs";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const TYPES = {
@@ -51,15 +51,15 @@ async function tap(page, selector) {
   else await target.click();
 }
 
-/** The page fits the screen, and everything to press is big enough: 44 pixels for a finger. */
+/** The page fits the screen, and everything to press is big enough: 44 pixels for a finger. The footer's list is closer on a desk. */
 async function sound(page, errors) {
-  const least = test.info().project.use.hasTouch === true ? 43.5 : 29.5;
+  const least = test.info().project.use.hasTouch === true ? 43.5 : 23.5;
   const found = await page.evaluate((least) => {
     const seen = (el) => {
       const box = el.getBoundingClientRect();
       return box.width > 0 && box.height > 0 && getComputedStyle(el).visibility !== "hidden";
     };
-    const small = [...document.querySelectorAll("button:not(:disabled), input, select, nav a, footer .family a")]
+    const small = [...document.querySelectorAll("button:not(:disabled), input, select, nav a, footer .fam-kinds a")]
       .filter(seen)
       .map((el) => ({
         what: el.id || el.className || el.textContent.trim().slice(0, 20),
@@ -78,14 +78,14 @@ async function sound(page, errors) {
 const OWN = ":is(#table, #t)";
 const seats = (page) => page.locator(`${OWN} .ht-seat`);
 
-test("opens on a table of four, in the family's look, with the deck below", async ({ page }) => {
+test("opens on a table of four, in the family's look, with the deck on its own tab", async ({ page }) => {
   const errors = await open(page);
-  await expect(page.locator("h1")).toHaveText("Hitotsu一つ");
+  await expect(page.locator("h1")).toHaveText(/^Hitotsu\s*一つ$/);
   await expect(seats(page)).toHaveCount(4);
   await expect(seats(page).first()).toContainText("You");
   await expect(page.locator(`${OWN} .ht-hand button`)).toHaveCount(7);
   await expect(page.locator('[data-testid="deck"] > svg')).toHaveCount(55);
-  await expect(page.locator("footer .family a[aria-current='page']")).toHaveText("Hitotsu");
+  await expect(page.locator("footer .fam-kinds a[aria-current='page']")).toHaveText("Hitotsu");
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toMatch(
     /^rgb\((244, 239, 228|20, 22, 20)\)$/,
   );
@@ -188,7 +188,7 @@ test("the existing API address keeps export anchors and links to the documentati
   await expect(page.locator("#main-startHitotsu h3 a")).toHaveAttribute("href", "docs/api/main/startHitotsu.html");
   await expect(page.locator(".docs-crumbs a")).toHaveAttribute("href", "docs/index.html");
   await page.locator(".docs-crumbs a").click();
-  await page.getByRole("link", { name: "Demo", exact: true }).click();
+  await (await pageLink(page, page.getByRole("link", { name: "Demo", exact: true }))).click();
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   await sound(page, errors);
 });
@@ -327,11 +327,10 @@ for (const [lang, pitch, rules] of [
     await expect(page.locator('[data-testid="rules-note"]')).toContainText(rules);
   });
 
-test("on a desk the whole hand is on the screen, and the panel comes before the cards", async ({ page }) => {
+test("on a desk the whole hand is on the screen", async ({ page }) => {
+  test.skip(test.info().project.use.hasTouch === true, "a finger's buttons are taller, and a phone is not this wide");
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page, "?lang=en&seed=42");
   for (const card of await page.locator(`${OWN} .ht-hand button`).all())
     await expect(card).toBeInViewport({ ratio: 1 });
-  const top = (selector) => page.locator(selector).evaluate((el) => el.getBoundingClientRect().top);
-  expect(await top("#embed-panel")).toBeLessThan(await top("#deck"));
 });

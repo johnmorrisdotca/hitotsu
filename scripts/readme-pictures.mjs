@@ -126,8 +126,8 @@ await takePictures({
     {
       subject: "deck",
       views: ["desk"],
-      url: address("rules=classic&computers=3"),
-      ready: READY,
+      url: `${address("rules=classic&computers=3")}#deck`,
+      ready: 'html[data-ready="true"] #deck-cards svg',
       target: '[data-testid="deck"]',
     },
     // The set-up: classic or party rules, how many computers, and sound.

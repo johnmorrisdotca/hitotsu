@@ -9,6 +9,8 @@ const site = fileURLToPath(new URL("../site/", import.meta.url));
 const views = [
   { name: "table", url: "/?lang=en&seed=42", ready: 'html[data-ready="true"]', screenshot: true },
   { name: "colour chooser", url: "/?lang=en&seed=42", ready: 'html[data-ready="true"]', chooseColour: true },
+  { name: "the deck", url: "/?lang=en&seed=42#deck", ready: "#deck-cards" },
+  { name: "the embed panel", url: "/?lang=en&seed=42#embed", ready: "#embed-panel .ht-root" },
   { name: "builder", url: "/builder.html?lang=en&seed=42", ready: "#bld-stage .ht-root", screenshot: true },
   { name: "embed", url: "/embed/?lang=en&seed=42&computers=3", ready: "hitotsu-table .ht-root", screenshot: true },
   { name: "API reference", url: "/api.html?lang=en", ready: "h1" },

@@ -21,10 +21,21 @@ async function open(page, baseURL, address) {
   return errors;
 }
 
-test("the page says what it is, has a way home and credits its sources", async ({ page, baseURL }) => {
-  const errors = await open(page, baseURL, "/?lang=en");
-  await expect(page.locator("kazoku-page-header")).toContainText("Colour-card game");
-  await expect(page.locator("kazoku-page-credits")).toContainText("Hitotsu draws its own deck");
+test("How to play explains the game in both languages, and the footer credits the drawings", async ({
+  page,
+  baseURL,
+}) => {
+  const facts = page.locator("#how .fam-facts dd");
+  const errors = await open(page, baseURL, "/?lang=en#how");
+  await expect(facts).toHaveText(Array(8).fill(/[a-z]/));
+  await expect(page.locator("footer")).toContainText("Hitotsu draws its own deck");
+  await page.goto(`${baseURL}/?lang=ja#how`);
+  await page.reload();
+  await expect(facts).toHaveText(Array(8).fill(/[ぁ-ん]/));
+  await page.locator('[data-family-tabs] [role="tab"][href="#deck"]').click();
+  await expect(page.locator("#deck-cards > svg").first()).toBeVisible();
+  await page.locator('[data-family-tabs] [role="tab"][href="#play"]').click();
+  await expect(page.locator("#table .ht-hand")).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -56,7 +67,7 @@ test("the credit line shows without scrolling in the frame the iframe code asks 
 });
 
 test("Put it in your page: the choices reach the code, the picture and the embed page", async ({ page, baseURL }) => {
-  const errors = await open(page, baseURL, "/?lang=en");
+  const errors = await open(page, baseURL, "/?lang=en#embed");
   const panel = page.getByTestId("embed-panel");
   await panel.scrollIntoViewIfNeeded();
   const code = panel.locator('[part="code"]');

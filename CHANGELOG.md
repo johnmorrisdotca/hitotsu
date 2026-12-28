@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.7.3] - 2026-12-28
+
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
+
 ## [1.7.2] - 2026-12-24
 
 ### Added
@@ -241,7 +245,8 @@ Nothing that was exported has been changed or removed.
   `@johnmorrisdotca/hitotsu/react`.
 - A static demo, published to GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.7.2...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.7.3...HEAD
+[1.7.3]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.7.2...v1.7.3
 [1.7.2]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.7.1...v1.7.2
 [1.7.1]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/johnmorrisdotca/hitotsu/compare/v1.6.1...v1.7.0

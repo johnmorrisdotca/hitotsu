@@ -23,9 +23,6 @@ const WORDS = {
     nameLink: "About the name",
     pageDocs: "Docs",
     pageApi: "API",
-    pageBack: "The table",
-    pageApiIntro:
-      "Every export of every entry point, with its signature and its doc comment. Made from the source when the site is built, so it cannot fall behind the code.",
     pageSetup: "Set up the table",
     pageRules: "Rules",
     pageClassic: "Classic",
@@ -34,6 +31,26 @@ const WORDS = {
     pageDeal: "Deal again",
     noteClassic: "Classic: seven cards, one hand. Match the colour or the number; draw cards may not be stacked.",
     noteParty: "Party: five cards, draw cards stacking on any draw card, jumping in, and sevens and zeros.",
+    howAim: "Aim",
+    howAimText: "Be the first with no cards left.",
+    howTurn: "Your turn",
+    howTurnText: "Play a card that matches the card in play by colour, number or sign. A wild goes on anything.",
+    howDraw: "Nothing to play",
+    howDrawText: "Take one card from the pile. If it can be played, you may play it at once.",
+    howAction: "Action cards",
+    howActionText:
+      "Skip passes over the next player. Reverse turns the direction of play. Draw Two makes the next player take two cards and miss a turn.",
+    howWild: "Wilds",
+    howWildText:
+      "A Wild lets you choose the colour. A Wild Draw Four also makes the next player take four cards, or challenge it.",
+    howCall: "Calling Hitotsu!",
+    howCallText: "Call when you play down to one card. If you forget and are caught, you take two cards.",
+    howParty: "Party rules",
+    howPartyText:
+      "Draw cards may be stacked, the same card may be played out of turn, a 7 swaps two hands, and a 0 passes every hand on.",
+    howEnd: "The end",
+    howEndText:
+      "The hand ends when a player has no cards. Over several hands, the winner scores the cards the others still hold.",
     pageDeck: "The deck",
     pageDeckNote:
       "108 cards in four colours. Each colour also has an element in its corners (火 土 木 水), so no card is told by colour alone.",
@@ -69,9 +86,6 @@ const WORDS = {
     nameLink: "名前について",
     pageDocs: "ドキュメント",
     pageApi: "API",
-    pageBack: "テーブル",
-    pageApiIntro:
-      "すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。サイトをビルドするときにソースから作るので、コードとずれません。",
     pageSetup: "テーブルの設定",
     pageRules: "ルール",
     pageClassic: "クラシック",
@@ -80,6 +94,25 @@ const WORDS = {
     pageDeal: "配り直す",
     noteClassic: "クラシック: 7枚で1回勝負。色か数字をそろえて出します。ドローカードは重ねられません。",
     noteParty: "パーティー: 5枚。どのドローカードも重ねて出せます。割り込みと、7と0の特別ルールもあります。",
+    howAim: "目的",
+    howAimText: "いちばん先に手札をなくした人の勝ちです。",
+    howTurn: "自分の番",
+    howTurnText: "場のカードと、色・数字・記号のどれかが同じカードを出します。ワイルドはいつでも出せます。",
+    howDraw: "出せないとき",
+    howDrawText: "山札から1枚引きます。引いたカードが出せるときは、すぐに出せます。",
+    howAction: "記号のカード",
+    howActionText:
+      "スキップは次の人を飛ばし、リバースは回る向きを逆にします。ドローツーは、次の人が2枚引いて1回休みになります。",
+    howWild: "ワイルド",
+    howWildText: "ワイルドは、次の色を選べます。ワイルドドローフォーは、さらに次の人が4枚引くか、挑戦します。",
+    howCall: "「ヒトツ！」",
+    howCallText: "手札が残り1枚になるときに言います。言い忘れて見つかると、2枚引きます。",
+    howParty: "パーティーのルール",
+    howPartyText:
+      "ドローカードを重ねられます。同じカードなら自分の番でなくても出せます。7を出すと手札を交換し、0を出すと全員の手札を順に回します。",
+    howEnd: "終わり",
+    howEndText:
+      "だれかの手札がなくなると、その回は終わりです。何回か続けるときは、ほかの人に残ったカードが勝った人の点になります。",
     pageDeck: "カード",
     pageDeckNote: "4色108枚。四隅には色ごとの五行の漢字（火 土 木 水）もあるので、色だけで見分ける必要はありません。",
     foot: "MITライセンスのオープンソースです。ここでは何も保存せず、どこにも送りません。",
@@ -172,9 +205,8 @@ function mount() {
 }
 
 function note() {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
+    link.setAttribute("href", language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
   $("rules-note").textContent = language.word(mode === "party" ? "noteParty" : "noteClassic");
 }
 
@@ -250,7 +282,7 @@ function using() {
 $("copy-cli").addEventListener("click", () => copy($("copy-cli"), $("using-cli").textContent, "pageCopy"));
 
 const shown = HITOTSU_DECK.filter((card) => card.endsWith("0"));
-$("deck").innerHTML = [...shown, null].map((card) => hitotsuCardSvg(card, { width: 100 })).join("");
+$("deck-cards").innerHTML = [...shown, null].map((card) => hitotsuCardSvg(card, { width: 100 })).join("");
 
 press("rules", "mode", mode);
 press("counts", "count", computers);
