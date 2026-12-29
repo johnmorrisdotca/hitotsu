@@ -153,7 +153,9 @@ async function playFirst(page, mode, face) {
     await tap(page, hand.getByRole("button", { name: hitotsuWords(move.play), exact: true }).first());
     const next = playHitotsu(game, move);
     await expect(hand.locator("button")).toHaveCount(next.hands[0].length);
-    const labels = await hand.locator("button").evaluateAll((buttons) => buttons.map((b) => b.getAttribute("aria-label")));
+    const labels = await hand
+      .locator("button")
+      .evaluateAll((buttons) => buttons.map((b) => b.getAttribute("aria-label")));
     expect(labels).toEqual(next.hands[0].map((card) => hitotsuWords(card)));
     return errors;
   }
@@ -163,7 +165,7 @@ async function playFirst(page, mode, face) {
 test("Ruthless clears a colour and replaces the party stacking rule", async ({ page }) => {
   const errors = await playFirst(page, "ruthless", "K");
   await expect(page.locator("#table .ht-pile [role=img]")).toHaveAttribute("aria-label", /discard all/);
-  await expect(page.locator("#deck-cards > svg")).toHaveCount(58);
+  await expect(page.locator("#deck-cards > svg")).toHaveCount(70);
   await tap(page, '#rules [data-mode="party"]');
   await expect(page.locator('#rules-note [data-rule="ruleStack"]')).toHaveAttribute("aria-disabled", "true");
   await expect(page.locator("#table .ht-hand button")).toHaveCount(5);

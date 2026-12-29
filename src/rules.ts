@@ -17,7 +17,6 @@ import {
   isNumber,
   isWild,
   REVERSE,
-  reshuffledHitotsu,
   SKIP,
   shuffledHitotsu,
   sortHitotsu,
@@ -148,6 +147,12 @@ function stacks(game: HitotsuGame, card: HitotsuCard): boolean {
   );
 }
 
+function mayPlay(game: HitotsuGame, hand: readonly HitotsuCard[], card: HitotsuCard): boolean {
+  if (!mayGoOut(game, hand, card)) return false;
+  if (game.pending > 0 && game.options.mode !== "flip") return stacks(game, card);
+  return (game.pending > 0 ? stacks(game, card) : hitotsuMatches(game, card)) && wildAllowed(game, hand, card);
+}
+
 /** The cards the player to move may play now: on a draw, what stacks; after drawing, the card drawn if it goes.
  *
  * @param game - The current native game; it is left unchanged.
@@ -164,11 +169,8 @@ export function hitotsuPlayable(game: HitotsuGame): HitotsuCard[] {
   if (game.phase === "over" || game.toPlay === null) return [];
   const hand = handOf(game, game.toPlay);
   if (game.pendingFace === "C") return [];
-  if (game.pending > 0) return hand.filter((card) => stacks(game, card) && mayGoOut(game, hand, card));
-  const from = game.drawn !== null ? [game.drawn] : hand;
-  return from.filter(
-    (card) => hitotsuMatches(game, card) && wildAllowed(game, hand, card) && mayGoOut(game, hand, card),
-  );
+  const from = game.pending > 0 || game.drawn === null ? hand : [game.drawn];
+  return from.filter((card) => mayPlay(game, hand, card));
 }
 
 /** Whether playing this card from this hand swaps or turns hands (sevens and zeros), so the call is not asked. */
@@ -364,8 +366,8 @@ export function startHitotsu(
 }
 
 /** The hand is over: the winners score everything the others hold, and either the game is over or the next hand is dealt. */
-function endHand(game: HitotsuGame, winners: number[], blocked: boolean): HitotsuGame {
-  const points = game.hands.reduce(
+function endHand(game: HitotsuGame, winners: number[], blocked: boolean, scoringHands = game.hands): HitotsuGame {
+  const points = scoringHands.reduce(
     (sum, hand, seat) =>
       winners.includes(seat) ? sum : sum + hand.reduce((held, card) => held + hitotsuPoints(card), 0),
     0,
@@ -502,7 +504,7 @@ function drawTurn(game: HitotsuGame, seat: number): HitotsuGame | null {
     state = got.game;
     count += 1;
     if (game.options.mode === "ruthless" && state.hands[seat]!.length >= 25) break;
-    if (hitotsuMatches(state, got.card) && wildAllowed(state, handOf(state, seat), got.card)) drawn = got.card;
+    if (mayPlay(state, handOf(state, seat), got.card)) drawn = got.card;
   } while (fired > 0 ? count < fired : toMatch && drawn === null);
   if (count === 0) return null;
   if (fired > 0) drawn = null;
@@ -540,7 +542,7 @@ function knockOut(game: HitotsuGame): HitotsuGame {
     news: [...game.news, ...out.map((seat) => ({ kind: "eliminated" as const, seat }))],
   };
   const remaining = game.players.flatMap((_, seat) => (eliminated.includes(seat) ? [] : [seat]));
-  if (remaining.length === 1) return endHand(state, remaining, false);
+  if (remaining.length === 1) return endHand(state, remaining, false, game.hands);
   if (state.toPlay !== null && out.includes(state.toPlay))
     return { ...state, drawn: null, toPlay: along(state, state.toPlay, 1) };
   return state;

@@ -105,10 +105,11 @@ export function callMatters(game: HitotsuGame, seat: number): boolean {
  * ```
  */
 export function waysFor(game: HitotsuGame, seat: number, card: HitotsuCard, call: boolean): HitotsuCardMove[] {
-  const matters = callMatters(game, seat);
-  return movesFor(game, seat)
-    .filter((move): move is HitotsuCardMove => ("play" in move || "jump" in move) && cardOfMove(move) === card)
-    .filter((move) => (move.call === true) === call || !matters);
+  const ways = movesFor(game, seat).filter(
+    (move): move is HitotsuCardMove => ("play" in move || "jump" in move) && cardOfMove(move) === card,
+  );
+  if (!ways.some((move) => move.call === true)) return ways;
+  return ways.filter((move) => (move.call === true) === call);
 }
 
 /** What a card tapped twice plays: its one way, or null where there is a colour or a seat to choose.

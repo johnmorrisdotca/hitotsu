@@ -42,6 +42,7 @@ const WORDS = {
     noteSeven: "Seven cards.",
     ruleStack: "Any draw on any",
     stackNote: "Stack any draw on any.",
+    stackFlip: "Stack draws with a fixed count. Wild Draw Colour cannot start or join a stack.",
     swapNote: "A 7 swaps hands.",
     ruleSeven: "Sevens and zeros",
     ruleZero: "Zeros",
@@ -128,6 +129,7 @@ const WORDS = {
     noteSeven: "7枚。",
     ruleStack: "どのドローも重ねられる",
     stackNote: "どのドローも重ねられます。",
+    stackFlip: "引く枚数が決まっているドローは重ねられます。ワイルド色引きは重ねられず、その上にも重ねられません。",
     swapNote: "7で手札を交換します。",
     ruleSeven: "7と0の特別ルール",
     ruleZero: "0の特別ルール",
@@ -278,7 +280,8 @@ function note() {
       ruthless: party ? ["ruleStack", "ruleSeven", "ruleFour"] : ["ruleDraw", "ruleFour"],
       flip: party ? ["ruleZero", "ruleFour"] : ["ruleFour"],
     };
-    if (party && (deck === "all-wild" || deck === "flip")) rules.append(" ", language.word("stackNote"));
+    if (party && deck === "all-wild") rules.append(" ", language.word("stackNote"));
+    if (party && deck === "flip") rules.append(" ", language.word("stackFlip"));
     if (party && deck === "flip") rules.append(" ", language.word("swapNote"));
     for (const key of moot[deck]) {
       const label = document.createElement("span");

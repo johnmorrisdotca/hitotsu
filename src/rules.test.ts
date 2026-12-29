@@ -69,6 +69,13 @@ describe("hitotsu: Ruthless", () => {
     expect(playHitotsu({ ...game, hands: [["R10"], ["Y20"]] }, { draw: true })).toBeNull();
   });
 
+  it("draws past Discard All when it would leave no card for a number finish", () => {
+    const game = at([["R10"], ["Y20"]], ["GK0"], ["RK0", "G20"], {}, { ...rules, finishOnNumber: true });
+    const drew = play(game, { draw: true });
+    expect(drew.drawn).toBe("G20");
+    expect(hitotsuMoves(drew)).toEqual([{ play: "G20" }]);
+  });
+
   it("stacks only equal or larger draws, reversing before passing the total on", () => {
     const game = at(
       [["RL0", "WZ0", "G10", "Y30"], ["BD0", "WJ0", "Y20"], ["WU0", "G40"]],
@@ -132,6 +139,10 @@ describe("hitotsu: Ruthless", () => {
     const end = play(last, { draw: true });
     expect(end.stock[0]).toBe("G10");
     expect(hitotsuWinners(end)).toEqual([1]);
+    const match = play({ ...last, size: 200 }, { draw: true });
+    expect(match.scores).toEqual([0, 191]);
+    expect(match.results[0]).toEqual({ winners: [1], points: 191, blocked: false });
+    expect(match.hand).toBe(1);
   });
 });
 
@@ -199,6 +210,8 @@ describe("hitotsu: Flip", () => {
       { ...HITOTSU_PARTY, ...rules },
     );
     const one = play(game, { play: "RA0l", call: true });
+    const strict = { ...one, options: { ...one.options, wildFour: "strict" as const } };
+    expect(hitotsuMoves({ ...strict, hands: [["G10l"], ["WN0l", "R10l"], ["Y30l"]] })).toEqual([{ take: true }]);
     const three = play(one, { play: "WN0l", colour: "B", call: true });
     expect(three.pending).toBe(3);
     expect(three.challenge).toBeNull();
@@ -207,6 +220,13 @@ describe("hitotsu: Flip", () => {
     expect(taken.turnovers).toBe(1);
     expect(taken.discard).toEqual(["WN0l"]);
     expect(taken.stock).toHaveLength(2);
+  });
+
+  it("keeps Wild Draw Colour out of a stack in either direction", () => {
+    const game = at([["WC0d", "O10d"], ["PH0d", "V20d"]], ["PH1d"], [], {}, { ...HITOTSU_PARTY, ...rules });
+    expect(hitotsuMoves({ ...game, pending: 5, pendingFace: "H" })).toEqual([{ take: true }]);
+    const next = play(game, { play: "WC0d", colour: "P", call: true });
+    expect(hitotsuMoves(next)).toEqual([{ take: true }, { challenge: true }]);
   });
 
   it("only calls dark colours, draws through the first match and adds two on a failed challenge", () => {

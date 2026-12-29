@@ -456,10 +456,11 @@ colour. At 25 cards you are out. The last player left wins the hand.
 both piles. The dark colours are pink, orange, teal and violet. The light
 side has Draw One and Wild Draw Two. The dark side has Draw Five, Skip
 Everyone and Wild Draw Colour. The `wildFour` option governs both wild draws.
-A failed challenge adds two cards. A Flip card ends in `l` or `d`.
+A failed challenge adds two cards. Only draws with a fixed count can stack.
+Wild Draw Colour cannot start or join a stack. A Flip card ends in `l` or `d`.
 Use `hitotsuOtherSide(card)` to get its other face.
 
-**フリップ** は両面のカード112枚です。フリップで全員の手札を裏返し、両方の山をひっくり返します。暗い面の色はピンク、オレンジ、青緑、紫です。明るい面にはドロー1とワイルドドロー2、暗い面にはドロー5、全員スキップ、ワイルド色引きがあります。どちらのワイルドドローも `wildFour` の設定に従います。挑戦に失敗すると2枚余分に引きます。カード名の末尾は `l` または `d` です。反対の面は `hitotsuOtherSide(card)` で調べられます。
+**フリップ** は両面のカード112枚です。フリップで全員の手札を裏返し、両方の山をひっくり返します。暗い面の色はピンク、オレンジ、青緑、紫です。明るい面にはドロー1とワイルドドロー2、暗い面にはドロー5、全員スキップ、ワイルド色引きがあります。どちらのワイルドドローも `wildFour` の設定に従います。挑戦に失敗すると2枚余分に引きます。引く枚数が決まっているドローは重ねられます。ワイルド色引きは重ねられず、その上にも重ねられません。カード名の末尾は `l` または `d` です。反対の面は `hitotsuOtherSide(card)` で調べられます。
 
 The length is separate: `startHitotsu(size, …)` with 200 or 500 points, or 1
 for a single hand. A card left in a hand scores its number, an action card 20

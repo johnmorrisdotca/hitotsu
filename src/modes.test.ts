@@ -79,6 +79,8 @@ describe("Ruthless and Flip", () => {
     expect(new Set([...HITOTSU_FLIP_DECK, ...dark]).size).toBe(224);
     expect(dark.every((card) => card.endsWith("d") && isHitotsuCard(card))).toBe(true);
     expect(dark.map(hitotsuOtherSide)).toEqual(HITOTSU_FLIP_DECK);
+    expect(hitotsuOtherSide("R10l")).toBe("O31d");
+    expect(hitotsuOtherSide("O31d")).toBe("R10l");
     expect(hitotsuOtherSide("R50")).toBeNull();
     const game = startHitotsu(1, ["Aki", "Ben"], 42, { ...HITOTSU_CLASSIC, mode: "flip" })!;
     expect([...game.hands.flat(), ...game.stock, ...game.discard].sort()).toEqual([...HITOTSU_FLIP_DECK].sort());

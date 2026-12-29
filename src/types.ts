@@ -65,6 +65,9 @@ export type HitotsuOptions = {
    * Stacking a draw card on a draw card, so the next player takes the total:
    * never (the published rule), a Draw Two on a Draw Two and a Wild Draw Four
    * on a Wild Draw Four, or any draw card on any (progressive draw).
+   * In Flip, only draws with a fixed count can stack. Wild Draw Colour
+   * cannot start or join a stack. Strict wild draws still require a hand
+   * with no card of the colour to follow.
    */
   stacking: "off" | "same" | "any";
   /** Jump-in: a card identical to the one on top may be played out of turn, and play goes on from whoever played it. */
