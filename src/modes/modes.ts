@@ -10,6 +10,9 @@ import type { HitotsuColour, HitotsuMode } from "../types.ts";
  * - `launcher`: no draw pile to count. When a player must draw, a launcher fires a random number of cards at them (1 to
  *   4 when they cannot play, 2 to 6 for a Draw Two, 4 to 10 for a Wild Draw Four), and nobody can stack a draw card.
  *
+ * - `ruthless`: stack draws of at least the same size. A hand of 25 cards puts its player out.
+ * - `flip`: both sides of each card are in play. A Flip turns every hand and both piles over.
+ *
  * Each is chosen at the set-up as the table's `mode`, and `classic` is the game as it always was.
  */
 
@@ -21,7 +24,7 @@ import type { HitotsuColour, HitotsuMode } from "../types.ts";
  * console.log(HITOTSU_MODES);
  * ```
  */
-export const HITOTSU_MODES: readonly HitotsuMode[] = ["classic", "all-wild", "launcher"];
+export const HITOTSU_MODES: readonly HitotsuMode[] = ["classic", "all-wild", "launcher", "ruthless", "flip"];
 
 /** The colour an all-wild hand opens on, from the seed: there is no coloured card to start it.
  *

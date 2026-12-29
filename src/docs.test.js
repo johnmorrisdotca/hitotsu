@@ -239,6 +239,8 @@ for (const [code, name, table] of [
       facing: ["{who}", "{count}"],
       drew: ["{who}"],
       challengeOpen: ["{who}", "{by}"],
+      mustPlay: ["{who}"],
+      challengeDraw: ["{who}", "{by}"],
       cards: ["{count}"],
       points: ["{count}"],
       take: ["{count}"],
@@ -247,6 +249,7 @@ for (const [code, name, table] of [
       stock: ["{count}"],
     };
     const NEWS = {
+      eliminated: ["{who}"],
       caught: ["{who}"],
       took: ["{who}", "{count}"],
       swap: ["{who}", "{other}"],
@@ -325,7 +328,8 @@ for (const [code, name, table] of [
       const places = (text) => [...new Set([...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]))].sort();
       for (const key of Object.keys(en)) {
         expect(ja[key].trim(), key).not.toBe("");
-        if (!(code === "fr" && ["points", "colour.R"].includes(key))) expect(ja[key], key).not.toBe(en[key]);
+        if (!(code === "fr" && ["points", "colour.R", "colour.O", "colour.V"].includes(key)))
+          expect(ja[key], key).not.toBe(en[key]);
         expect(places(ja[key]), key).toEqual(places(en[key]));
       }
       for (const key of Object.keys(CLI_STRINGS.en)) {

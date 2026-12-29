@@ -1,7 +1,8 @@
-import { HITOTSU_COLOURS } from "./constants.ts";
+import { HITOTSU_COLOURS, HITOTSU_DARK_COLOURS } from "./constants.ts";
 import { isHitotsuCard } from "./deck.ts";
+import { HITOTSU_MODES } from "./modes/modes.ts";
 import { playHitotsu, startHitotsu } from "./rules.ts";
-import type { HitotsuColour, HitotsuGame, HitotsuMove, HitotsuOptions } from "./types.ts";
+import type { HitotsuColour, HitotsuGame, HitotsuMode, HitotsuMove, HitotsuOptions } from "./types.ts";
 
 /**
  * A GAME OF HITOTSU AS TEXT, and back: its table (the size, the names, which
@@ -15,8 +16,10 @@ import type { HitotsuColour, HitotsuGame, HitotsuMove, HitotsuOptions } from "./
 const KEPT_VERSION = 1;
 const KEPT_NAME = "hitotsu";
 
-const isColour = (value: unknown) =>
-  typeof value === "string" && (HITOTSU_COLOURS as readonly string[]).includes(value);
+const isColour = (card: string, value: unknown) => {
+  const palette = card.endsWith("d") ? HITOTSU_DARK_COLOURS : HITOTSU_COLOURS;
+  return typeof value === "string" && palette.includes(value as HitotsuColour);
+};
 const isSeat = (value: unknown) => Number.isInteger(value) && (value as number) >= 0 && (value as number) < 8;
 
 /** House rules as something sent them, checked for shape, or null.
@@ -49,8 +52,8 @@ export function readHitotsuOptions(value: unknown): HitotsuOptions | null {
   // A game or table kept before this house rule existed has no such field: it was played without it.
   if (typeof finishOnNumber !== "boolean") return null;
   // A table kept before the modes existed plays the classic deck.
-  if (mode !== "classic" && mode !== "all-wild" && mode !== "launcher") return null;
-  return { stacking, jumpIn, sevenZero, drawToMatch, wildFour, deal, finishOnNumber, mode };
+  if (!HITOTSU_MODES.includes(mode as HitotsuMode)) return null;
+  return { stacking, jumpIn, sevenZero, drawToMatch, wildFour, deal, finishOnNumber, mode: mode as HitotsuMode };
 }
 
 /** A move as something sent it, checked for its shape only: whether it may be made is the rules'.
@@ -67,8 +70,8 @@ export function readHitotsuOptions(value: unknown): HitotsuOptions | null {
 export function readHitotsuMove(value: unknown): HitotsuMove | null {
   if (typeof value !== "object" || value === null) return null;
   const move = value as Record<string, unknown>;
-  const extras = (from: Record<string, unknown>) => {
-    if (from.colour !== undefined && !isColour(from.colour)) return null;
+  const extras = (from: Record<string, unknown>, card: string) => {
+    if (from.colour !== undefined && !isColour(card, from.colour)) return null;
     if (from.swap !== undefined && !isSeat(from.swap)) return null;
     if (from.call !== undefined && typeof from.call !== "boolean") return null;
     return {
@@ -78,11 +81,11 @@ export function readHitotsuMove(value: unknown): HitotsuMove | null {
     };
   };
   if (isHitotsuCard(move.play)) {
-    const more = extras(move);
+    const more = extras(move, move.play);
     return more === null ? null : { play: move.play, ...more };
   }
   if (isHitotsuCard(move.jump) && isSeat(move.seat)) {
-    const more = extras(move);
+    const more = extras(move, move.jump);
     return more === null ? null : { jump: move.jump, seat: move.seat as number, ...more };
   }
   if (move.draw === true) return { draw: true };

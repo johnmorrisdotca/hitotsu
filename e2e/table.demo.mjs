@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
 
 import { runCli } from "../dist/cli.js";
-import { hitotsuWords } from "../dist/index.js";
+import { faceOf, HITOTSU_CLASSIC, hitotsuMoves, hitotsuWords, playHitotsu, startHitotsu } from "../dist/index.js";
 import { inMenu, pageLink, speak } from "./header.mjs";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
@@ -20,7 +20,7 @@ const TYPES = {
 };
 
 /** Open the demo (or another page of it), the computers moving at once, and collect anything the page complains of. */
-async function open(page, address = "?lang=en") {
+async function open(page, address = "?lang=en", delay = 60) {
   if (!existsSync(join(site, "index.html")))
     throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:demo` does)");
   const errors = [];
@@ -35,9 +35,9 @@ async function open(page, address = "?lang=en") {
       contentType: TYPES[file.slice(file.lastIndexOf("."))] ?? "application/octet-stream",
     });
   });
-  await page.addInitScript(() => {
-    window.hitotsuDelay = 60;
-  });
+  await page.addInitScript((ms) => {
+    window.hitotsuDelay = ms;
+  }, delay);
   await page.goto(`/${address}`);
   if (!address.startsWith("api")) await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   else await expect(page.locator("h1")).toBeVisible();
@@ -138,6 +138,46 @@ test("the rules and the number of computers are chosen with a press, and deal a 
   await expect(page.locator(`${OWN} .ht-hand button`)).toHaveCount(7);
   await tap(page, '[data-testid="deal"]');
   await expect(seats(page)).toHaveCount(2);
+  await sound(page, errors);
+});
+
+async function playFirst(page, mode, face) {
+  for (let seed = 1; seed <= 200; seed += 1) {
+    const game = startHitotsu(1, ["You", "A", "B", "C"], seed, { ...HITOTSU_CLASSIC, mode });
+    const move = hitotsuMoves(game).find((one) => "play" in one && faceOf(one.play) === face && !one.call);
+    if (!move || hitotsuMoves(game).some((one) => "play" in one && one.play === move.play && one.call)) continue;
+    const errors = await open(page, `?lang=en&mode=${mode}&seed=${seed}`, 60_000);
+    await expect(page.locator(`#cards [data-value="${mode}"]`)).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#using-cli")).toContainText(`--mode ${mode}`);
+    const hand = page.locator("#table .ht-hand");
+    await tap(page, hand.getByRole("button", { name: hitotsuWords(move.play), exact: true }).first());
+    const next = playHitotsu(game, move);
+    await expect(hand.locator("button")).toHaveCount(next.hands[0].length);
+    const labels = await hand.locator("button").evaluateAll((buttons) => buttons.map((b) => b.getAttribute("aria-label")));
+    expect(labels).toEqual(next.hands[0].map((card) => hitotsuWords(card)));
+    return errors;
+  }
+  throw new Error(`No opening ${face} in ${mode}`);
+}
+
+test("Ruthless clears a colour and replaces the party stacking rule", async ({ page }) => {
+  const errors = await playFirst(page, "ruthless", "K");
+  await expect(page.locator("#table .ht-pile [role=img]")).toHaveAttribute("aria-label", /discard all/);
+  await expect(page.locator("#deck-cards > svg")).toHaveCount(58);
+  await tap(page, '#rules [data-mode="party"]');
+  await expect(page.locator('#rules-note [data-rule="ruleStack"]')).toHaveAttribute("aria-disabled", "true");
+  await expect(page.locator("#table .ht-hand button")).toHaveCount(5);
+  await sound(page, errors);
+});
+
+test("Flip turns the hand over and shows both sides in the deck", async ({ page }) => {
+  const errors = await playFirst(page, "flip", "X");
+  await expect(page.locator("#table .ht-news")).toContainText("Every card turns over.");
+  await expect(page.locator("#deck-cards > svg")).toHaveCount(108);
+  await expect(page.locator('#rules-note [data-rule="ruleFour"]')).toHaveAttribute("aria-disabled", "true");
+  await tap(page, '#cards [data-value="classic"]');
+  await expect(page.locator("#deck-cards > svg")).toHaveCount(55);
+  await expect(page.locator("#rules-note [aria-disabled]")).toHaveCount(0);
   await sound(page, errors);
 });
 

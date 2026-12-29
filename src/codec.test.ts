@@ -32,4 +32,7 @@ it("reads a jump's recognised fields and rejects invalid choices from the wire",
   });
   expect(readHitotsuMove({ jump: "R70", seat: 1, swap: -1 })).toBeNull();
   expect(readHitotsuMove({ play: "WF2", colour: "B", call: "true" })).toBeNull();
+  expect(readHitotsuMove({ play: "WC0d", colour: "P" })).toEqual({ play: "WC0d", colour: "P" });
+  expect(readHitotsuMove({ play: "WC0d", colour: "R" })).toBeNull();
+  expect(readHitotsuMove({ play: "WN0l", colour: "P" })).toBeNull();
 });

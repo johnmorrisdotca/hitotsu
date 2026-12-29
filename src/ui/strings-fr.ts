@@ -41,12 +41,19 @@ export const HITOTSU_STRINGS_FR: Required<HitotsuStrings> = {
   again: "Rejouer",
   stock: (count) => `Pioche : ${count}`,
   inPlay: "En jeu",
-  colour: { R: "rouge", Y: "jaune", G: "vert", B: "bleu" },
+  colour: { R: "rouge", Y: "jaune", G: "vert", B: "bleu", P: "rose", O: "orange", T: "turquoise", V: "violet" },
+  mustPlay: (who) => `${who === YOU ? "Vous devez" : `${who} doit`} jouer la carte qui vient d’être piochée.`,
+  takeColour: "Piocher jusqu’à la couleur choisie",
+  challengeDraw: (who, by) =>
+    `${who === YOU ? "Vous pouvez" : `${who} peut`} contester le joker joué par ${named(by)}, ou piocher.`,
+  eliminated: "Éliminé",
   news: {
+    flipped: "Toutes les cartes sont retournées.",
+    eliminated: (who) => `${did(who, "atteint")} 25 cartes. ${who === YOU ? "Vous quittez" : `${who} quitte`} la manche.`,
     caught: (who) => `${did(who, "oublié")} de crier Hitotsu! Deux cartes de pénalité.`,
     took: (who, count) => `${did(who, "pioché")} ${count} cartes.`,
-    challenge: (who, by, guilty) =>
-      `${did(who, "contesté")} le joker +4 joué par ${named(by)} : ${guilty ? "il y avait une carte" : "il n'y avait pas de carte"} de la couleur dans ${by === YOU ? "votre" : "sa"} main.`,
+    challenge: (who, by, guilty, flip) =>
+      `${did(who, "contesté")} le joker${flip ? "" : " +4"} joué par ${named(by)} : ${guilty ? "il y avait une carte" : "il n'y avait pas de carte"} de la couleur dans ${by === YOU ? "votre" : "sa"} main.`,
     swap: (who, other) => `${did(who, "échangé")} ${who === YOU ? "votre" : "sa"} main avec ${named(other)}.`,
     rotate: "Les mains ont toutes changé de place.",
     jump: (who) => `${who === YOU ? "Vous intervenez" : `${who} intervient`}!`,

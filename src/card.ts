@@ -1,4 +1,4 @@
-import { HITOTSU_COLOURS } from "./constants.ts";
+import { HITOTSU_COLOURS, HITOTSU_DARK_COLOURS } from "./constants.ts";
 import { colourOf, faceOf, isWild } from "./deck.ts";
 import type { HitotsuCard, HitotsuColour } from "./types.ts";
 
@@ -31,6 +31,10 @@ export const HITOTSU_COLOUR_LOOK: Record<
   Y: { fill: "#dfa11b", ink: "#1f1a12", element: "土", name: "Yellow" },
   G: { fill: "#2f8a4f", ink: "#ffffff", element: "木", name: "Green" },
   B: { fill: "#2a5ea8", ink: "#ffffff", element: "水", name: "Blue" },
+  P: { fill: "#a92b69", ink: "#ffffff", element: "花", name: "Pink" },
+  O: { fill: "#b34a12", ink: "#ffffff", element: "日", name: "Orange" },
+  T: { fill: "#08716d", ink: "#ffffff", element: "海", name: "Teal" },
+  V: { fill: "#69379e", ink: "#ffffff", element: "夜", name: "Violet" },
   W: { fill: "#24201d", ink: "#ffffff", element: "五", name: "Wild" },
 };
 
@@ -42,7 +46,25 @@ export const HITOTSU_COLOUR_LOOK: Record<
  * console.log(HITOTSU_FACE_MARK);
  * ```
  */
-export const HITOTSU_FACE_MARK: Record<string, string> = { S: "⊘", R: "⇄", D: "+2", W: "", F: "+4" };
+export const HITOTSU_FACE_MARK: Record<string, string> = {
+  S: "⊘",
+  R: "⇄",
+  D: "+2",
+  W: "",
+  F: "+4",
+  A: "+1",
+  N: "+2",
+  X: "↻",
+  E: "⊘×",
+  H: "+5",
+  C: "◉",
+  L: "+4",
+  K: "▤",
+  J: "↶4",
+  U: "+6",
+  Z: "+10",
+  Q: "◎",
+};
 
 /** The card's paper, round every card and under the diamond.
  *
@@ -111,8 +133,8 @@ const middled = (middle: number, fontSize: number) => middle + fontSize * TEXT_D
 const SANS = "system-ui, sans-serif";
 
 /** The four colours in a ring's quarters: a wild's middle, and the back's. */
-function quarters(cx: number, cy: number, r: number): HitotsuShape[] {
-  return HITOTSU_COLOURS.map((colour, at) => {
+function quarters(cx: number, cy: number, r: number, colours = HITOTSU_COLOURS): HitotsuShape[] {
+  return colours.map((colour, at) => {
     const from = (at * Math.PI) / 2 - Math.PI / 2;
     const to = from + Math.PI / 2;
     const d = `M ${cx} ${cy} L ${cx + r * Math.cos(from)} ${cy + r * Math.sin(from)} A ${r} ${r} 0 0 1 ${cx + r * Math.cos(to)} ${cy + r * Math.sin(to)} Z`;
@@ -160,9 +182,10 @@ export function hitotsuCardShapes(card: HitotsuCard | null, called?: HitotsuColo
   const mark = HITOTSU_FACE_MARK[face] ?? face;
   const corner = mark === "" ? "★" : mark;
   const wild = isWild(card);
-  const middle = mark.length > 1 ? 26 : 38;
+  const dark = card.endsWith("d");
+  const middle = mark.length > 2 ? 21 : mark.length > 1 ? 26 : 38;
   return [
-    { kind: "rect", x: 0, y: 0, width: 100, height: 140, rx: 9, fill: HITOTSU_PAPER },
+    { kind: "rect", x: 0, y: 0, width: 100, height: 140, rx: 9, fill: dark ? ink : HITOTSU_PAPER },
     { kind: "rect", x: 5, y: 5, width: 90, height: 130, rx: 6, fill: look.fill },
     {
       kind: "rect",
@@ -176,7 +199,7 @@ export function hitotsuCardShapes(card: HitotsuCard | null, called?: HitotsuColo
       strokeWidth: 3,
       transform: "translate(50 70) rotate(45)",
     },
-    ...(wild ? quarters(50, 70, face === "F" ? 20 : 26) : []),
+    ...(wild ? quarters(50, 70, mark ? 20 : 26, dark ? HITOTSU_DARK_COLOURS : HITOTSU_COLOURS) : []),
     ...(mark === ""
       ? []
       : [
@@ -193,13 +216,22 @@ export function hitotsuCardShapes(card: HitotsuCard | null, called?: HitotsuColo
             fontFamily: SANS,
           } as HitotsuShape,
         ]),
-    { kind: "text", x: 15, y: 22, text: corner, fontSize: 17, fontWeight: "800", fill: look.ink, fontFamily: SANS },
+    {
+      kind: "text",
+      x: 15,
+      y: 22,
+      text: corner,
+      fontSize: corner.length > 2 ? 12 : 17,
+      fontWeight: "800",
+      fill: look.ink,
+      fontFamily: SANS,
+    },
     {
       kind: "text",
       x: 85,
       y: 130,
       text: corner,
-      fontSize: 17,
+      fontSize: corner.length > 2 ? 12 : 17,
       fontWeight: "800",
       fill: look.ink,
       fontFamily: SANS,

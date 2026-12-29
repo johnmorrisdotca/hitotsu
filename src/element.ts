@@ -306,7 +306,8 @@ export class HitotsuTableElement extends ElementBase {
           : HITOTSU_CLASSIC
         : (this.#options.rules ?? HITOTSU_CLASSIC);
       const mode = this.getAttribute("mode") ?? chosen.mode;
-      if (!HITOTSU_MODES.includes(mode as never)) throw new RangeError("Choose a mode: classic, all-wild or launcher.");
+      if (!HITOTSU_MODES.includes(mode as HitotsuMode))
+        throw new RangeError("Choose a mode: classic, all-wild, launcher, ruthless or flip.");
       const rules = { ...chosen, mode: mode as HitotsuMode };
       const sound = isOn(this.getAttribute("sound"), this.#options.sound !== undefined && this.#options.sound !== false)
         ? typeof this.#options.sound === "object"

@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Choose Ruthless or the two-sided Flip deck under The cards in the demo, in an embed or with `mode`. / デモの「カード」、埋め込み、`mode` でルースレスと両面のフリップを選べるようになりました。
+
 ## [1.7.3] - 2026-12-28
 
 - The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。

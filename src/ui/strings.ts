@@ -35,11 +35,17 @@ export type HitotsuStrings = {
   stock: (count: number) => string;
   /** The label under the card in play, matching the one under the draw pile so the two sit level. "In play" when left out. */
   inPlay?: string;
-  colour: Record<"R" | "Y" | "G" | "B", string>;
+  colour: Record<"R" | "Y" | "G" | "B", string> & Partial<Record<"P" | "O" | "T" | "V", string>>;
+  mustPlay?: (who: string) => string;
+  takeColour?: string;
+  challengeDraw?: (who: string, by: string) => string;
+  eliminated?: string;
   news: {
+    flipped?: string;
+    eliminated?: (who: string) => string;
     caught: (who: string) => string;
     took: (who: string, count: number) => string;
-    challenge: (who: string, by: string, guilty: boolean) => string;
+    challenge: (who: string, by: string, guilty: boolean, flip?: boolean) => string;
     swap: (who: string, other: string) => string;
     rotate: string;
     jump: (who: string) => string;
@@ -82,8 +88,14 @@ export const HITOTSU_STRINGS: Required<HitotsuStrings> = {
   again: "Play again",
   stock: (count) => `${count} left to draw`,
   inPlay: "In play",
-  colour: { R: "red", Y: "yellow", G: "green", B: "blue" },
+  colour: { R: "red", Y: "yellow", G: "green", B: "blue", P: "pink", O: "orange", T: "teal", V: "violet" },
+  mustPlay: (who) => `${who} must play the card just drawn.`,
+  takeColour: "Draw to the chosen colour",
+  challengeDraw: (who, by) => `${who} may challenge ${by}'s wild draw, or take it.`,
+  eliminated: "Out",
   news: {
+    flipped: "Every card turns over.",
+    eliminated: (who) => `${who} reached 25 cards and is out.`,
     caught: (who) => `${who} forgot to call Hitotsu!: two cards.`,
     took: (who, count) => `${who} took ${count}.`,
     challenge: (who, by, guilty) =>
@@ -131,8 +143,14 @@ export const HITOTSU_STRINGS_JA: Required<HitotsuStrings> = {
   again: "もう一度",
   stock: (count) => `山札あと${count}枚`,
   inPlay: "場のカード",
-  colour: { R: "赤", Y: "黄", G: "緑", B: "青" },
+  colour: { R: "赤", Y: "黄", G: "緑", B: "青", P: "ピンク", O: "オレンジ", T: "青緑", V: "紫" },
+  mustPlay: (who) => `${who}は今引いたカードを出します。`,
+  takeColour: "選んだ色が出るまで引く",
+  challengeDraw: (who, by) => `${who}は${by}のワイルドドローに挑戦するか、引きます。`,
+  eliminated: "脱落",
   news: {
+    flipped: "すべてのカードを裏返します。",
+    eliminated: (who) => `${who}は手札が25枚以上になり、脱落しました。`,
     caught: (who) => `${who}は「ヒトツ！」と言い忘れました。2枚引きます。`,
     took: (who, count) => `${who}は${count}枚引きました。`,
     challenge: (who, by, guilty) =>

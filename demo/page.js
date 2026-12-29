@@ -4,10 +4,15 @@
 
 import { createCardSounds } from "./dist/card-sounds.js";
 import {
+  HITOTSU_ALL_WILD_DECK,
   HITOTSU_CLASSIC,
   HITOTSU_DECK,
+  HITOTSU_FLIP_DECK,
+  HITOTSU_MODES,
   HITOTSU_PARTY,
+  HITOTSU_RUTHLESS_DECK,
   hitotsuCardSvg,
+  hitotsuOtherSide,
   hitotsuStrings,
   mountHitotsu,
 } from "./dist/index.js";
@@ -26,6 +31,29 @@ const WORDS = {
     pageSetup: "Set up the table",
     pageRules: "Rules",
     pageClassic: "Classic",
+    pageCards: "The cards",
+    pageRuthless: "Ruthless",
+    pageFlip: "Flip",
+    noteWild: "Every card is wild. Choose a colour on each play.",
+    noteLauncher: "The launcher fires a random number of cards on each draw.",
+    noteRuthless: "Draw until you can play. Stack equal or larger draws. At 25 cards you’re out.",
+    noteFlip: "A Flip turns every hand and both piles over. The dark side has stronger draws.",
+    noteFive: "Five cards and jumping in.",
+    noteSeven: "Seven cards.",
+    ruleStack: "Any draw on any",
+    stackNote: "Stack any draw on any.",
+    swapNote: "A 7 swaps hands.",
+    ruleSeven: "Sevens and zeros",
+    ruleZero: "Zeros",
+    ruleFour: "Wild Draw Four",
+    ruleDraw: "Draw one",
+    deckWild: "112 wild cards.",
+    deckRuthless: "168 cards. Discard All clears a colour, and wild draws reach ten.",
+    deckFlip: "112 cards, each with a light and a dark side. The stock shows the other side.",
+    howRuthless:
+      "Draw until you can play, then play that card. A 7 swaps hands and a 0 passes hands on. Discard All sheds a colour. Skip Everyone gives you another turn. Stack draws of equal or greater size. Wild Reverse Draw Four turns play round first. Colour Roulette makes the next player draw to the colour you choose. At 25 cards you’re out. The last player left wins.",
+    howFlip:
+      "Start on the light side with Draw One and Wild Draw Two. A Flip turns the hands and both piles over. Follow the newly exposed card. On the dark side, Draw Five replaces Draw One, and Skip Everyone gives you another turn. Wild Draw Colour makes the next player draw until they find the chosen colour. Either wild draw can be challenged.",
     pageParty: "Party",
     pageComputers: "Computers",
     pageDeal: "Deal again",
@@ -89,6 +117,29 @@ const WORDS = {
     pageSetup: "テーブルの設定",
     pageRules: "ルール",
     pageClassic: "クラシック",
+    pageCards: "カード",
+    pageRuthless: "ルースレス",
+    pageFlip: "フリップ",
+    noteWild: "すべてワイルドです。出すたびに色を選びます。",
+    noteLauncher: "引くたびにランチャーからランダムな枚数のカードが飛び出します。",
+    noteRuthless: "出せるまで引きます。同じ枚数以上のドローを重ねられます。手札が25枚になると脱落です。",
+    noteFlip: "フリップで全員の手札と両方の山を裏返します。暗い面では引く枚数が増えます。",
+    noteFive: "5枚。割り込みあり。",
+    noteSeven: "7枚。",
+    ruleStack: "どのドローも重ねられる",
+    stackNote: "どのドローも重ねられます。",
+    swapNote: "7で手札を交換します。",
+    ruleSeven: "7と0の特別ルール",
+    ruleZero: "0の特別ルール",
+    ruleFour: "ワイルドドローフォー",
+    ruleDraw: "1枚引く",
+    deckWild: "ワイルド112枚。",
+    deckRuthless: "168枚。同じ色を全部出せるカードや、10枚引かせるワイルドがあります。",
+    deckFlip: "112枚。明るい面と暗い面があります。山札には反対の面が見えます。",
+    howRuthless:
+      "出せるカードが出るまで引き、そのカードをすぐに出します。7で手札を交換し、0で全員の手札を回します。同じ色を全部出せるカードもあります。全員スキップならもう一度自分の番です。同じ枚数以上のドローを重ねられます。ワイルドリバースドロー4は先に向きを変えます。色ルーレットでは次の人が指定の色が出るまで引きます。手札が25枚になると脱落し、最後に残った人が勝ちです。",
+    howFlip:
+      "明るい面から始めます。ドロー1とワイルドドロー2があります。フリップで全員の手札と両方の山を裏返し、新しく見えたカードに合わせます。暗い面はドロー5と全員スキップがあり、全員スキップならもう一度自分の番です。ワイルド色引きでは次の人が指定の色が出るまで引きます。どちらの面でもワイルドドローに挑戦できます。",
     pageParty: "パーティー",
     pageComputers: "コンピューター",
     pageDeal: "配り直す",
@@ -144,6 +195,14 @@ const WORDS = {
 
 const asked = new URLSearchParams(location.search);
 const seatCounts = [1, 3, 5, 7];
+const decks = {
+  classic: HITOTSU_DECK,
+  "all-wild": HITOTSU_ALL_WILD_DECK,
+  launcher: HITOTSU_DECK,
+  ruthless: HITOTSU_RUTHLESS_DECK,
+  flip: HITOTSU_FLIP_DECK,
+};
+let deck = HITOTSU_MODES.includes(asked.get("mode")) ? asked.get("mode") : "classic";
 let mode = asked.get("rules") === "party" ? "party" : "classic";
 let computers = seatCounts.includes(Number(asked.get("computers"))) ? Number(asked.get("computers")) : 3;
 let seed =
@@ -171,7 +230,7 @@ const language = globalThis.familyLanguage({
 const chosen = () => {
   const words = hitotsuStrings(language.lang === "ja" ? "ja" : "en");
   return {
-    rules: mode === "party" ? HITOTSU_PARTY : HITOTSU_CLASSIC,
+    rules: { ...(mode === "party" ? HITOTSU_PARTY : HITOTSU_CLASSIC), mode: deck },
     players: [words.you, ...Array.from({ length: computers }, (_, at) => words.computer(at + 1))],
   };
 };
@@ -207,7 +266,30 @@ function mount() {
 function note() {
   for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
     link.setAttribute("href", language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
-  $("rules-note").textContent = language.word(mode === "party" ? "noteParty" : "noteClassic");
+  const party = mode === "party";
+  const notes = { "all-wild": "noteWild", launcher: "noteLauncher", ruthless: "noteRuthless", flip: "noteFlip" };
+  const rules = $("rules-note");
+  rules.textContent = language.word(party ? "noteParty" : "noteClassic");
+  if (deck !== "classic") {
+    rules.textContent = [party ? "noteFive" : "noteSeven", notes[deck]].map((key) => language.word(key)).join(" ");
+    const moot = {
+      "all-wild": party ? ["ruleSeven"] : [],
+      launcher: party ? ["ruleStack"] : ["ruleDraw"],
+      ruthless: party ? ["ruleStack", "ruleSeven", "ruleFour"] : ["ruleDraw", "ruleFour"],
+      flip: party ? ["ruleZero", "ruleFour"] : ["ruleFour"],
+    };
+    if (party && (deck === "all-wild" || deck === "flip")) rules.append(" ", language.word("stackNote"));
+    if (party && deck === "flip") rules.append(" ", language.word("swapNote"));
+    for (const key of moot[deck]) {
+      const label = document.createElement("span");
+      label.setAttribute("aria-disabled", "true");
+      label.dataset.rule = key;
+      label.textContent = language.word(key);
+      rules.append(" ", label);
+    }
+  }
+  const names = { "all-wild": "deckWild", ruthless: "deckRuthless", flip: "deckFlip" };
+  $("deck-note").textContent = language.word(names[deck] ?? "pageDeckNote");
 }
 
 function press(group, attribute, value) {
@@ -215,6 +297,23 @@ function press(group, attribute, value) {
     button.setAttribute("aria-pressed", String(button.dataset[attribute] === String(value)));
 }
 
+function showDeck() {
+  const cards = decks[deck];
+  const faces = deck === "flip" ? [...cards, ...cards.map(hitotsuOtherSide)] : [...cards, null];
+  const shown = faces.filter((card) => card === null || card[2] === "0");
+  $("deck-cards").innerHTML = shown.map((card) => hitotsuCardSvg(card, { width: 100 })).join("");
+}
+
+for (const button of $("cards").children) {
+  button.addEventListener("click", () => {
+    deck = button.dataset.value;
+    press("cards", "value", deck);
+    note();
+    showDeck();
+    table.restart(chosen());
+    using();
+  });
+}
 for (const button of $("rules").children) {
   button.addEventListener("click", () => {
     mode = button.dataset.mode;
@@ -267,6 +366,7 @@ function dealLink() {
   const link = new URL(location.href);
   link.search = "";
   link.searchParams.set("rules", mode);
+  if (deck !== "classic") link.searchParams.set("mode", deck);
   link.searchParams.set("computers", String(computers));
   link.searchParams.set("seed", String(table.game().seed));
   if (language.asked !== null) link.searchParams.set("lang", language.asked);
@@ -278,11 +378,12 @@ $("share").addEventListener("click", () => copy($("share"), dealLink(), "pageCop
 function using() {
   $("using-cli").textContent =
     `npx @johnmorrisdotca/hitotsu deal --seed ${table.game().seed} --players ${computers + 1} --rules ${mode}`;
+  if (deck !== "classic") $("using-cli").textContent += ` --mode ${deck}`;
 }
 $("copy-cli").addEventListener("click", () => copy($("copy-cli"), $("using-cli").textContent, "pageCopy"));
 
-const shown = HITOTSU_DECK.filter((card) => card.endsWith("0"));
-$("deck-cards").innerHTML = [...shown, null].map((card) => hitotsuCardSvg(card, { width: 100 })).join("");
+showDeck();
+press("cards", "value", deck);
 
 press("rules", "mode", mode);
 press("counts", "count", computers);

@@ -2,9 +2,10 @@ import { CLI_FR } from "./cli-fr.data.ts";
 import { decodeHitotsu, encodeHitotsu } from "./codec.ts";
 import { hitotsuComputer } from "./computer.ts";
 import { HITOTSU_CLASSIC, HITOTSU_PARTY, HITOTSU_SIZES } from "./constants.ts";
+import { HITOTSU_MODES } from "./modes/modes.ts";
 import { freshSeed, SEED_MOST } from "./random.ts";
 import { hitotsuWinners, playHitotsu, startHitotsu } from "./rules.ts";
-import type { HitotsuGame } from "./types.ts";
+import type { HitotsuGame, HitotsuMode } from "./types.ts";
 import { VERSION } from "./version.ts";
 
 /**
@@ -52,6 +53,7 @@ export const CLI_STRINGS: Record<CliLanguage, Record<string, string>> = {
     playersBad: "--players takes a whole number from 2 to 8",
     sizeBad: "--size takes 1 (one hand), 200 or 500",
     rulesBad: "--rules takes classic or party",
+    modeBad: "--mode takes classic, all-wild, launcher, ruthless or flip",
     noCommand: "“{part}” is not a command",
     noSave: "there is no saved game to check",
     notSaved: "that is not a saved game: the rules cannot play it out",
@@ -78,6 +80,7 @@ Options:
   -s, --seed N      the number the deals are shuffled from (a fresh one is named if not given)
   -p, --players N   how many play, 2 to 8 (4 if not given)
       --rules R     classic (the default) or party
+      --mode M      classic (the default), all-wild, launcher, ruthless or flip
       --size N      1 for a single hand (the default), 200 or 500 points
       --saved       play: print the saved game, ready for check, and nothing else
   -j, --json        print JSON
@@ -101,6 +104,7 @@ Examples:
     playersBad: "--players は2〜8の整数です",
     sizeBad: "--size は 1（1回勝負）、200、500のどれかです",
     rulesBad: "--rules は classic か party です",
+    modeBad: "--mode は classic、all-wild、launcher、ruthless、flip のいずれかです",
     noCommand: "「{part}」はコマンドではありません",
     noSave: "確かめる保存データがありません",
     notSaved: "保存データではありません: ルールどおりに最後まで再現できません",
@@ -127,6 +131,7 @@ Examples:
   -s, --seed N      配るときのシード（指定しなければ新しいシードを表示します）
   -p, --players N   遊ぶ人数、2〜8（指定しなければ4）
       --rules R     classic（既定）か party
+      --mode M      classic（既定）、all-wild、launcher、ruthless、flip
       --size N      1は1回勝負（既定）、200か500は目標点
       --saved       play: 保存データだけを表示します（check にそのまま渡せます）
   -j, --json        JSONで表示します
@@ -168,6 +173,7 @@ const FLAGS_WITH_VALUES: Record<string, string> = {
   "-p": "players",
   "--players": "players",
   "--rules": "rules",
+  "--mode": "mode",
   "--size": "size",
   "--lang": "lang",
 };
@@ -317,12 +323,14 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
   if (size === null || !(HITOTSU_SIZES as readonly number[]).includes(size)) return wrong(t.sizeBad as string);
   const rulesName = asked.values.rules ?? "classic";
   if (rulesName !== "classic" && rulesName !== "party") return wrong(t.rulesBad as string);
+  const mode = (asked.values.mode ?? "classic") as HitotsuMode;
+  if (!HITOTSU_MODES.includes(mode)) return wrong(t.modeBad as string);
   const players = Array.from({ length: count }, (_, seat) => seatName(seat));
   const start = startHitotsu(
     size,
     players,
     seed,
-    rulesName === "party" ? HITOTSU_PARTY : HITOTSU_CLASSIC,
+    { ...(rulesName === "party" ? HITOTSU_PARTY : HITOTSU_CLASSIC), mode },
     players.map(() => true),
   );
   if (start === null) return wrong(t.playersBad as string);
@@ -332,7 +340,16 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
     if (json)
       return {
         code: 0,
-        out: print({ seed, size, rules: rulesName, players, hands: start.hands, top, stock: start.stock.length }),
+        out: print({
+          seed,
+          size,
+          rules: rulesName,
+          ...(mode === "classic" ? {} : { mode }),
+          players,
+          hands: start.hands,
+          top,
+          stock: start.stock.length,
+        }),
         err,
       };
     return {
@@ -352,6 +369,7 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
         seed,
         size,
         rules: rulesName,
+        ...(mode === "classic" ? {} : { mode }),
         players,
         moves: game.moves.length,
         over: game.phase === "over",

@@ -49,6 +49,20 @@ describe("the table's languages", () => {
     expect(hitotsuWords("WF0", "en")).toBe("wild draw four");
   });
 
+  it("names the new actions and the dark colours in all three languages", () => {
+    expect(hitotsuWords("RK0")).toBe("red discard all");
+    expect(hitotsuWords("WQ0", "ja")).toBe("ワイルド色ルーレット");
+    expect(hitotsuWords("WZ0", "fr")).toBe("joker +10");
+    expect(hitotsuWords("PX0d")).toBe("pink flip");
+    expect(hitotsuWords("VE0d", "ja")).toBe("紫の全員スキップ");
+    expect(hitotsuWords("TH0d", "fr")).toBe("+5 turquoise");
+    expect(hitotsuWords("WC0d")).toBe("wild draw colour");
+    expect(HITOTSU_STRINGS.news.eliminated?.("Aki")).toContain("25");
+    expect(HITOTSU_STRINGS_JA.news.flipped).toContain("裏返");
+    expect(HITOTSU_STRINGS_FR.news.challenge("Aki", "Ben", true)).toContain("joker +4");
+    expect(HITOTSU_STRINGS_FR.news.challenge("Aki", "Ben", true, true)).toContain("joker joué");
+  });
+
   it("say French lines that agree with the person at this screen", () => {
     const fr = HITOTSU_STRINGS_FR;
     expect(fr.won(fr.you)).toBe("Vous avez gagné.");

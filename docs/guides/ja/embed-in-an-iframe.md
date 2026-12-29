@@ -33,7 +33,7 @@ description: 自分のスクリプトを動かせないページにも、埋め�
 | キー | 値 | 指定しない場合 |
 | --- | --- | --- |
 | `rules` | `classic`, `party` | `classic` |
-| `mode` | `classic`, `all-wild`, `launcher` | `classic` |
+| `mode` | `classic`, `all-wild`, `launcher`, `ruthless`, `flip` | `classic` |
 | `computers` | `1`〜`7` | `3` |
 | `size` | `small`, `medium`, `large` | `medium` |
 | `cloth` | `green`, `blue`, `red`, `black`, `wood` | `green` |

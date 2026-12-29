@@ -68,6 +68,15 @@ body {
 .fam-seg button {
   min-width: 44px;
 }
+#cards,
+.embed-options [data-choice="mode"] {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.rules-note [aria-disabled="true"] {
+  color: var(--muted);
+  text-decoration: line-through;
+}
 
 @media (max-width: 420px) {
   .setup .fam-seg button {

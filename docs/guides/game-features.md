@@ -13,6 +13,11 @@ description: See what the game, rules engine, table, and deck provide. / ゲー�
   points, or a single hand.
 
   **おなじみの遊び方。** 4色の数字カードに、スキップ、リバース、ドローツー、ワイルド、ワイルドドローフォーがあります。手札が1枚になったら「ヒトツ！」と言い、忘れると2枚引きます。上がった人は、ほかの人の手札に残ったカードが得点になります。200点か500点を目指すことも、1回勝負で遊ぶこともできます。
+- **Ruthless and Flip.** Choose a deck with `mode`. In Ruthless, 25 cards put
+  you out and you can stack draws of equal or greater size. In Flip, every
+  hand and both piles turn over. Use `hitotsuOtherSide` to find the other face.
+
+  **ルースレスとフリップ。** `mode` でデッキを選びます。ルースレスは手札が25枚になると脱落し、同じ枚数以上のドローを重ねられます。フリップでは全員の手札と両方の山を裏返します。`hitotsuOtherSide` で反対の面を調べられます。
 - **The house rules, as options.** Stacking draw cards (the same card, or any
   on any), jump-in, sevens and zeros, draw until you can play, and the Wild
   Draw Four challenged or played without bluffing. `HITOTSU_CLASSIC` and
