@@ -2,63 +2,63 @@
   "measured": "esbuild 0.28.2, bundled with splitting, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 40230,
-      "gzip": 15221,
+      "minified": 47403,
+      "gzip": 17353,
       "chunks": {
         "count": 1,
         "minified": 47773,
-        "gzip": 28390,
-        "largestGzip": 28390
+        "gzip": 28569,
+        "largestGzip": 28569
       }
     },
     "./react": {
-      "minified": 72705,
-      "gzip": 24729,
+      "minified": 79792,
+      "gzip": 26870,
       "chunks": {
         "count": 2,
         "minified": 48378,
-        "gzip": 28777,
-        "largestGzip": 28416
+        "gzip": 28955,
+        "largestGzip": 28597
       }
     },
     "./element": {
-      "minified": 42251,
-      "gzip": 15482,
+      "minified": 49378,
+      "gzip": 17622,
       "chunks": {
         "count": 2,
         "minified": 48382,
-        "gzip": 28763,
-        "largestGzip": 28416
+        "gzip": 28946,
+        "largestGzip": 28597
       }
     },
     "./element/define": {
-      "minified": 42256,
-      "gzip": 15487,
+      "minified": 49383,
+      "gzip": 17630,
       "chunks": {
         "count": 2,
         "minified": 48382,
-        "gzip": 28763,
-        "largestGzip": 28416
+        "gzip": 28946,
+        "largestGzip": 28597
       }
     },
     "./element-define": {
-      "minified": 42256,
-      "gzip": 15487,
+      "minified": 49383,
+      "gzip": 17630,
       "chunks": {
         "count": 2,
         "minified": 48382,
-        "gzip": 28763,
-        "largestGzip": 28416
+        "gzip": 28946,
+        "largestGzip": 28597
       }
     },
     "./card-sounds": {
       "minified": 3033,
-      "gzip": 1567,
+      "gzip": 1566,
       "chunks": {
         "count": 1,
         "minified": 47773,
-        "gzip": 28390,
-        "largestGzip": 28390
+        "gzip": 28569,
+        "largestGzip": 28569
       }
     }
   }
