@@ -2,8 +2,8 @@
   "measured": "esbuild 0.28.2, bundled with splitting, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 40230,
-      "gzip": 15221,
+      "minified": 47403,
+      "gzip": 17481,
       "chunks": {
         "count": 1,
         "minified": 47773,
@@ -12,8 +12,8 @@
       }
     },
     "./react": {
-      "minified": 72705,
-      "gzip": 24729,
+      "minified": 79792,
+      "gzip": 27008,
       "chunks": {
         "count": 2,
         "minified": 48378,
@@ -22,8 +22,8 @@
       }
     },
     "./element": {
-      "minified": 42251,
-      "gzip": 15482,
+      "minified": 49378,
+      "gzip": 17733,
       "chunks": {
         "count": 2,
         "minified": 48382,
@@ -32,8 +32,8 @@
       }
     },
     "./element/define": {
-      "minified": 42256,
-      "gzip": 15487,
+      "minified": 49383,
+      "gzip": 17741,
       "chunks": {
         "count": 2,
         "minified": 48382,
@@ -42,8 +42,8 @@
       }
     },
     "./element-define": {
-      "minified": 42256,
-      "gzip": 15487,
+      "minified": 49383,
+      "gzip": 17741,
       "chunks": {
         "count": 2,
         "minified": 48382,

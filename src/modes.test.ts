@@ -3,7 +3,18 @@ import { describe, expect, it } from "vitest";
 import { decodeHitotsu, encodeHitotsu, readHitotsuOptions } from "./codec.ts";
 import { hitotsuComputer, hitotsuComputerJump } from "./computer.ts";
 import { HITOTSU_CLASSIC, HITOTSU_PARTY } from "./constants.ts";
-import { colourOf, faceOf, HITOTSU_ALL_WILD_DECK, HITOTSU_DECK, hitotsuWords, isHitotsuCard, isWild } from "./deck.ts";
+import {
+  colourOf,
+  faceOf,
+  HITOTSU_ALL_WILD_DECK,
+  HITOTSU_DECK,
+  HITOTSU_FLIP_DECK,
+  HITOTSU_RUTHLESS_DECK,
+  hitotsuOtherSide,
+  hitotsuWords,
+  isHitotsuCard,
+  isWild,
+} from "./deck.ts";
 import { HITOTSU_MODES, hitotsuLaunch } from "./modes/modes.ts";
 import { hitotsuMoves, hitotsuTop, playHitotsu, startHitotsu } from "./rules.ts";
 import type { HitotsuGame, HitotsuOptions } from "./types.ts";
@@ -32,8 +43,8 @@ function playOut(options: HitotsuOptions, count: number, seed: number): HitotsuG
 }
 
 describe("the modes", () => {
-  it("name three: the classic game, a deck of wilds only, and a launcher", () => {
-    expect(HITOTSU_MODES).toEqual(["classic", "all-wild", "launcher"]);
+  it("name the five decks in order", () => {
+    expect(HITOTSU_MODES).toEqual(["classic", "all-wild", "launcher", "ruthless", "flip"]);
     expect(HITOTSU_CLASSIC.mode).toBe("classic");
     expect(HITOTSU_PARTY.mode).toBe("classic");
   });
@@ -50,6 +61,38 @@ describe("the modes", () => {
     const again = startHitotsu(1, ["Aki", "Ben", "Cy"], 42, { ...HITOTSU_CLASSIC, mode: "launcher" })!;
     expect(again.hands).toEqual(game.hands);
     expect(again.discard).toEqual(game.discard);
+  });
+});
+
+describe("Ruthless and Flip", () => {
+  it("has 168 distinct Ruthless cards with the extra draws in place of wild draw fours", () => {
+    expect(new Set(HITOTSU_RUTHLESS_DECK).size).toBe(168);
+    expect(HITOTSU_RUTHLESS_DECK).toHaveLength(168);
+    expect(HITOTSU_RUTHLESS_DECK.every(isHitotsuCard)).toBe(true);
+    const count = (face: string) => HITOTSU_RUTHLESS_DECK.filter((card) => faceOf(card) === face).length;
+    expect(["L", "K", "E", "J", "U", "Z", "Q", "W", "F"].map(count)).toEqual([8, 8, 8, 8, 8, 8, 8, 12, 0]);
+  });
+
+  it("pairs 112 light faces with 112 dark ones and keeps the pairs through a deal", () => {
+    const dark = HITOTSU_FLIP_DECK.map((card) => hitotsuOtherSide(card)!);
+    expect(HITOTSU_FLIP_DECK).toHaveLength(112);
+    expect(new Set([...HITOTSU_FLIP_DECK, ...dark]).size).toBe(224);
+    expect(dark.every((card) => card.endsWith("d") && isHitotsuCard(card))).toBe(true);
+    expect(dark.map(hitotsuOtherSide)).toEqual(HITOTSU_FLIP_DECK);
+    expect(hitotsuOtherSide("R10l")).toBe("O31d");
+    expect(hitotsuOtherSide("O31d")).toBe("R10l");
+    expect(hitotsuOtherSide("R50")).toBeNull();
+    const game = startHitotsu(1, ["Aki", "Ben"], 42, { ...HITOTSU_CLASSIC, mode: "flip" })!;
+    expect([...game.hands.flat(), ...game.stock, ...game.discard].sort()).toEqual([...HITOTSU_FLIP_DECK].sort());
+  });
+
+  it.each(["ruthless", "flip"] as const)("plays out %s with computers and reads the game back", (mode) => {
+    for (let count = 2; count <= 8; count += 1) {
+      const options = { ...(count % 2 === 0 ? HITOTSU_CLASSIC : HITOTSU_PARTY), mode };
+      const game = playOut(options, count, 17 * count);
+      expect(game.phase).toBe("over");
+      expect(decodeHitotsu(encodeHitotsu(game))).toEqual(game);
+    }
   });
 });
 

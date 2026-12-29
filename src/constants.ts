@@ -40,6 +40,16 @@ export const HITOTSU_DEFAULT_SIZE = 500;
  */
 export const HITOTSU_COLOURS: readonly HitotsuColour[] = ["R", "Y", "G", "B"];
 
+/** The colours on the dark side of a Flip card.
+ *
+ * @example
+ * ```ts
+ * import { HITOTSU_DARK_COLOURS } from "@johnmorrisdotca/hitotsu";
+ * console.log(HITOTSU_DARK_COLOURS);
+ * ```
+ */
+export const HITOTSU_DARK_COLOURS: readonly HitotsuColour[] = ["P", "O", "T", "V"];
+
 /**
  * The published rules: no stacking, no jumping in, sevens and zeros as plain
  * numbers, one card drawn, a Wild Draw Four that may be challenged, seven

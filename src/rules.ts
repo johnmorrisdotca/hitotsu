@@ -1,8 +1,8 @@
 import {
   HITOTSU_CAUGHT,
-  HITOTSU_CHALLENGE_LOST,
   HITOTSU_CLASSIC,
   HITOTSU_COLOURS,
+  HITOTSU_DARK_COLOURS,
   HITOTSU_ONE_HAND,
   HITOTSU_SIZES,
 } from "./constants.ts";
@@ -10,19 +10,29 @@ import {
   colourOf,
   DRAW_TWO,
   faceOf,
+  hitotsuOtherSide,
   hitotsuPoints,
   identical,
   isDrawCard,
   isNumber,
   isWild,
   REVERSE,
-  reshuffledHitotsu,
   SKIP,
   shuffledHitotsu,
   sortHitotsu,
   WILD,
   WILD_FOUR,
 } from "./deck.ts";
+import {
+  along,
+  challengeDraw,
+  drawCardPlayed,
+  drawInto,
+  drawIntoColour,
+  drawSize,
+  takeDraw,
+  takeOne,
+} from "./modes/draw.ts";
 import { hitotsuLaunch, hitotsuOpeningColour } from "./modes/modes.ts";
 import type { HitotsuCard, HitotsuColour, HitotsuGame, HitotsuMove, HitotsuNews, HitotsuOptions } from "./types.ts";
 
@@ -92,12 +102,6 @@ export function handOf(game: HitotsuGame, seat: number): HitotsuCard[] {
   return game.hands[seat] ?? [];
 }
 
-/** The seat `steps` along from this one, in the direction of play. */
-function along(game: HitotsuGame, seat: number, steps: number): number {
-  const count = game.players.length;
-  return (((seat + game.direction * steps) % count) + count) % count;
-}
-
 /** Whether a card may go on the pile on an ordinary turn: a wild always; otherwise the colour to follow, or the top card's face.
  *
  * @param game - The current native game; it is left unchanged.
@@ -112,30 +116,41 @@ function along(game: HitotsuGame, seat: number, steps: number): number {
  * ```
  */
 export function hitotsuMatches(game: HitotsuGame, card: HitotsuCard): boolean {
-  if (isWild(card)) return true;
   const top = hitotsuTop(game);
+  if (game.options.mode === "flip" && card.at(-1) !== top.at(-1)) return false;
+  if (isWild(card)) return true;
   return colourOf(card) === game.colour || (!isWild(top) && faceOf(card) === faceOf(top));
 }
 
-/** With no bluffing, a Wild Draw Four goes down only from a hand holding nothing of the colour to follow. */
-function fourAllowed(game: HitotsuGame, hand: readonly HitotsuCard[]): boolean {
-  return game.options.wildFour !== "strict" || !hand.some((card) => colourOf(card) === game.colour);
+function wildAllowed(game: HitotsuGame, hand: readonly HitotsuCard[], card: HitotsuCard): boolean {
+  if (game.options.wildFour !== "strict" || ![WILD_FOUR, "N", "C"].includes(faceOf(card))) return true;
+  return !hand.some((held) => colourOf(held) === game.colour);
 }
 
 /** With "finish on a number card", the last card of a hand goes down only if it is a number. */
 function mayGoOut(game: HitotsuGame, hand: readonly HitotsuCard[], card: HitotsuCard): boolean {
-  return !game.options.finishOnNumber || game.options.mode === "all-wild" || hand.length > 1 || isNumber(card);
+  if (!game.options.finishOnNumber || game.options.mode === "all-wild" || isNumber(card)) return true;
+  if (faceOf(card) === "K") return hand.some((held) => colourOf(held) !== colourOf(card));
+  return hand.length > 1;
 }
 
 /** Whether a card may be stacked on the draw the player to move faces. */
 function stacks(game: HitotsuGame, card: HitotsuCard): boolean {
-  const { stacking } = game.options;
-  if (stacking === "off" || game.options.mode === "launcher") return false;
+  const { stacking, mode } = game.options;
   const face = faceOf(card);
+  if (mode === "ruthless") return drawSize(face) >= drawSize(game.pendingFace!);
+  if (stacking === "off" || mode === "launcher") return false;
+  if (mode === "flip") return drawSize(face) > 0 && (stacking === "any" || game.pendingFace === face);
   if (game.pendingFace === DRAW_TWO) return face === DRAW_TWO || (stacking === "any" && face === WILD_FOUR);
   return (
     face === WILD_FOUR || (stacking === "any" && face === DRAW_TWO && (isWild(card) || colourOf(card) === game.colour))
   );
+}
+
+function mayPlay(game: HitotsuGame, hand: readonly HitotsuCard[], card: HitotsuCard): boolean {
+  if (!mayGoOut(game, hand, card)) return false;
+  if (game.pending > 0 && game.options.mode !== "flip") return stacks(game, card);
+  return (game.pending > 0 ? stacks(game, card) : hitotsuMatches(game, card)) && wildAllowed(game, hand, card);
 }
 
 /** The cards the player to move may play now: on a draw, what stacks; after drawing, the card drawn if it goes.
@@ -153,19 +168,14 @@ function stacks(game: HitotsuGame, card: HitotsuCard): boolean {
 export function hitotsuPlayable(game: HitotsuGame): HitotsuCard[] {
   if (game.phase === "over" || game.toPlay === null) return [];
   const hand = handOf(game, game.toPlay);
-  if (game.pending > 0) return hand.filter((card) => stacks(game, card) && mayGoOut(game, hand, card));
-  const from = game.drawn !== null ? [game.drawn] : hand;
-  return from.filter(
-    (card) =>
-      hitotsuMatches(game, card) &&
-      (faceOf(card) !== WILD_FOUR || fourAllowed(game, hand)) &&
-      mayGoOut(game, hand, card),
-  );
+  if (game.pendingFace === "C") return [];
+  const from = game.pending > 0 || game.drawn === null ? hand : [game.drawn];
+  return from.filter((card) => mayPlay(game, hand, card));
 }
 
 /** Whether playing this card from this hand swaps or turns hands (sevens and zeros), so the call is not asked. */
 function movesHands(game: HitotsuGame, card: HitotsuCard): boolean {
-  return game.options.sevenZero && (faceOf(card) === "7" || faceOf(card) === "0");
+  return (game.options.sevenZero || game.options.mode === "ruthless") && ["7", "0"].includes(faceOf(card));
 }
 
 /** Every way of playing one card from a seat: the colour a wild calls, the seat a seven swaps with, and the call, where each applies. */
@@ -175,12 +185,14 @@ function waysToPlay(
   card: HitotsuCard,
 ): { colour?: HitotsuColour; swap?: number; call?: boolean }[] {
   const hand = handOf(game, seat);
-  const colours: (HitotsuColour | undefined)[] = isWild(card) ? [...HITOTSU_COLOURS] : [undefined];
+  const palette = card.endsWith("d") ? HITOTSU_DARK_COLOURS : HITOTSU_COLOURS;
+  const colours: (HitotsuColour | undefined)[] = isWild(card) ? [...palette] : [undefined];
   const swaps: (number | undefined)[] =
-    game.options.sevenZero && faceOf(card) === "7" && hand.length > 1
-      ? game.players.flatMap((_, at) => (at === seat ? [] : [at]))
+    movesHands(game, card) && faceOf(card) === "7" && hand.length > 1
+      ? game.players.flatMap((_, at) => (at === seat || game.eliminated?.includes(at) ? [] : [at]))
       : [undefined];
-  const calls: (boolean | undefined)[] = hand.length === 2 && !movesHands(game, card) ? [true, undefined] : [undefined];
+  const left = faceOf(card) === "K" ? hand.filter((held) => colourOf(held) !== colourOf(card)).length : hand.length - 1;
+  const calls: (boolean | undefined)[] = left === 1 && !movesHands(game, card) ? [true, undefined] : [undefined];
   return colours.flatMap((colour) =>
     swaps.flatMap((swap) =>
       calls.map((call) => ({
@@ -217,8 +229,9 @@ export function hitotsuMoves(game: HitotsuGame): HitotsuMove[] {
   );
   if (game.challenge !== null) return [...plays, { take: true }, { challenge: true }];
   if (game.pending > 0) return [...plays, { take: true }];
-  if (game.drawn !== null) return [...plays, { pass: true }];
-  if (canDraw(game)) return [...plays, { draw: true }];
+  if (game.drawn !== null)
+    return game.options.mode === "ruthless" && plays.length > 0 ? plays : [...plays, { pass: true }];
+  if (canDraw(game) && (game.options.mode !== "ruthless" || plays.length === 0)) return [...plays, { draw: true }];
   return plays.length > 0 ? plays : [{ pass: true }];
 }
 
@@ -264,32 +277,6 @@ function sameMove(a: HitotsuMove, b: HitotsuMove): boolean {
   return flat(a) === flat(b);
 }
 
-/** One card off the stock into a seat's hand, turning the discards under the top card over first if the stock is empty; null when there is none. */
-function takeOne(game: HitotsuGame, seat: number): { game: HitotsuGame; card: HitotsuCard } | null {
-  let { stock, discard, turnovers } = game;
-  if (stock.length === 0) {
-    if (discard.length <= 1) return null;
-    turnovers += 1;
-    stock = reshuffledHitotsu(discard.slice(0, -1), game.seed, 1000 * (game.hand + 1) + turnovers);
-    discard = discard.slice(-1);
-  }
-  const [card, ...rest] = stock;
-  if (card === undefined) return null;
-  const hands = game.hands.map((hand, at) => (at === seat ? sortHitotsu([...hand, card]) : hand));
-  return { game: { ...game, hands, stock: rest, discard, turnovers }, card };
-}
-
-/** A seat takes this many cards, or as many as are left. */
-function drawInto(game: HitotsuGame, seat: number, count: number): HitotsuGame {
-  let state = game;
-  for (let taken = 0; taken < count; taken += 1) {
-    const got = takeOne(state, seat);
-    if (got === null) break;
-    state = got.game;
-  }
-  return state;
-}
-
 function dealHand(
   base: Omit<
     HitotsuGame,
@@ -324,6 +311,7 @@ function dealHand(
   return {
     ...base,
     phase: "playing",
+    ...(base.options.mode === "ruthless" ? { eliminated: [] } : {}),
     hands,
     stock: rest,
     discard: [start],
@@ -378,8 +366,8 @@ export function startHitotsu(
 }
 
 /** The hand is over: the winners score everything the others hold, and either the game is over or the next hand is dealt. */
-function endHand(game: HitotsuGame, winners: number[], blocked: boolean): HitotsuGame {
-  const points = game.hands.reduce(
+function endHand(game: HitotsuGame, winners: number[], blocked: boolean, scoringHands = game.hands): HitotsuGame {
+  const points = scoringHands.reduce(
     (sum, hand, seat) =>
       winners.includes(seat) ? sum : sum + hand.reduce((held, card) => held + hitotsuPoints(card), 0),
     0,
@@ -392,23 +380,20 @@ function endHand(game: HitotsuGame, winners: number[], blocked: boolean): Hitots
   return { ...dealHand({ ...finished, hand: game.hand + 1 }), news: game.news };
 }
 
-/** A draw card has gone down: the next player faces it — to stack on, challenge or take — or, with no stacking, takes it and is skipped. */
-function drawCardPlayed(game: HitotsuGame, seat: number, face: string, bluffed: boolean, before: number): HitotsuGame {
-  const pending = before + (face === DRAW_TWO ? 2 : 4);
-  const next = along(game, seat, 1);
-  const pendingFace = face === DRAW_TWO ? DRAW_TWO : WILD_FOUR;
-  if (face === WILD_FOUR && game.options.wildFour === "challenge" && before === 0 && game.options.mode === "classic") {
-    return { ...game, pending, pendingFace, challenge: { by: seat, bluffed }, toPlay: next };
-  }
-  if (game.options.stacking !== "off" && game.options.mode !== "launcher")
-    return { ...game, pending, pendingFace, challenge: null, toPlay: next };
-  // At a launcher table the launcher fires, 2 to 6 cards for a Draw Two and 4 to 10 for a Wild Draw Four.
-  const fired =
-    game.options.mode === "launcher"
-      ? hitotsuLaunch(game.seed, game.moves.length, face === DRAW_TWO ? 2 : 4, face === DRAW_TWO ? 6 : 10)
-      : pending;
-  const drew = drawInto({ ...game, pending: 0, pendingFace: null, challenge: null }, next, fired);
-  return { ...drew, toPlay: along(drew, seat, 2), news: [...drew.news, { kind: "took", seat: next, count: fired }] };
+function turnOver(game: HitotsuGame): HitotsuGame {
+  const other = (card: HitotsuCard) => hitotsuOtherSide(card)!;
+  const discard = game.discard.map(other).reverse();
+  const top = discard[discard.length - 1]!;
+  const palette = top.endsWith("d") ? HITOTSU_DARK_COLOURS : HITOTSU_COLOURS;
+  const opening = hitotsuOpeningColour(game.seed, game.moves.length);
+  return {
+    ...game,
+    hands: game.hands.map((hand) => sortHitotsu(hand.map(other))),
+    stock: game.stock.map(other).reverse(),
+    discard,
+    colour: colourOf(top) ?? palette[HITOTSU_COLOURS.indexOf(opening)]!,
+    news: [...game.news, { kind: "flipped" }],
+  };
 }
 
 /** A card goes down from a seat, in turn or jumping in, and does what it does. */
@@ -422,12 +407,16 @@ function place(
   const face = faceOf(card);
   const before = game.pending;
   const bluffed = handOf(game, seat).some((held) => held !== card && colourOf(held) === game.colour);
-  const hands = game.hands.map((hand, at) => (at === seat ? hand.filter((held) => held !== card) : hand));
+  const extra =
+    face === "K" ? handOf(game, seat).filter((held) => held !== card && colourOf(held) === colourOf(card)) : [];
+  const hands = game.hands.map((hand, at) =>
+    at === seat ? hand.filter((held) => held !== card && !extra.includes(held)) : hand,
+  );
   const news: HitotsuNews[] = jumped ? [{ kind: "jump", seat }] : [];
   let state: HitotsuGame = {
     ...game,
     hands,
-    discard: [...game.discard, card],
+    discard: [...game.discard, ...extra, card],
     colour: way.colour ?? colourOf(card)!,
     drawn: null,
     passes: 0,
@@ -436,12 +425,20 @@ function place(
     pending: before,
     challenge: null,
   };
+  if (face === "X") state = turnOver(state);
+  if (face === "J") {
+    state = { ...state, direction: state.direction === 1 ? -1 : 1, news: [...state.news, { kind: "reversed" }] };
+  }
   if (hands[seat]?.length === 0) {
     // Out. A draw card played last is still taken by the next player, and counts against them.
     if (isDrawCard(card)) {
       const victim = along(state, seat, 1);
-      const count = before + (face === DRAW_TWO ? 2 : 4);
-      state = drawInto(state, victim, count);
+      const expected = before + drawSize(face);
+      state = expected === 0 ? drawIntoColour(state, victim) : drawInto(state, victim, expected);
+      const count =
+        expected === 0 || game.options.mode === "ruthless"
+          ? state.hands[victim]!.length - hands[victim]!.length
+          : expected;
       state = { ...state, news: [...state.news, { kind: "took", seat: victim, count }] };
     }
     return endHand({ ...state, pending: 0, pendingFace: null }, [seat], false);
@@ -450,6 +447,7 @@ function place(
     state = drawInto(state, seat, HITOTSU_CAUGHT);
     state = { ...state, news: [...state.news, { kind: "caught", seat }] };
   }
+  if (face === "E") return state;
   if (face === SKIP)
     return {
       ...state,
@@ -457,7 +455,7 @@ function place(
       news: [...state.news, { kind: "skipped", seat: along(state, seat, 1) }],
     };
   if (face === REVERSE) {
-    if (state.players.length === 2)
+    if (state.players.length - (state.eliminated?.length ?? 0) === 2)
       return {
         ...state,
         toPlay: along(state, seat, 2),
@@ -466,7 +464,7 @@ function place(
     const turned: HitotsuGame = { ...state, direction: state.direction === 1 ? -1 : 1 };
     return { ...turned, toPlay: along(turned, seat, 1), news: [...state.news, { kind: "reversed" }] };
   }
-  if (isDrawCard(card)) return drawCardPlayed(state, seat, face, bluffed, before);
+  if (isDrawCard(card)) return drawCardPlayed(state, seat, face, bluffed);
   if (movesHands(game, card) && face === "7" && way.swap !== undefined) {
     const mine = handOf(state, seat);
     const theirs = handOf(state, way.swap);
@@ -479,7 +477,9 @@ function place(
     };
   }
   if (movesHands(game, card) && face === "0") {
-    const passed = state.hands.map((_, at) => handOf(state, along(state, at, -1)));
+    const passed = state.hands.map((hand, at) =>
+      state.eliminated?.includes(at) ? hand : handOf(state, along(state, at, -1)),
+    );
     return {
       ...state,
       hands: passed,
@@ -497,14 +497,15 @@ function drawTurn(game: HitotsuGame, seat: number): HitotsuGame | null {
   let count = 0;
   // At a launcher table a draw is a number of cards fired at the player, and the turn goes on.
   const fired = game.options.mode === "launcher" ? hitotsuLaunch(game.seed, game.moves.length, 1, 4) : 0;
+  const toMatch = game.options.drawToMatch || game.options.mode === "ruthless";
   do {
     const got = takeOne(state, seat);
     if (got === null) break;
     state = got.game;
     count += 1;
-    if (hitotsuMatches(state, got.card) && (faceOf(got.card) !== WILD_FOUR || fourAllowed(state, handOf(state, seat))))
-      drawn = got.card;
-  } while (fired > 0 ? count < fired : game.options.drawToMatch && drawn === null);
+    if (game.options.mode === "ruthless" && state.hands[seat]!.length >= 25) break;
+    if (mayPlay(state, handOf(state, seat), got.card)) drawn = got.card;
+  } while (fired > 0 ? count < fired : toMatch && drawn === null);
   if (count === 0) return null;
   if (fired > 0) drawn = null;
   const said: HitotsuNews[] = [{ kind: "drew", seat, count }];
@@ -516,8 +517,11 @@ function drawTurn(game: HitotsuGame, seat: number): HitotsuGame | null {
 function passTurn(game: HitotsuGame, seat: number): HitotsuGame {
   if (game.drawn !== null) return { ...game, drawn: null, toPlay: along(game, seat, 1), passes: 0, news: [] };
   const passes = game.passes + 1;
-  if (passes < game.players.length) return { ...game, passes, toPlay: along(game, seat, 1), news: [] };
-  const held = game.hands.map((hand) => hand.reduce((sum, card) => sum + hitotsuPoints(card), 0));
+  if (passes < game.players.length - (game.eliminated?.length ?? 0))
+    return { ...game, passes, toPlay: along(game, seat, 1), news: [] };
+  const held = game.hands.map((hand, seat) =>
+    game.eliminated?.includes(seat) ? Infinity : hand.reduce((sum, card) => sum + hitotsuPoints(card), 0),
+  );
   const least = Math.min(...held);
   return endHand(
     { ...game, news: [] },
@@ -526,41 +530,22 @@ function passTurn(game: HitotsuGame, seat: number): HitotsuGame {
   );
 }
 
-/** The draw waiting is taken, and the turn is lost. */
-function takeDraw(game: HitotsuGame, seat: number): HitotsuGame {
-  const drew = drawInto({ ...game, pending: 0, pendingFace: null, challenge: null, news: [] }, seat, game.pending);
-  return { ...drew, toPlay: along(drew, seat, 1), news: [{ kind: "took", seat, count: game.pending }] };
-}
-
-/**
- * A Wild Draw Four challenged. If whoever played it held a card of the colour
- * it went on, they take the four and the challenger plays on; if not, the
- * challenger takes six and loses the turn.
- */
-function challengeFour(game: HitotsuGame, seat: number): HitotsuGame {
-  const { by, bluffed } = game.challenge!;
-  const base = { ...game, pending: 0, pendingFace: null, challenge: null, news: [] };
-  if (bluffed) {
-    const drew = drawInto(base, by, game.pending);
-    return {
-      ...drew,
-      toPlay: seat,
-      news: [
-        { kind: "challenge", seat, by, guilty: true },
-        { kind: "took", seat: by, count: game.pending },
-      ],
-    };
-  }
-  const count = game.pending + HITOTSU_CHALLENGE_LOST - 4;
-  const drew = drawInto(base, seat, count);
-  return {
-    ...drew,
-    toPlay: along(drew, seat, 1),
-    news: [
-      { kind: "challenge", seat, by, guilty: false },
-      { kind: "took", seat, count },
-    ],
+function knockOut(game: HitotsuGame): HitotsuGame {
+  const out = game.hands.flatMap((hand, seat) => (hand.length >= 25 ? [seat] : []));
+  if (out.length === 0) return game;
+  const eliminated = [...(game.eliminated ?? []), ...out];
+  const state: HitotsuGame = {
+    ...game,
+    eliminated,
+    hands: game.hands.map((hand, seat) => (out.includes(seat) ? [] : hand)),
+    stock: [...game.stock, ...out.flatMap((seat) => handOf(game, seat))],
+    news: [...game.news, ...out.map((seat) => ({ kind: "eliminated" as const, seat }))],
   };
+  const remaining = game.players.flatMap((_, seat) => (eliminated.includes(seat) ? [] : [seat]));
+  if (remaining.length === 1) return endHand(state, remaining, false, game.hands);
+  if (state.toPlay !== null && out.includes(state.toPlay))
+    return { ...state, drawn: null, toPlay: along(state, state.toPlay, 1) };
+  return state;
 }
 
 /** Apply a legal move and return a new game with that move recorded; null for an illegal move or a finished game. The input game is unchanged.
@@ -588,9 +573,11 @@ export function playHitotsu(game: HitotsuGame, move: HitotsuMove): HitotsuGame |
     else if ("draw" in move) next = drawTurn(game, seat);
     else if ("pass" in move) next = passTurn(game, seat);
     else if ("take" in move) next = takeDraw(game, seat);
-    else next = challengeFour(game, seat);
+    else next = challengeDraw(game, seat);
   }
-  return next === null ? null : { ...next, moves: [...game.moves, move] };
+  if (next === null) return null;
+  if (next.options.mode === "ruthless" && next.phase === "playing") next = knockOut(next);
+  return { ...next, moves: [...game.moves, move] };
 }
 
 /** Once the game is over: whoever went out in a game of one hand; otherwise the highest score, level on it sharing the win.

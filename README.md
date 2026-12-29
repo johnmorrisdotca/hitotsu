@@ -13,7 +13,7 @@ Match the colour or the number, and call Hitotsu with one card left. Two to eigh
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/hitotsu/docs/api/main/index.html"><img alt="15.2 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-15.2%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/hitotsu/docs/api/main/index.html"><img alt="17.5 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-17.5%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/hitotsu#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -203,7 +203,7 @@ compatible match sizes and frame messages.
 | Attribute / 属性 | What it does / 役割 |
 | --- | --- |
 | `rules` | `classic` (the default) or `party`<br>`classic`（既定）か `party` |
-| `mode` | `classic` (the default), `all-wild` (a deck of wilds only) or `launcher` (a random number of cards fired in place of a draw)<br>`classic`（既定）、`all-wild`（ワイルドだけのデッキ）、`launcher`（引くときにランダムな枚数のカードが飛び出す） |
+| `mode` | `classic` (the default), `all-wild`, `launcher`, `ruthless` or `flip`<br>`classic`（既定）、`all-wild`（ワイルドのみ）、`launcher`（ランチャー）、`ruthless`（ルースレス）、`flip`（フリップ） |
 | `computers` | how many computers sit with you, 1 to 7<br>一緒に遊ぶコンピューターの数。1〜7人 |
 | `players` | the names at the table, comma-separated, seat 0 first (yours); two to eight of them<br>各席の名前をカンマで区切り、自分の席（席0）から順に2〜8人分 |
 | `size` | display `small`, `medium` or `large`; numeric `1`, `200`, `500` remain match-point aliases<br>表示サイズは `small`、`medium`、`large`。数値の `1`、`200`、`500` は引き続き試合の目標点の指定にも使えます |
@@ -442,7 +442,25 @@ Hitotsu for 3, seed 42, 28 moves. Over: won by Seat 2.
 | Drawing<br>カードを引く | one card<br>1枚 | one card<br>1枚 | `drawToMatch` |
 | Wild Draw Four<br>ワイルドドローフォー | may be challenged<br>挑戦できる | may be challenged<br>挑戦できる | `wildFour: "challenge" \| "strict"` |
 | Finish on a number card (an action card or a wild cannot be the last card of a hand: that player draws instead)<br>数字カードで上がる（アクションカードやワイルドを手札の最後の1枚として出せず、代わりに引く） | off<br>なし | off<br>なし | `finishOnNumber` |
-| Mode: the deck and how a draw is dealt (`all-wild`: 112 wilds, nothing else; `launcher`: a draw fires 1 to 4 cards, a Draw Two 2 to 6, a Wild Draw Four 4 to 10, and nothing stacks)<br>モード。デッキとカードの引き方を決めます（`all-wild` はワイルド112枚のみ、`launcher` は通常のドローで1〜4枚、ドローツーで2〜6枚、ワイルドドローフォーで4〜10枚が飛び出し、重ね出しはできません） | classic | classic | `mode: "classic" \| "all-wild" \| "launcher"` |
+| Mode: the deck and how a draw is dealt (`all-wild`: 112 wilds, nothing else; `launcher`: a draw fires 1 to 4 cards, a Draw Two 2 to 6, a Wild Draw Four 4 to 10, and nothing stacks)<br>モード。デッキとカードの引き方を決めます（`all-wild` はワイルド112枚のみ、`launcher` は通常のドローで1〜4枚、ドローツーで2〜6枚、ワイルドドローフォーで4〜10枚が飛び出し、重ね出しはできません） | classic | classic | `mode: "classic" \| "all-wild" \| "launcher" \| "ruthless" \| "flip"` |
+
+**Ruthless** uses 168 cards. Draw until you can play and play that card.
+Stack a draw of equal or greater size. Sevens always swap hands and zeros
+pass them on. Discard All clears a colour. Skip Everyone gives you another
+turn. Colour Roulette makes the next player draw until they find the chosen
+colour. At 25 cards you are out. The last player left wins the hand.
+
+**ルースレス** は168枚です。出せるまで引き、そのカードを出します。同じ枚数以上のドローカードを重ねられます。7で手札を交換し、0で全員の手札を回します。同じ色を全部出せるカードや、全員を飛ばしてもう一度自分の番になるカードがあります。色ルーレットでは、次の人は指定の色が出るまで引きます。手札が25枚になると脱落し、最後に残った人が勝ちです。
+
+**Flip** uses 112 two-sided cards. A Flip turns over every hand and reverses
+both piles. The dark colours are pink, orange, teal and violet. The light
+side has Draw One and Wild Draw Two. The dark side has Draw Five, Skip
+Everyone and Wild Draw Colour. The `wildFour` option governs both wild draws.
+A failed challenge adds two cards. Only draws with a fixed count can stack.
+Wild Draw Colour cannot start or join a stack. A Flip card ends in `l` or `d`.
+Use `hitotsuOtherSide(card)` to get its other face.
+
+**フリップ** は両面のカード112枚です。フリップで全員の手札を裏返し、両方の山をひっくり返します。暗い面の色はピンク、オレンジ、青緑、紫です。明るい面にはドロー1とワイルドドロー2、暗い面にはドロー5、全員スキップ、ワイルドドローカラーがあります。どちらのワイルドドローも `wildFour` の設定に従います。挑戦に失敗すると2枚余分に引きます。引く枚数が決まっているドローカードは重ねられます。ワイルドドローカラーは重ねられず、その上にも重ねられません。カード名の末尾は `l` または `d` です。反対の面は `hitotsuOtherSide(card)` で調べられます。
 
 The length is separate: `startHitotsu(size, …)` with 200 or 500 points, or 1
 for a single hand. A card left in a hand scores its number, an action card 20
@@ -474,6 +492,7 @@ npx @johnmorrisdotca/hitotsu check game.json                 # read it back thro
 | `-s`, `--seed N` | the number the deals are shuffled from; a fresh one is named on standard error if not given<br>配るカードをシャッフルするための数値です。省略すると新しいシードを標準エラー出力に表示します |
 | `-p`, `--players N` | how many play, 2 to 8 (4 if not given)<br>遊ぶ人数です。2〜8人で、省略すると4人です |
 | `--rules R` | `classic` (the default) or `party`<br>`classic`（既定）か `party` |
+| `--mode M` | `classic` (the default), `all-wild`, `launcher`, `ruthless` or `flip`<br>`classic`（既定）、`all-wild`、`launcher`、`ruthless`、`flip` |
 | `--size N` | `1` for a single hand (the default), `200` or `500` points<br>1回勝負なら `1`（既定）、得点制なら `200` か `500` |
 | `--saved` | `play`: prints the saved game and nothing else<br>`play` で保存データだけを表示します |
 | `--stdin` | `check`: reads the saved game from standard input<br>`check` で保存データを標準入力から読みます |

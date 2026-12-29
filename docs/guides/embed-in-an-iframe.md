@@ -33,7 +33,7 @@ An iframe of the embed page needs no code of your own. It holds one table agains
 | Key | Values | Without it |
 | --- | --- | --- |
 | `rules` | `classic`, `party` | `classic` |
-| `mode` | `classic`, `all-wild`, `launcher` | `classic` |
+| `mode` | `classic`, `all-wild`, `launcher`, `ruthless`, `flip` | `classic` |
 | `computers` | `1` to `7` | `3` |
 | `size` | `small`, `medium`, `large` | `medium` |
 | `cloth` | `green`, `blue`, `red`, `black`, `wood` | `green` |

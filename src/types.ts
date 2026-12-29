@@ -6,7 +6,7 @@
  * `rules.ts`.
  */
 
-/** A card's colour: red, yellow, green or blue. A wild card has none until it is played and one is called.
+/** A card's colour. Flip adds pink, orange, teal and violet on the dark side. A wild card has none until it is played and one is called.
  *
  * @example
  * ```ts
@@ -17,13 +17,14 @@
  * console.log(value);
  * ```
  */
-export type HitotsuColour = "R" | "Y" | "G" | "B";
+export type HitotsuColour = "R" | "Y" | "G" | "B" | "P" | "O" | "T" | "V";
 
 /**
  * A card by its short name: its colour letter (`W` for a wild), its face — a
  * digit, `S` skip, `R` reverse, `D` draw two, `W` wild, `F` wild draw four —
  * and which copy of that card it is, so the two red fives are `R50` and `R51`.
- * Two cards are the same card to play when their first two letters are.
+ * Flip adds a final l or d for the light or dark side. The first two letters
+ * of a card tell whether it matches another for jump-in.
  *
  * @example
  * ```ts
@@ -36,7 +37,7 @@ export type HitotsuColour = "R" | "Y" | "G" | "B";
  */
 export type HitotsuCard = string;
 
-/** Which deck and which kind of drawing a table plays with: the classic game, a deck of wilds only (`all-wild`), or a launcher that fires a random number of cards in place of a draw pile (`launcher`).
+/** Which deck and which kind of drawing a table plays with: the classic game, a deck of wilds only (`all-wild`), a launcher (`launcher`), a game with knockouts (`ruthless`), or a two-sided deck (`flip`).
  *
  * @example
  * ```ts
@@ -46,7 +47,7 @@ export type HitotsuCard = string;
  * console.log(value);
  * ```
  */
-export type HitotsuMode = "classic" | "all-wild" | "launcher";
+export type HitotsuMode = "classic" | "all-wild" | "launcher" | "ruthless" | "flip";
 
 /** How the house plays: each popular variant, as a choice at the set-up.
  *
@@ -64,6 +65,9 @@ export type HitotsuOptions = {
    * Stacking a draw card on a draw card, so the next player takes the total:
    * never (the published rule), a Draw Two on a Draw Two and a Wild Draw Four
    * on a Wild Draw Four, or any draw card on any (progressive draw).
+   * In Flip, only draws with a fixed count can stack. Wild Draw Colour
+   * cannot start or join a stack. Strict wild draws still require a hand
+   * with no card of the colour to follow.
    */
   stacking: "off" | "same" | "any";
   /** Jump-in: a card identical to the one on top may be played out of turn, and play goes on from whoever played it. */
@@ -91,7 +95,7 @@ export type HitotsuOptions = {
   mode: HitotsuMode;
 };
 
-/** One move: a card played, a draw, a turn passed, a pending draw taken, a Wild Draw Four challenged, or a card played out of turn.
+/** One move: a card played, a draw, a turn passed, a pending draw taken, a wild draw challenged, or a card played out of turn.
  *
  * @example
  * ```ts
@@ -130,6 +134,8 @@ export type HitotsuMove =
  * ```
  */
 export type HitotsuNews =
+  | { kind: "flipped" }
+  | { kind: "eliminated"; seat: number }
   | { kind: "caught"; seat: number }
   | { kind: "took"; seat: number; count: number }
   | { kind: "challenge"; seat: number; by: number; guilty: boolean }
@@ -153,7 +159,7 @@ export type HitotsuNews =
  */
 export type HitotsuResult = { winners: number[]; points: number; blocked: boolean };
 
-/** A Wild Draw Four the player to move may challenge: who played it, and whether they held a card of the colour it was played on.
+/** A wild draw the player to move may challenge: who played it, and whether they held a card of the colour it was played on.
  *
  * @example
  * ```ts
@@ -202,10 +208,12 @@ export type HitotsuGame = {
   toPlay: number | null;
   /** The card the player to move has just drawn, the only one they may now play; null before they draw. */
   drawn: HitotsuCard | null;
-  /** Cards the player to move must take unless they stack a draw card on them. */
+  /** Cards the player to move must take unless they stack. A draw to a colour has no fixed count. */
   pending: number;
-  /** The last draw card stacked, for "same card" stacking: `D` or `F`. */
-  pendingFace: "D" | "F" | null;
+  /** The last draw card stacked, for "same card" stacking. */
+  pendingFace: "D" | "F" | "A" | "N" | "H" | "L" | "J" | "U" | "Z" | "C" | null;
+  /** Seats that reached 25 cards this hand in Ruthless. */
+  eliminated?: number[];
   challenge: HitotsuChallenge | null;
   /** Turns passed in a row with nothing to play or draw: when every player has, the hand is blocked. */
   passes: number;

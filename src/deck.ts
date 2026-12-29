@@ -1,4 +1,4 @@
-import { HITOTSU_COLOURS, HITOTSU_POINTS } from "./constants.ts";
+import { HITOTSU_COLOURS, HITOTSU_DARK_COLOURS, HITOTSU_POINTS } from "./constants.ts";
 import { mixSeed, seededRandom, shuffled } from "./random.ts";
 import type { HitotsuCard, HitotsuColour, HitotsuMode } from "./types.ts";
 
@@ -89,7 +89,63 @@ export const HITOTSU_ALL_WILD_DECK: readonly HitotsuCard[] = [
   ...Array.from({ length: 12 }, (_, copy) => `W${WILD_FOUR}${copy}`),
 ];
 
-const EVERY_CARD = new Set([...HITOTSU_DECK, ...HITOTSU_ALL_WILD_DECK]);
+/** The 168 Ruthless cards, including Discard All, Skip Everyone and four kinds of wild draw.
+ *
+ * @example
+ * ```ts
+ * import { HITOTSU_RUTHLESS_DECK } from "@johnmorrisdotca/hitotsu";
+ * console.log(HITOTSU_RUTHLESS_DECK.length);
+ * ```
+ */
+export const HITOTSU_RUTHLESS_DECK: readonly HitotsuCard[] = [
+  ...HITOTSU_DECK.filter((card) => card[0] !== "W"),
+  ...HITOTSU_COLOURS.flatMap((colour) => ["L", "K", "E"].flatMap((face) => [`${colour}${face}0`, `${colour}${face}1`])),
+  ...Array.from({ length: 12 }, (_, copy) => `WW${copy}`),
+  ...["J", "U", "Z", "Q"].flatMap((face) => Array.from({ length: 8 }, (_, copy) => `W${face}${copy}`)),
+];
+
+function flipFaces(colours: readonly HitotsuColour[], actions: string, wild: string, side: string): HitotsuCard[] {
+  return [
+    ...colours.flatMap((colour) =>
+      [...`123456789${actions}`].flatMap((face) => [`${colour}${face}0${side}`, `${colour}${face}1${side}`]),
+    ),
+    ...[0, 1, 2, 3].flatMap((copy) => [`WW${copy}${side}`, `W${wild}${copy}${side}`]),
+  ];
+}
+
+/** The 112 Flip cards, light side up. The last letter of a Flip card is l or d for light or dark.
+ *
+ * @example
+ * ```ts
+ * import { HITOTSU_FLIP_DECK } from "@johnmorrisdotca/hitotsu";
+ * console.log(HITOTSU_FLIP_DECK.length);
+ * ```
+ */
+export const HITOTSU_FLIP_DECK: readonly HitotsuCard[] = flipFaces(HITOTSU_COLOURS, "ARSX", "N", "l");
+
+// Pair the faces once, before any deal, so a card keeps its other face through every shuffle.
+const dark = shuffled(flipFaces(HITOTSU_DARK_COLOURS, "HREX", "C", "d"), seededRandom(1));
+const opposite = new Map<HitotsuCard, HitotsuCard>();
+for (const [index, light] of HITOTSU_FLIP_DECK.entries()) {
+  opposite.set(light, dark[index]!);
+  opposite.set(dark[index]!, light);
+}
+
+/** The other face of a Flip card, or null for a card with a plain back.
+ *
+ * @param card - The face showing.
+ * @returns The same physical card turned over, or null for a card with a plain back.
+ * @example
+ * ```ts
+ * import { hitotsuOtherSide } from "@johnmorrisdotca/hitotsu";
+ * console.log(hitotsuOtherSide("R10l"));
+ * ```
+ */
+export function hitotsuOtherSide(card: HitotsuCard): HitotsuCard | null {
+  return opposite.get(card) ?? null;
+}
+
+const EVERY_CARD = new Set([...HITOTSU_DECK, ...HITOTSU_ALL_WILD_DECK, ...HITOTSU_RUTHLESS_DECK, ...opposite.keys()]);
 
 /** Whether an unknown value is an actual physical card id from the deck.
  *
@@ -121,10 +177,10 @@ export function colourOf(card: HitotsuCard): HitotsuColour | null {
   return card[0] === "W" ? null : (card[0] as HitotsuColour);
 }
 
-/** A card's face: a digit, or S, R, D, W, F.
+/** A card's face: a digit or an action code.
  *
  * @param card - The physical card id; null draws the back where supported.
- * @returns A card's face: a digit, or S, R, D, W, F.
+ * @returns A card's face: a digit or a letter for an action.
  * @example
  * ```ts
  * import { faceOf } from "@johnmorrisdotca/hitotsu";
@@ -152,10 +208,10 @@ export function identical(a: HitotsuCard, b: HitotsuCard): boolean {
   return a.slice(0, 2) === b.slice(0, 2);
 }
 
-/** Whether a card is a Wild or Wild Draw Four.
+/** Whether a card is wild.
  *
  * @param card - The physical card id; null draws the back where supported.
- * @returns Whether a card is a Wild or Wild Draw Four.
+ * @returns Whether a card is wild.
  * @example
  * ```ts
  * import { isWild } from "@johnmorrisdotca/hitotsu";
@@ -167,10 +223,10 @@ export function isWild(card: HitotsuCard): boolean {
   return card[0] === "W";
 }
 
-/** Whether a card makes somebody draw: a Draw Two or a Wild Draw Four.
+/** Whether a card makes somebody draw.
  *
  * @param card - The physical card id; null draws the back where supported.
- * @returns Whether a card makes somebody draw: a Draw Two or a Wild Draw Four.
+ * @returns Whether a card makes somebody draw.
  * @example
  * ```ts
  * import { isDrawCard } from "@johnmorrisdotca/hitotsu";
@@ -179,7 +235,7 @@ export function isWild(card: HitotsuCard): boolean {
  * ```
  */
 export function isDrawCard(card: HitotsuCard): boolean {
-  return faceOf(card) === DRAW_TWO || faceOf(card) === WILD_FOUR;
+  return /^[ADFNHLJUZCQ]$/.test(faceOf(card));
 }
 
 /** Whether a card is a number, 0 to 9.
@@ -225,31 +281,101 @@ export function hitotsuPoints(card: HitotsuCard): number {
  * ```
  */
 export function sortHitotsu(hand: readonly HitotsuCard[]): HitotsuCard[] {
-  const faces = "0123456789SRDWF";
+  const faces = "0123456789SRDWFAXNEHLKJUZQC";
+  const colours = hand[0]?.endsWith("d") ? HITOTSU_DARK_COLOURS : HITOTSU_COLOURS;
   const key = (card: HitotsuCard) =>
-    (isWild(card) ? 400 : HITOTSU_COLOURS.indexOf(card[0] as HitotsuColour) * 100) + faces.indexOf(faceOf(card));
+    (isWild(card) ? 400 : colours.indexOf(card[0] as HitotsuColour) * 100) + faces.indexOf(faceOf(card));
   return [...hand].sort((a, b) => key(a) - key(b) || a.localeCompare(b));
 }
 
-const COLOUR_WORDS: Record<HitotsuColour, string> = { R: "red", Y: "yellow", G: "green", B: "blue" };
-const FACE_WORDS: Record<string, string> = { S: "skip", R: "reverse", D: "draw two", W: "wild", F: "wild draw four" };
+const COLOUR_WORDS: Record<HitotsuColour, string> = {
+  R: "red",
+  Y: "yellow",
+  G: "green",
+  B: "blue",
+  P: "pink",
+  O: "orange",
+  T: "teal",
+  V: "violet",
+};
+const FACE_WORDS: Record<string, string> = {
+  S: "skip",
+  R: "reverse",
+  D: "draw two",
+  W: "wild",
+  F: "wild draw four",
+  A: "draw one",
+  N: "wild draw two",
+  X: "flip",
+  E: "skip everyone",
+  H: "draw five",
+  C: "wild draw colour",
+  L: "draw four",
+  K: "discard all",
+  J: "wild reverse draw four",
+  U: "wild draw six",
+  Z: "wild draw ten",
+  Q: "wild colour roulette",
+};
 
-const COLOUR_WORDS_JA: Record<HitotsuColour, string> = { R: "赤", Y: "黄", G: "緑", B: "青" };
+const COLOUR_WORDS_JA: Record<HitotsuColour, string> = {
+  R: "赤",
+  Y: "黄",
+  G: "緑",
+  B: "青",
+  P: "ピンク",
+  O: "オレンジ",
+  T: "青緑",
+  V: "紫",
+};
 const FACE_WORDS_JA: Record<string, string> = {
   S: "スキップ",
   R: "リバース",
   D: "ドロー2",
   W: "ワイルド",
   F: "ワイルドドローフォー",
+  A: "ドロー1",
+  N: "ワイルドドロー2",
+  X: "フリップ",
+  E: "全員スキップ",
+  H: "ドロー5",
+  C: "ワイルドドローカラー",
+  L: "ドロー4",
+  K: "ディスカードオール",
+  J: "ワイルドリバースドロー4",
+  U: "ワイルドドロー6",
+  Z: "ワイルドドロー10",
+  Q: "ワイルド色ルーレット",
 };
 
-const COLOUR_WORDS_FR: Record<HitotsuColour, string> = { R: "rouge", Y: "jaune", G: "vert", B: "bleu" };
+const COLOUR_WORDS_FR: Record<HitotsuColour, string> = {
+  R: "rouge",
+  Y: "jaune",
+  G: "vert",
+  B: "bleu",
+  P: "rose",
+  O: "orange",
+  T: "turquoise",
+  V: "violet",
+};
 const FACE_WORDS_FR: Record<string, string> = {
   S: "passe ton tour",
   R: "changement de sens",
   D: "+2",
   W: "joker",
   F: "joker +4",
+  A: "+1",
+  N: "joker +2",
+  X: "retourne les cartes",
+  E: "passez tous votre tour",
+  H: "+5",
+  C: "joker pioche couleur",
+  L: "+4",
+  K: "défausse de la couleur",
+  J: "joker changement de sens +4",
+  U: "joker +6",
+  Z: "joker +10",
+  Q: "joker roulette des couleurs",
 };
 
 /** A colour’s name in English, Japanese or French.
@@ -288,14 +414,14 @@ export function hitotsuWords(card: HitotsuCard, language: "en" | "ja" | "fr" = "
       ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf"][Number(face)] ??
       face;
     const colour = colourOf(card);
-    if (colour === null) return face === WILD || face === WILD_FOUR ? named : `${named} joker`;
+    if (colour === null) return [SKIP, REVERSE, DRAW_TWO].includes(face) ? `${named} joker` : named;
     return `${named} ${COLOUR_WORDS_FR[colour]}`;
   }
   if (language === "ja") {
     const named = FACE_WORDS_JA[face] ?? face;
     const colour = colourOf(card);
     // A skip, a reverse or a draw two with no colour is a wild one.
-    if (colour === null) return face === WILD || face === WILD_FOUR ? named : `ワイルドの${named}`;
+    if (colour === null) return [SKIP, REVERSE, DRAW_TWO].includes(face) ? `ワイルドの${named}` : named;
     return `${COLOUR_WORDS_JA[colour]}の${named}`;
   }
   const named =
@@ -303,7 +429,7 @@ export function hitotsuWords(card: HitotsuCard, language: "en" | "ja" | "fr" = "
     ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][Number(face)] ??
     face;
   const colour = colourOf(card);
-  if (colour === null) return face === WILD || face === WILD_FOUR ? named : `wild ${named}`;
+  if (colour === null) return [SKIP, REVERSE, DRAW_TWO].includes(face) ? `wild ${named}` : named;
   return `${COLOUR_WORDS[colour]} ${named}`;
 }
 
@@ -311,7 +437,7 @@ export function hitotsuWords(card: HitotsuCard, language: "en" | "ja" | "fr" = "
  *
  * @param seed - The numeric seed that reproduces the same random sequence or deal.
  * @param hand - The hand number for deterministic shuffling, or the held cards where an array is accepted.
- * @param mode - The table's mode: the all-wild mode shuffles the all-wild deck.
+ * @param mode - The table's mode, which chooses the deck.
  * @returns The deck shuffled for one hand of one game: the same seed and hand always the same order.
  * @example
  * ```ts
@@ -321,7 +447,14 @@ export function hitotsuWords(card: HitotsuCard, language: "en" | "ja" | "fr" = "
  * ```
  */
 export function shuffledHitotsu(seed: number, hand: number, mode: HitotsuMode = "classic"): HitotsuCard[] {
-  return shuffled(mode === "all-wild" ? HITOTSU_ALL_WILD_DECK : HITOTSU_DECK, seededRandom(mixSeed(seed, hand)));
+  const deck = {
+    classic: HITOTSU_DECK,
+    launcher: HITOTSU_DECK,
+    "all-wild": HITOTSU_ALL_WILD_DECK,
+    ruthless: HITOTSU_RUTHLESS_DECK,
+    flip: HITOTSU_FLIP_DECK,
+  };
+  return shuffled(deck[mode], seededRandom(mixSeed(seed, hand)));
 }
 
 /** These cards shuffled again, the same way for the same seed and salt: a pile turned over to make a new stock.

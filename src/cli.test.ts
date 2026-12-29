@@ -20,6 +20,21 @@ describe("the command line", () => {
     expect(runCli(["deal", "--json"], { seed: () => 7 }).err).toBe("");
   });
 
+  it("deals and plays the chosen deck with the same seed, and refuses an unknown mode", () => {
+    for (const [mode, stock] of [
+      ["flip", 91],
+      ["ruthless", 147],
+    ]) {
+      const args = ["--seed", "42", "--rules", "party", "--mode", String(mode), "--json"];
+      const deal = JSON.parse(runCli(["deal", ...args]).out);
+      expect(deal).toMatchObject({ mode, stock, rules: "party" });
+      const played = JSON.parse(runCli(["play", ...args]).out);
+      expect(played).toMatchObject({ mode, over: true });
+      expect(runCli(["check", "--stdin"], { stdin: played.saved }).code).toBe(0);
+    }
+    expect(runCli(["deal", "--mode", "unknown"]).code).toBe(2);
+  });
+
   it("plays a whole game out, and reads the saved text back", () => {
     const played = runCli(["play", "--seed", "42", "--players", "3", "--rules", "party", "--json"]);
     const data = JSON.parse(played.out);

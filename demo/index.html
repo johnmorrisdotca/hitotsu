@@ -14,6 +14,16 @@
       <!--tab:play-->
       <section class="setup" aria-labelledby="setup-title">
         <h2 id="setup-title" class="fam-sr" data-say="pageSetup"></h2>
+        <div class="fam-row" data-help-en="Choose a deck and deal a new hand. Grey rules have no effect with these cards." data-help-ja="カードを選ぶと配り直します。灰色のルールはこのカードでは使いません。">
+          <span class="fam-label" id="cards-label" data-say="pageCards"></span>
+          <fieldset class="fam-seg" id="cards" aria-labelledby="cards-label" data-testid="cards">
+            <button type="button" data-value="classic" aria-pressed="true" data-say="pageClassic"></button>
+            <button type="button" data-value="all-wild" aria-pressed="false" data-say="pageAllWild"></button>
+            <button type="button" data-value="launcher" aria-pressed="false" data-say="pageLauncher"></button>
+            <button type="button" data-value="ruthless" aria-pressed="false" data-say="pageRuthless"></button>
+            <button type="button" data-value="flip" aria-pressed="false" data-say="pageFlip"></button>
+          </fieldset>
+        </div>
         <div class="setup-pair">
           <div class="fam-row" data-help-en="Classic is the standard game. Party adds stacking draw cards, jumping in, and special sevens and zeros." data-help-ja="クラシックは標準のルールです。パーティーは、ドローカードの重ね出し、割り込み、7と0の特別ルールが加わります。">
             <span class="fam-label" id="rules-label" data-say="pageRules"></span>
@@ -53,7 +63,7 @@
       <!--tab:deck-->
       <section aria-labelledby="deck-title">
         <h2 id="deck-title" data-say="pageDeck"></h2>
-        <p class="fam-muted" data-say="pageDeckNote"></p>
+        <p class="fam-muted" id="deck-note"></p>
         <div class="deck" id="deck-cards" data-testid="deck"></div>
       </section>
       <!--tab:how-->
@@ -65,6 +75,8 @@
         <div><dt data-say="howWild"></dt><dd data-say="howWildText"></dd></div>
         <div><dt data-say="howCall"></dt><dd data-say="howCallText"></dd></div>
         <div><dt data-say="howParty"></dt><dd data-say="howPartyText"></dd></div>
+        <div><dt data-say="pageRuthless"></dt><dd data-say="howRuthless"></dd></div>
+        <div><dt data-say="pageFlip"></dt><dd data-say="howFlip"></dd></div>
         <div><dt data-say="howEnd"></dt><dd data-say="howEndText"></dd></div>
       </dl>
       <!--tab:use-->
@@ -87,6 +99,8 @@
                 <button type="button" data-value="classic" data-say="pageClassic">Classic</button>
                 <button type="button" data-value="all-wild" data-say="pageAllWild">Wilds only</button>
                 <button type="button" data-value="launcher" data-say="pageLauncher">Launcher</button>
+                <button type="button" data-value="ruthless" data-say="pageRuthless">Ruthless</button>
+                <button type="button" data-value="flip" data-say="pageFlip">Flip</button>
               </fieldset>
             </div>
             <div class="fam-row">

@@ -1,11 +1,11 @@
 import { HITOTSU_COLOUR_LOOK, hitotsuCardShapes } from "../card.ts";
 import { hitotsuComputer, hitotsuComputerJump } from "../computer.ts";
 import { HITOTSU_CLASSIC, HITOTSU_ONE_HAND } from "../constants.ts";
-import { hitotsuWords } from "../deck.ts";
+import { colourWords, faceOf, hitotsuOtherSide, hitotsuWords } from "../deck.ts";
 import { freshSeed } from "../random.ts";
 import { hitotsuWinners, playHitotsu, startHitotsu } from "../rules.ts";
-import { callMatters, movesFor, playableFor, waysFor } from "../seat.ts";
-import type { HitotsuCard, HitotsuColour, HitotsuGame, HitotsuMove, HitotsuNews, HitotsuOptions } from "../types.ts";
+import { callMatters, cardOfMove, movesFor, playableFor, waysFor } from "../seat.ts";
+import type { HitotsuCard, HitotsuColour, HitotsuGame, HitotsuMove, HitotsuOptions } from "../types.ts";
 import { type CardSounds, createCardSounds } from "./cardSounds.ts";
 import { type Cloth, clothVars, isCloth } from "./cloth.ts";
 import { h, refill } from "./dom.ts";
@@ -92,16 +92,20 @@ export function cardElement(card: HitotsuCard | null, called?: HitotsuColour): H
   return box;
 }
 
-function newsLine(news: readonly HitotsuNews[], t: HitotsuStrings, name: (seat: number) => string): string {
-  return news
+function newsLine(game: HitotsuGame, t: HitotsuStrings, name: (seat: number) => string): string {
+  return game.news
     .map((item) => {
       switch (item.kind) {
+        case "flipped":
+          return t.news.flipped;
+        case "eliminated":
+          return t.news.eliminated?.(name(item.seat));
         case "caught":
           return t.news.caught(name(item.seat));
         case "took":
           return t.news.took(name(item.seat), item.count);
         case "challenge":
-          return t.news.challenge(name(item.seat), name(item.by), item.guilty);
+          return t.news.challenge(name(item.seat), name(item.by), item.guilty, game.options.mode === "flip");
         case "swap":
           return t.news.swap(name(item.seat), name(item.with));
         case "rotate":
@@ -194,7 +198,7 @@ export function mountHitotsu(target: HTMLElement, options: HitotsuTableOptions =
 
   /** The sound a move makes: a card laid down, or cards drawn. */
   const sayMove = (move: HitotsuMove, before: HitotsuGame) => {
-    if ("play" in move || "jump" in move) sounds?.play("play");
+    if ("play" in move || "jump" in move) sounds?.play(faceOf(cardOfMove(move)) === "X" ? "flip" : "play");
     else if ("draw" in move) sounds?.play("deal");
     else if ("take" in move) sounds?.play("deal", { count: before.pending });
   };
@@ -256,7 +260,7 @@ export function mountHitotsu(target: HTMLElement, options: HitotsuTableOptions =
       for (const way of ways) {
         if (way.colour !== undefined)
           bar.append(
-            press(t.colour[way.colour], way, {
+            press(t.colour[way.colour] ?? colourWords(way.colour, language), way, {
               "data-colour": way.colour,
               style: `background:${HITOTSU_COLOUR_LOOK[way.colour].fill}`,
             }),
@@ -283,7 +287,8 @@ export function mountHitotsu(target: HTMLElement, options: HitotsuTableOptions =
       );
     const find = (key: "take" | "challenge" | "pass") => mine.find((move) => key in move) ?? null;
     if (find("challenge") !== null) bar.append(press(t.challenge, find("challenge"), { "data-strong": true }));
-    if (find("take") !== null) bar.append(press(t.take(game.pending), find("take")));
+    const take = find("take");
+    if (take !== null) bar.append(press(game.pendingFace === "C" ? t.takeColour : t.take(game.pending), take));
     if (find("pass") !== null) bar.append(press(t.keep, find("pass")));
     return bar;
   }
@@ -303,18 +308,21 @@ export function mountHitotsu(target: HTMLElement, options: HitotsuTableOptions =
     const top = game.discard[game.discard.length - 1] ?? null;
     const drawMove = over ? null : (movesFor(game, 0).find((move) => "draw" in move) ?? null);
     const playable = over ? [] : playableFor(game, 0);
+    const challenge = game.options.mode === "flip" ? t.challengeDraw : t.challengeOpen;
+    const drew = game.options.mode === "ruthless" ? t.mustPlay : t.drew;
+    const colour = t.colour[game.colour] ?? colourWords(game.colour, language);
     const status = over
       ? t.won(winners.map(name).join(" & "))
       : game.toPlay === null
         ? ""
         : game.challenge !== null
-          ? t.challengeOpen(name(game.toPlay), name(game.challenge.by))
+          ? challenge(name(game.toPlay), name(game.challenge.by))
           : game.pending > 0
             ? t.facing(name(game.toPlay), game.pending)
             : game.drawn !== null
-              ? t.drew(name(game.toPlay))
+              ? drew(name(game.toPlay))
               : game.toPlay === 0
-                ? `${t.yourTurn}${language === "ja" ? "。" : ". "}${t.follow(t.colour[game.colour])}`
+                ? `${t.yourTurn}${language === "ja" ? "。" : ". "}${t.follow(colour)}`
                 : t.toPlay(name(game.toPlay));
 
     const stockCount = t.stock(game.stock.length);
@@ -328,7 +336,7 @@ export function mountHitotsu(target: HTMLElement, options: HitotsuTableOptions =
         "aria-label": `${stockCount} · ${t.draw}`,
         onclick: () => drawMove !== null && play(drawMove),
       },
-      cardElement(null),
+      cardElement(game.stock[0] ? hitotsuOtherSide(game.stock[0]) : null),
       h("span", {}, stockCount),
     );
     const inPlay =
@@ -350,7 +358,7 @@ export function mountHitotsu(target: HTMLElement, options: HitotsuTableOptions =
             "div",
             { class: "ht-seat", "data-turn": !over && game.toPlay === seat },
             h("b", {}, player),
-            h("span", {}, t.cards(game.hands[seat]?.length ?? 0)),
+            h("span", {}, game.eliminated?.includes(seat) ? t.eliminated : t.cards(game.hands[seat]?.length ?? 0)),
             h("span", {}, t.points(game.scores[seat] ?? 0)),
           ),
         ),
@@ -366,7 +374,7 @@ export function mountHitotsu(target: HTMLElement, options: HitotsuTableOptions =
           pile,
         ),
         h("p", { class: "ht-status", "aria-live": "polite" }, status),
-        h("p", { class: "ht-news" }, newsLine(game.news, t, name)),
+        h("p", { class: "ht-news" }, newsLine(game, t, name)),
       ),
       h(
         "div",

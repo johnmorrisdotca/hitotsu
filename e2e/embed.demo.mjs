@@ -27,11 +27,11 @@ test("How to play explains the game in both languages, and the footer credits th
 }) => {
   const facts = page.locator("#how .fam-facts dd");
   const errors = await open(page, baseURL, "/?lang=en#how");
-  await expect(facts).toHaveText(Array(8).fill(/[a-z]/));
+  await expect(facts).toHaveText(Array(10).fill(/[a-z]/));
   await expect(page.locator("footer")).toContainText("Hitotsu draws its own deck");
   await page.goto(`${baseURL}/?lang=ja#how`);
   await page.reload();
-  await expect(facts).toHaveText(Array(8).fill(/[ぁ-ん]/));
+  await expect(facts).toHaveText(Array(10).fill(/[ぁ-ん]/));
   await page.locator('[data-family-tabs] [role="tab"][href="#deck"]').click();
   await expect(page.locator("#deck-cards > svg").first()).toBeVisible();
   await page.locator('[data-family-tabs] [role="tab"][href="#play"]').click();

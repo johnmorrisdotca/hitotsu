@@ -8,6 +8,7 @@ export const CLI_FR: Record<string, string> = {
   playersBad: "--players attend un nombre entier de 2 à 8",
   sizeBad: "--size attend 1 (une seule manche), 200 ou 500",
   rulesBad: "--rules attend classic ou party",
+  modeBad: "--mode attend classic, all-wild, launcher, ruthless ou flip",
   noCommand: "«\u00a0{part}\u00a0» n'est pas une commande",
   noSave: "aucune partie enregistrée à vérifier",
   notSaved: "ce n'est pas une partie enregistrée : les règles ne peuvent pas la rejouer",
@@ -35,6 +36,7 @@ Options :
   -s, --seed N      la graine du mélange (sinon, une nouvelle graine est tirée et affichée)
   -p, --players N   le nombre de joueurs, de 2 à 8 (4 par défaut)
       --rules R     classic (par défaut) ou party
+      --mode M      classic (par défaut), all-wild, launcher, ruthless ou flip
       --size N      1 pour une seule manche (par défaut), 200 ou 500 points
       --saved       play : afficher seulement la partie enregistrée, prête pour check
   -j, --json        afficher en JSON

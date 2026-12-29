@@ -37,6 +37,16 @@ open a *Fix a translation* issue with the string's name. `{who}`, `{count}` and 
 | `colour.Y` | yellow | 黄 |
 | `colour.G` | green | 緑 |
 | `colour.B` | blue | 青 |
+| `colour.P` | pink | ピンク |
+| `colour.O` | orange | オレンジ |
+| `colour.T` | teal | 青緑 |
+| `colour.V` | violet | 紫 |
+| `mustPlay` | {who} must play the card just drawn. | {who}は今引いたカードを出します。 |
+| `takeColour` | Draw to the chosen colour | 色が出るまで引く |
+| `challengeDraw` | {who} may challenge {by}'s wild draw, or take it. | {who}は{by}のワイルドドローに挑戦するか、引きます。 |
+| `eliminated` | Out | 脱落 |
+| `news.flipped` | Every card turns over. | すべてのカードが裏返りました。 |
+| `news.eliminated` | {who} reached 25 cards and is out. | {who}は手札が25枚以上になり、脱落しました。 |
 | `news.caught` | {who} forgot to call Hitotsu!: two cards. | {who}は「ヒトツ！」と言い忘れました。2枚引きます。 |
 | `news.took` | {who} took {count}. | {who}は{count}枚引きました。 |
 | `news.challenge (found guilty)` | {who} challenged {by}, who had the colour. | {who}が{by}に挑戦しました。{by}はその色を持っていました。 |
@@ -62,6 +72,7 @@ Names are the keys of `CLI_STRINGS`. `{n}`, `{seed}` and the other braces are fi
 | `playersBad` | --players takes a whole number from 2 to 8 | --players は2〜8の整数です |
 | `sizeBad` | --size takes 1 (one hand), 200 or 500 | --size は 1（1回勝負）、200、500のどれかです |
 | `rulesBad` | --rules takes classic or party | --rules は classic か party です |
+| `modeBad` | --mode takes classic, all-wild, launcher, ruthless or flip | --mode は classic、all-wild、launcher、ruthless、flip のいずれかです |
 | `noCommand` | “{part}” is not a command | 「{part}」はコマンドではありません |
 | `noSave` | there is no saved game to check | 確かめる保存データがありません |
 | `notSaved` | that is not a saved game: the rules cannot play it out | 保存データではありません: ルールどおりに最後まで再現できません |
@@ -94,6 +105,7 @@ Options:
   -s, --seed N      the number the deals are shuffled from (a fresh one is named if not given)
   -p, --players N   how many play, 2 to 8 (4 if not given)
       --rules R     classic (the default) or party
+      --mode M      classic (the default), all-wild, launcher, ruthless or flip
       --size N      1 for a single hand (the default), 200 or 500 points
       --saved       play: print the saved game, ready for check, and nothing else
   -j, --json        print JSON
@@ -124,6 +136,7 @@ and in Japanese:
   -s, --seed N      配るときのシード（指定しなければ新しいシードを表示します）
   -p, --players N   遊ぶ人数、2〜8（指定しなければ4）
       --rules R     classic（既定）か party
+      --mode M      classic（既定）、all-wild、launcher、ruthless、flip
       --size N      1は1回勝負（既定）、200か500は目標点
       --saved       play: 保存データだけを表示します（check にそのまま渡せます）
   -j, --json        JSONで表示します

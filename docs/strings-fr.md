@@ -37,6 +37,16 @@ open a *Fix a translation* issue with the string's name. `{who}`, `{count}` and 
 | `colour.Y` | yellow | jaune |
 | `colour.G` | green | vert |
 | `colour.B` | blue | bleu |
+| `colour.P` | pink | rose |
+| `colour.O` | orange | orange |
+| `colour.T` | teal | turquoise |
+| `colour.V` | violet | violet |
+| `mustPlay` | {who} must play the card just drawn. | {who} doit jouer la carte qui vient d’être piochée. |
+| `takeColour` | Draw to the chosen colour | Piocher jusqu’à la couleur choisie |
+| `challengeDraw` | {who} may challenge {by}'s wild draw, or take it. | {who} peut contester le joker joué par {by}, ou piocher. |
+| `eliminated` | Out | Éliminé |
+| `news.flipped` | Every card turns over. | Toutes les cartes sont retournées. |
+| `news.eliminated` | {who} reached 25 cards and is out. | {who} a atteint 25 cartes. {who} quitte la manche. |
 | `news.caught` | {who} forgot to call Hitotsu!: two cards. | {who} a oublié de crier Hitotsu! Deux cartes de pénalité. |
 | `news.took` | {who} took {count}. | {who} a pioché {count} cartes. |
 | `news.challenge (found guilty)` | {who} challenged {by}, who had the colour. | {who} a contesté le joker +4 joué par {by} : il y avait une carte de la couleur dans sa main. |
@@ -62,6 +72,7 @@ Names are the keys of `CLI_STRINGS`. `{n}`, `{seed}` and the other braces are fi
 | `playersBad` | --players takes a whole number from 2 to 8 | --players attend un nombre entier de 2 à 8 |
 | `sizeBad` | --size takes 1 (one hand), 200 or 500 | --size attend 1 (une seule manche), 200 ou 500 |
 | `rulesBad` | --rules takes classic or party | --rules attend classic ou party |
+| `modeBad` | --mode takes classic, all-wild, launcher, ruthless or flip | --mode attend classic, all-wild, launcher, ruthless ou flip |
 | `noCommand` | “{part}” is not a command | « {part} » n'est pas une commande |
 | `noSave` | there is no saved game to check | aucune partie enregistrée à vérifier |
 | `notSaved` | that is not a saved game: the rules cannot play it out | ce n'est pas une partie enregistrée : les règles ne peuvent pas la rejouer |
@@ -94,6 +105,7 @@ Options:
   -s, --seed N      the number the deals are shuffled from (a fresh one is named if not given)
   -p, --players N   how many play, 2 to 8 (4 if not given)
       --rules R     classic (the default) or party
+      --mode M      classic (the default), all-wild, launcher, ruthless or flip
       --size N      1 for a single hand (the default), 200 or 500 points
       --saved       play: print the saved game, ready for check, and nothing else
   -j, --json        print JSON
@@ -125,6 +137,7 @@ Options :
   -s, --seed N      la graine du mélange (sinon, une nouvelle graine est tirée et affichée)
   -p, --players N   le nombre de joueurs, de 2 à 8 (4 par défaut)
       --rules R     classic (par défaut) ou party
+      --mode M      classic (par défaut), all-wild, launcher, ruthless ou flip
       --size N      1 pour une seule manche (par défaut), 200 ou 500 points
       --saved       play : afficher seulement la partie enregistrée, prête pour check
   -j, --json        afficher en JSON

@@ -1,5 +1,18 @@
-import { HITOTSU_COLOURS } from "./constants.ts";
-import { colourOf, DRAW_TWO, faceOf, hitotsuPoints, isWild, REVERSE, SKIP, WILD, WILD_FOUR } from "./deck.ts";
+import { HITOTSU_COLOURS, HITOTSU_DARK_COLOURS } from "./constants.ts";
+import {
+  colourOf,
+  DRAW_TWO,
+  faceOf,
+  hitotsuOtherSide,
+  hitotsuPoints,
+  isDrawCard,
+  isWild,
+  REVERSE,
+  SKIP,
+  WILD,
+  WILD_FOUR,
+} from "./deck.ts";
+import { along } from "./modes/draw.ts";
 import { hitotsuJumpIns, hitotsuMoves } from "./rules.ts";
 import type { HitotsuCard, HitotsuColour, HitotsuGame, HitotsuMove } from "./types.ts";
 
@@ -57,13 +70,12 @@ export type HitotsuView = {
  * ```
  */
 export function hitotsuView(game: HitotsuGame, seat: number = game.toPlay ?? 0): HitotsuView {
-  const count = game.players.length;
   return {
     seat,
     hand: game.hands[seat] ?? [],
     counts: game.hands.map((hand) => hand.length),
     colour: game.colour,
-    next: (((seat + game.direction) % count) + count) % count,
+    next: along(game, seat, 1),
     drawn: game.drawn,
     challengeFrom: game.challenge?.by ?? null,
     legal:
@@ -86,7 +98,8 @@ export function hitotsuView(game: HitotsuGame, seat: number = game.toPlay ?? 0):
  */
 export function longestColour(hand: readonly HitotsuCard[]): HitotsuColour {
   const count = (colour: HitotsuColour) => hand.filter((card) => colourOf(card) === colour).length;
-  return HITOTSU_COLOURS.reduce((best, colour) => (count(colour) > count(best) ? colour : best));
+  const palette = hand[0]?.endsWith("d") ? HITOTSU_DARK_COLOURS : HITOTSU_COLOURS;
+  return palette.reduce((best, colour) => (count(colour) > count(best) ? colour : best));
 }
 
 type Play = Extract<HitotsuMove, { play: HitotsuCard }> | Extract<HitotsuMove, { jump: HitotsuCard }>;
@@ -96,9 +109,9 @@ const cardOf = (move: Play) => ("play" in move ? move.play : move.jump);
 function bestWay(view: HitotsuView, ways: readonly Play[]): Play {
   const card = cardOf(ways[0]!);
   const rest = view.hand.filter((held) => held !== card);
-  const colour = longestColour(rest);
+  const colour = longestColour(rest.length > 0 ? rest : [card]);
   const smallest = view.counts.reduce(
-    (best, count, seat) => (seat !== view.seat && (best < 0 || count < view.counts[best]!) ? seat : best),
+    (best, count, seat) => (seat !== view.seat && count > 0 && (best < 0 || count < view.counts[best]!) ? seat : best),
     -1,
   );
   const score = (way: Play) =>
@@ -146,7 +159,7 @@ export function hitotsuComputer(game: HitotsuGame): HitotsuMove {
   if (view.drawn !== null) {
     // A card just drawn: played if it goes and is not a wild, unless the hand is nearly gone.
     const drawn = plays[0]!;
-    return isWild(cardOf(drawn)) && view.hand.length > 2 ? { pass: true } : drawn;
+    return isWild(cardOf(drawn)) && view.hand.length > 2 && game.options.mode !== "ruthless" ? { pass: true } : drawn;
   }
   const ordinary = plays.filter((move) => !isWild(cardOf(move)));
   if (ordinary.length > 0) {
@@ -156,7 +169,11 @@ export function hitotsuComputer(game: HitotsuGame): HitotsuMove {
       const face = faceOf(card);
       const left = view.hand.filter((held) => held !== card);
       const sameColour = left.filter((held) => colourOf(held) === colourOf(card)).length;
-      const attack = threat && (face === SKIP || face === DRAW_TWO || face === REVERSE) ? 100 : 0;
+      if (face === "K") return 100 * (sameColour + 1);
+      if (face === "E") return 150;
+      if (face === "X")
+        return left.reduce((total, held) => total + hitotsuPoints(held) - hitotsuPoints(hitotsuOtherSide(held)!), 20);
+      const attack = threat && (face === SKIP || isDrawCard(card) || face === REVERSE) ? 100 : 0;
       return attack + sameColour * 10 + hitotsuPoints(card);
     };
     return ordinary.reduce((best, move) => (worth(move) > worth(best) ? move : best));
@@ -164,7 +181,12 @@ export function hitotsuComputer(game: HitotsuGame): HitotsuMove {
   // Only wilds go: a plain wild first, the four last — or the four at once at a player about to go out.
   const threat = (view.counts[view.next] ?? 0) <= 2;
   const wild = plays.find((move) => faceOf(cardOf(move)) === WILD);
-  const four = plays.find((move) => faceOf(cardOf(move)) === WILD_FOUR);
+  const four = plays.find((move) =>
+    game.options.mode === "ruthless" || game.options.mode === "flip"
+      ? isDrawCard(cardOf(move))
+      : faceOf(cardOf(move)) === WILD_FOUR,
+  );
+  if (game.options.mode === "flip" && wild && view.hand.some((held) => colourOf(held) === view.colour)) return wild;
   return (threat ? (four ?? wild) : (wild ?? four)) ?? plays[0]!;
 }
 

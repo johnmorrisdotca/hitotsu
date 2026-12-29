@@ -17,6 +17,18 @@ it("offers each playable card once, and waits for a colour before a wild can be 
   expect(movesFor(game, 1)).toEqual([]);
 });
 
+it("uses the call only for the card that leaves one in hand", () => {
+  const game = {
+    ...startHitotsu(1, ["Aki", "Ben"], 42, { ...HITOTSU_CLASSIC, mode: "ruthless" })!,
+    colour: "R" as const,
+    discard: ["R90"],
+    hands: [["RK0", "R10", "Y20"], ["G10"]],
+  };
+  expect(callMatters(game, 0)).toBe(true);
+  expect(quickMove(game, 0, "RK0", true)).toEqual({ play: "RK0", call: true });
+  expect(quickMove(game, 0, "R10", true)).toEqual({ play: "R10" });
+});
+
 it("lets only the seat holding the matching card jump in with its chosen last-card call", () => {
   const game = {
     ...startHitotsu(1, ["Aki", "Ben", "Chie"], 42, HITOTSU_PARTY)!,

@@ -65,12 +65,21 @@ const options = [
   row(
     "mode",
     "choice",
-    ["Mode", "The classic deck, a deck of wilds only, or a launcher that fires a random number of cards."],
-    ["モード", "クラシックのデッキ、ワイルドだけのデッキ、ランダムな枚数のカードを発射するランチャーから選びます。"],
+    ["Mode", "Choose Classic, Wilds only, Launcher, Ruthless or the two-sided Flip deck."],
+    ["モード", "クラシック、ワイルドのみ、ランチャー、ルースレス、両面のフリップから選びます。"],
     {
       default: "classic",
-      choices: ["classic", "all-wild", "launcher"],
-      choiceLabels: { ja: { classic: "クラシック", "all-wild": "ワイルドのみ", launcher: "ランチャー" } },
+      choices: ["classic", "all-wild", "launcher", "ruthless", "flip"],
+      choiceLabels: {
+        en: { "all-wild": "Wilds only", ruthless: "Ruthless", flip: "Flip" },
+        ja: {
+          classic: "クラシック",
+          "all-wild": "ワイルドのみ",
+          launcher: "ランチャー",
+          ruthless: "ルースレス",
+          flip: "フリップ",
+        },
+      },
     },
   ),
   row(

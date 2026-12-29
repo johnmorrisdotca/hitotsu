@@ -63,7 +63,8 @@ src/
 ├── element.ts    the "/element" entry: the <hitotsu-table> class, and defineHitotsuTable()
 ├── index.ts      the main entry: the rules, the deck, the computer player, the codec, and the table to mount
 ├── modes/  the ways to play besides the classic deck
-│   └── modes.ts   the modes: a deck of wilds only, and a launcher; the colour an all-wild hand opens on, and how many cards the launcher fires
+│   ├── draw.ts   draws, stacking and challenges
+│   └── modes.ts   the five modes, opening colours and launcher draws
 ├── random.ts     a seeded source of numbers in [0, 1)
 ├── react.tsx     the "/react" entry: the card's drawing as React elements
 ├── rules.ts      the rules and nothing else: deal, list the legal moves, play one, score a hand
