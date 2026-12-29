@@ -78,6 +78,42 @@ body {
   text-decoration: line-through;
 }
 
+/* The card choices take columns by the window's width, never by their words, so both languages make the same rows. */
+@media (max-width: 759px) {
+  .setup .fam-row:has(#cards) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .setup #cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+    justify-self: stretch;
+  }
+  .setup #cards button {
+    padding-inline: 4px;
+  }
+}
+/* On a desk Sound stands beside the cards and Deal beside the computers, one row fewer above the hand. */
+@media (min-width: 1000px) {
+  .setup {
+    grid-template-columns: repeat(2, max-content) minmax(0, 1fr);
+    column-gap: 28px;
+  }
+  .setup-pair {
+    display: contents;
+  }
+  .setup .fam-row:has(#cards) {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  .setup .fam-row:has(#sound) {
+    grid-area: 1 / 3;
+    grid-template-columns: auto auto;
+    justify-content: start;
+  }
+  .setup .rules-note {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 420px) {
   .setup .fam-seg button {
     padding-inline: 8px;
