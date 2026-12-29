@@ -85,11 +85,8 @@ body {
   }
   .setup #cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
     justify-self: stretch;
-  }
-  .setup #cards button {
-    padding-inline: 4px;
   }
 }
 /* On a desk Sound stands beside the cards and Deal beside the computers, one row fewer above the hand. */
