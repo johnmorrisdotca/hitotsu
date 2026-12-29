@@ -134,7 +134,7 @@ for (const [index, light] of HITOTSU_FLIP_DECK.entries()) {
 /** The other face of a Flip card, or null for a card with a plain back.
  *
  * @param card - The face showing.
- * @returns The same physical card turned over.
+ * @returns The same physical card turned over, or null for a card with a plain back.
  * @example
  * ```ts
  * import { hitotsuOtherSide } from "@johnmorrisdotca/hitotsu";
