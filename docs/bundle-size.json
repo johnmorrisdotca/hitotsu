@@ -3,62 +3,62 @@
   "entries": {
     ".": {
       "minified": 47403,
-      "gzip": 17353,
+      "gzip": 17481,
       "chunks": {
         "count": 1,
         "minified": 47773,
-        "gzip": 28569,
-        "largestGzip": 28569
+        "gzip": 28390,
+        "largestGzip": 28390
       }
     },
     "./react": {
       "minified": 79792,
-      "gzip": 26870,
+      "gzip": 27008,
       "chunks": {
         "count": 2,
         "minified": 48378,
-        "gzip": 28955,
-        "largestGzip": 28597
+        "gzip": 28777,
+        "largestGzip": 28416
       }
     },
     "./element": {
       "minified": 49378,
-      "gzip": 17622,
+      "gzip": 17733,
       "chunks": {
         "count": 2,
         "minified": 48382,
-        "gzip": 28946,
-        "largestGzip": 28597
+        "gzip": 28763,
+        "largestGzip": 28416
       }
     },
     "./element/define": {
       "minified": 49383,
-      "gzip": 17630,
+      "gzip": 17741,
       "chunks": {
         "count": 2,
         "minified": 48382,
-        "gzip": 28946,
-        "largestGzip": 28597
+        "gzip": 28763,
+        "largestGzip": 28416
       }
     },
     "./element-define": {
       "minified": 49383,
-      "gzip": 17630,
+      "gzip": 17741,
       "chunks": {
         "count": 2,
         "minified": 48382,
-        "gzip": 28946,
-        "largestGzip": 28597
+        "gzip": 28763,
+        "largestGzip": 28416
       }
     },
     "./card-sounds": {
       "minified": 3033,
-      "gzip": 1566,
+      "gzip": 1567,
       "chunks": {
         "count": 1,
         "minified": 47773,
-        "gzip": 28569,
-        "largestGzip": 28569
+        "gzip": 28390,
+        "largestGzip": 28390
       }
     }
   }
