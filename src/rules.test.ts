@@ -78,7 +78,11 @@ describe("hitotsu: Ruthless", () => {
 
   it("stacks only equal or larger draws, reversing before passing the total on", () => {
     const game = at(
-      [["RL0", "WZ0", "G10", "Y30"], ["BD0", "WJ0", "Y20"], ["WU0", "G40"]],
+      [
+        ["RL0", "WZ0", "G10", "Y30"],
+        ["BD0", "WJ0", "Y20"],
+        ["WU0", "G40"],
+      ],
       ["R90"],
       HITOTSU_RUTHLESS_DECK.slice(75, 95),
       {},
@@ -106,11 +110,25 @@ describe("hitotsu: Ruthless", () => {
   });
 
   it("skips everyone, swaps on seven and passes the hands round on zero", () => {
-    const game = at([["RE0", "R70", "Y20", "R20"], ["R00", "G10"], ["R30", "G40"]], ["R90"], [], {}, rules);
+    const game = at(
+      [
+        ["RE0", "R70", "Y20", "R20"],
+        ["R00", "G10"],
+        ["R30", "G40"],
+      ],
+      ["R90"],
+      [],
+      {},
+      rules,
+    );
     const again = play(game, { play: "RE0" });
     expect(again.toPlay).toBe(0);
     const swapped = play(again, { play: "R70", swap: 1 });
-    expect(swapped.hands).toEqual([["R00", "G10"], ["Y20", "R20"], ["R30", "G40"]]);
+    expect(swapped.hands).toEqual([
+      ["R00", "G10"],
+      ["Y20", "R20"],
+      ["R30", "G40"],
+    ]);
     const second = play(swapped, { play: "R20", call: true });
     const third = play(second, { play: "R30", call: true });
     const passed = play(third, { play: "R00" });
@@ -152,7 +170,10 @@ describe("hitotsu: Flip", () => {
 
   it("turns over every hand and reverses both piles, keeping the old game intact", () => {
     const game = at(
-      [["RX0l", "Y20l", "G50l"], ["B30l", "WW0l"]],
+      [
+        ["RX0l", "Y20l", "G50l"],
+        ["B30l", "WW0l"],
+      ],
       ["Y90l", "R10l"],
       ["B20l", "G40l"],
       {},
@@ -223,7 +244,16 @@ describe("hitotsu: Flip", () => {
   });
 
   it("keeps Wild Draw Colour out of a stack in either direction", () => {
-    const game = at([["WC0d", "O10d"], ["PH0d", "V20d"]], ["PH1d"], [], {}, { ...HITOTSU_PARTY, ...rules });
+    const game = at(
+      [
+        ["WC0d", "O10d"],
+        ["PH0d", "V20d"],
+      ],
+      ["PH1d"],
+      [],
+      {},
+      { ...HITOTSU_PARTY, ...rules },
+    );
     expect(hitotsuMoves({ ...game, pending: 5, pendingFace: "H" })).toEqual([{ take: true }]);
     const next = play(game, { play: "WC0d", colour: "P", call: true });
     expect(hitotsuMoves(next)).toEqual([{ take: true }, { challenge: true }]);

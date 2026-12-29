@@ -99,9 +99,7 @@ export const HITOTSU_ALL_WILD_DECK: readonly HitotsuCard[] = [
  */
 export const HITOTSU_RUTHLESS_DECK: readonly HitotsuCard[] = [
   ...HITOTSU_DECK.filter((card) => card[0] !== "W"),
-  ...HITOTSU_COLOURS.flatMap((colour) =>
-    ["L", "K", "E"].flatMap((face) => [`${colour}${face}0`, `${colour}${face}1`]),
-  ),
+  ...HITOTSU_COLOURS.flatMap((colour) => ["L", "K", "E"].flatMap((face) => [`${colour}${face}0`, `${colour}${face}1`])),
   ...Array.from({ length: 12 }, (_, copy) => `WW${copy}`),
   ...["J", "U", "Z", "Q"].flatMap((face) => Array.from({ length: 8 }, (_, copy) => `W${face}${copy}`)),
 ];
@@ -147,12 +145,7 @@ export function hitotsuOtherSide(card: HitotsuCard): HitotsuCard | null {
   return opposite.get(card) ?? null;
 }
 
-const EVERY_CARD = new Set([
-  ...HITOTSU_DECK,
-  ...HITOTSU_ALL_WILD_DECK,
-  ...HITOTSU_RUTHLESS_DECK,
-  ...opposite.keys(),
-]);
+const EVERY_CARD = new Set([...HITOTSU_DECK, ...HITOTSU_ALL_WILD_DECK, ...HITOTSU_RUTHLESS_DECK, ...opposite.keys()]);
 
 /** Whether an unknown value is an actual physical card id from the deck.
  *

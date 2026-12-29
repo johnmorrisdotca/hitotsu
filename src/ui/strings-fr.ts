@@ -49,7 +49,8 @@ export const HITOTSU_STRINGS_FR: Required<HitotsuStrings> = {
   eliminated: "Éliminé",
   news: {
     flipped: "Toutes les cartes sont retournées.",
-    eliminated: (who) => `${did(who, "atteint")} 25 cartes. ${who === YOU ? "Vous quittez" : `${who} quitte`} la manche.`,
+    eliminated: (who) =>
+      `${did(who, "atteint")} 25 cartes. ${who === YOU ? "Vous quittez" : `${who} quitte`} la manche.`,
     caught: (who) => `${did(who, "oublié")} de crier Hitotsu! Deux cartes de pénalité.`,
     took: (who, count) => `${did(who, "pioché")} ${count} cartes.`,
     challenge: (who, by, guilty, flip) =>

@@ -21,7 +21,10 @@ describe("the command line", () => {
   });
 
   it("deals and plays the chosen deck with the same seed, and refuses an unknown mode", () => {
-    for (const [mode, stock] of [["flip", 91], ["ruthless", 147]]) {
+    for (const [mode, stock] of [
+      ["flip", 91],
+      ["ruthless", 147],
+    ]) {
       const args = ["--seed", "42", "--rules", "party", "--mode", String(mode), "--json"];
       const deal = JSON.parse(runCli(["deal", ...args]).out);
       expect(deal).toMatchObject({ mode, stock, rules: "party" });
