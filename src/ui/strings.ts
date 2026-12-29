@@ -145,11 +145,11 @@ export const HITOTSU_STRINGS_JA: Required<HitotsuStrings> = {
   inPlay: "場のカード",
   colour: { R: "赤", Y: "黄", G: "緑", B: "青", P: "ピンク", O: "オレンジ", T: "青緑", V: "紫" },
   mustPlay: (who) => `${who}は今引いたカードを出します。`,
-  takeColour: "選んだ色が出るまで引く",
+  takeColour: "色が出るまで引く",
   challengeDraw: (who, by) => `${who}は${by}のワイルドドローに挑戦するか、引きます。`,
   eliminated: "脱落",
   news: {
-    flipped: "すべてのカードを裏返します。",
+    flipped: "すべてのカードが裏返りました。",
     eliminated: (who) => `${who}は手札が25枚以上になり、脱落しました。`,
     caught: (who) => `${who}は「ヒトツ！」と言い忘れました。2枚引きます。`,
     took: (who, count) => `${who}は${count}枚引きました。`,

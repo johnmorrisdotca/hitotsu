@@ -450,7 +450,7 @@ pass them on. Discard All clears a colour. Skip Everyone gives you another
 turn. Colour Roulette makes the next player draw until they find the chosen
 colour. At 25 cards you are out. The last player left wins the hand.
 
-**ルースレス** は168枚です。出せるまで引き、そのカードを出します。同じ枚数以上のドローを重ねられます。7で手札を交換し、0で全員の手札を回します。同じ色を全部出せるカードや、全員を飛ばしてもう一度自分の番になるカードがあります。色ルーレットでは次の人が指定の色が出るまで引きます。手札が25枚になると脱落し、最後に残った人が勝ちです。
+**ルースレス** は168枚です。出せるまで引き、そのカードを出します。同じ枚数以上のドローカードを重ねられます。7で手札を交換し、0で全員の手札を回します。同じ色を全部出せるカードや、全員を飛ばしてもう一度自分の番になるカードがあります。色ルーレットでは、次の人は指定の色が出るまで引きます。手札が25枚になると脱落し、最後に残った人が勝ちです。
 
 **Flip** uses 112 two-sided cards. A Flip turns over every hand and reverses
 both piles. The dark colours are pink, orange, teal and violet. The light
@@ -460,7 +460,7 @@ A failed challenge adds two cards. Only draws with a fixed count can stack.
 Wild Draw Colour cannot start or join a stack. A Flip card ends in `l` or `d`.
 Use `hitotsuOtherSide(card)` to get its other face.
 
-**フリップ** は両面のカード112枚です。フリップで全員の手札を裏返し、両方の山をひっくり返します。暗い面の色はピンク、オレンジ、青緑、紫です。明るい面にはドロー1とワイルドドロー2、暗い面にはドロー5、全員スキップ、ワイルド色引きがあります。どちらのワイルドドローも `wildFour` の設定に従います。挑戦に失敗すると2枚余分に引きます。引く枚数が決まっているドローは重ねられます。ワイルド色引きは重ねられず、その上にも重ねられません。カード名の末尾は `l` または `d` です。反対の面は `hitotsuOtherSide(card)` で調べられます。
+**フリップ** は両面のカード112枚です。フリップで全員の手札を裏返し、両方の山をひっくり返します。暗い面の色はピンク、オレンジ、青緑、紫です。明るい面にはドロー1とワイルドドロー2、暗い面にはドロー5、全員スキップ、ワイルドドローカラーがあります。どちらのワイルドドローも `wildFour` の設定に従います。挑戦に失敗すると2枚余分に引きます。引く枚数が決まっているドローカードは重ねられます。ワイルドドローカラーは重ねられず、その上にも重ねられません。カード名の末尾は `l` または `d` です。反対の面は `hitotsuOtherSide(card)` で調べられます。
 
 The length is separate: `startHitotsu(size, …)` with 200 or 500 points, or 1
 for a single hand. A card left in a hand scores its number, an action card 20

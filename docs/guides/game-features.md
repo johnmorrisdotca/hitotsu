@@ -18,7 +18,7 @@ description: See what the game, rules engine, table, and deck provide. / ゲー�
   hand and both piles turn over. Wild Draw Colour cannot start or join a stack.
   Use `hitotsuOtherSide` to find the other face.
 
-  **ルースレスとフリップ。** `mode` でデッキを選びます。ルースレスは手札が25枚になると脱落し、同じ枚数以上のドローを重ねられます。フリップでは全員の手札と両方の山を裏返します。ワイルド色引きは重ねられず、その上にも重ねられません。`hitotsuOtherSide` で反対の面を調べられます。
+  **ルースレスとフリップ。** `mode` でデッキを選びます。ルースレスは手札が25枚になると脱落し、同じ枚数以上のドローカードを重ねられます。フリップでは全員の手札と両方の山を裏返します。ワイルドドローカラーは重ねられず、その上にも重ねられません。`hitotsuOtherSide` で反対の面を調べられます。
 - **The house rules, as options.** Stacking draw cards (the same card, or any
   on any), jump-in, sevens and zeros, draw until you can play, and the Wild
   Draw Four challenged or played without bluffing. `HITOTSU_CLASSIC` and

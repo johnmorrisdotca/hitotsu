@@ -10,7 +10,7 @@ All notable changes to this project are written here. The format follows
 
 ### Added
 
-- Choose Ruthless or the two-sided Flip deck under The cards in the demo, in an embed or with `mode`. / デモの「カード」、埋め込み、`mode` でルースレスと両面のフリップを選べるようになりました。
+- Choose Ruthless or the two-sided Flip deck under The cards in the demo, in an embed or with `mode`. / ルースレスと両面のフリップを選べるようになりました。デモの「カード」、埋め込み、`mode` で指定できます。
 
 ## [1.7.3] - 2026-12-28
 
